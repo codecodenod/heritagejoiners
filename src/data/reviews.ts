@@ -113,6 +113,25 @@ export const reviews: Review[] = [
     job: 'Side gate',
     text: 'Rob did my gate at the side of my house excellent work man ship . Excellent quality gate I will be using him again for woodwork on my house .',
   },
+  {
+    name: 'Fatima Fofanah',
+    rating: 5,
+    source: 'Google',
+    job: 'Door repaired and refitted',
+    // Paragraph breaks are the reviewer's own; wording is untouched.
+    text: [
+      'I’m really happy with the work Rob carried out. He did an excellent job repairing and refitting our door back onto its hinges. He also noticed an issue with the door handle that we hadn’t even realised was faulty and kindly fixed that too.',
+      'Rob was professional, friendly and very considerate throughout. He even offered to vacuum and clean up after himself, which I thought was a really nice touch.',
+      'The whole experience was great, from the initial communication to the work being completed. I would definitely recommend Heritage Joiners and wouldn’t hesitate to use them again. Thank you, Rob!',
+    ].join('\n\n'),
+  },
+  {
+    name: 'bradley T',
+    rating: 5,
+    source: 'Google',
+    job: 'Bathroom door fitting',
+    text: 'Rob did an excellent job fitting our bathroom door, despite it being a particularly awkward doorway. He arrived on time, explained everything clearly and completed the work to a high standard. Really pleased with the result and would definitely use him again. Highly recommend!',
+  },
 ];
 
 export const reviewCount = reviews.length;
