@@ -38,7 +38,7 @@ Decay in a timber window is almost never a mystery. It is water that has got int
 
 An exterior coating is the window's only real protection, and it does not fail all at once. It thins on the faces that take the sun and the weather, it splits at a corner or along a joint, it lifts around a nail hole or a crack. Any one of those is a way in.
 
-Once water is behind the coating it has nowhere to go. The film that was keeping it out is now keeping it in. The timber underneath stays damp, and permanently damp timber is exactly the condition wet rot needs. This is why a window can look tired but basically intact from the ground and be soft when you get a screwdriver into it — the coating holds the shape long after the wood underneath has gone.
+Once water is behind the coating it has nowhere to go. The film that was keeping it out is now keeping it in. The timber underneath stays damp, and permanently damp timber is exactly the condition [wet rot](/guides/wet-rot-vs-dry-rot) needs. This is why a window can look tired but basically intact from the ground and be soft when you get a screwdriver into it — the coating holds the shape long after the wood underneath has gone.
 
 ### Sills and bottom rails
 

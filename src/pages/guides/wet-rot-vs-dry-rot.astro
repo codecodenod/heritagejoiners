@@ -1,0 +1,537 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs, and all of them show wet rot.
+// Never caption one as dry rot. Add a dry rot photo only if Rob supplies a real one.
+const { url } = siteConfig;
+const title = "Wet Rot vs Dry Rot: What's the Difference?";
+const description = "Wet rot vs dry rot explained by a joiner: how to tell the difference, what causes each, how to test the timber, and when it can be repaired or needs a specialist.";
+const canonicalUrl = `${url}/guides/wet-rot-vs-dry-rot`;
+const heroImage = '/images/blog/timber-window-sill-repair/rotten-window-sill-timber-cut-out.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What is the difference between wet rot and dry rot?", answer: "Wet rot stays in the timber that is wet. Dry rot can spread through brickwork and plaster to timber further away. Both are fungi and both need damp to grow. Dry rot is less common but more serious, because the damage can go well beyond the part you can see." },
+  { question: "Which is worse, wet rot or dry rot?", answer: "Dry rot, because it can spread out of sight. Wet rot can still do real harm. A joist end that has gone soft with wet rot is just as weak as one that has gone with dry rot." },
+  { question: "Can wet rot turn into dry rot?", answer: "No. They are different fungi, so one does not become the other. The same damp can support both, though, so finding wet rot is a good reason to check the timber around it." },
+  { question: "Does wet rot spread?", answer: "Only through timber that is wet enough. It does not normally travel through walls like dry rot. If the leak carries on and more of the timber gets wet, the rot will follow the water." },
+  { question: "Will rot stop if the wood dries out?", answer: "Yes. Wood below about 20% moisture content will not decay, and an outbreak stops when the timber is properly dry. The strength that has been lost does not come back, so the damaged timber still has to be assessed and repaired." },
+  { question: "What does dry rot smell like?", answer: "Musty and mushroom-like, strongest in closed spaces such as under a floor or in a cupboard on an outside wall. Wet rot and plain damp can smell musty too, so a smell tells you to look, not what you have found." },
+  { question: "How fast does dry rot spread?", answer: "There is no single honest figure. It depends on how damp the timber and walls are, the temperature and how still the air is. It can go on for a long time behind panelling before anybody notices, so have it looked at promptly." },
+  { question: "Can rotten wood be repaired without replacing all of it?", answer: "Usually, if there is sound timber next to the rot. The failed part is cut out and new timber is joined on. When the rot has gone right through, or there is nothing solid left to join to, replacement is the better answer." },
+  { question: "Will wood hardener or rot treatment fix rotten timber?", answer: "Not on its own. Hardener firms up a thin layer, and a fungicidal treatment helps protect sound timber. Neither puts the strength back into wood that has decayed. If it was holding something up, it needs new timber." },
+  { question: "Is dry rot covered by home insurance?", answer: "Often not. Many policies exclude rot and damage that happens gradually. It can be different where the rot was caused by something the policy does cover, such as a burst pipe. Read your policy and speak to the insurer before work starts." },
+  { question: "Is dry rot dangerous?", answer: "It can be when it gets into timber that carries weight, such as joists, lintels and stairs. If a floor has dropped or feels unsafe, keep off it. The damp behind the rot matters as well, because damp and mould can affect your health, especially if you have asthma or an allergy." },
+  { question: "How much does it cost to repair wet rot or dry rot?", answer: "It depends on how far it has gone, whether the timber is structural, and how much has to be opened up to reach it. A window sill corner and a floor are very different jobs. Send photos and we will give you an honest first view." },
+];
+
+const contents = [
+  { id: "wet-rot-vs-dry-rot-at-a-glance", text: "Wet rot vs dry rot at a glance" },
+  { id: "what-is-wet-rot", text: "What is wet rot?" },
+  { id: "what-is-dry-rot", text: "What is dry rot?" },
+  { id: "how-to-tell-wet-rot-from-dry-rot", text: "How to tell wet rot from dry rot" },
+  { id: "what-else-it-could-be", text: "Signs that are easy to get wrong" },
+  { id: "what-causes-wet-rot-and-dry-rot", text: "What causes wet rot and dry rot?" },
+  { id: "where-timber-rot-starts", text: "Where timber rot starts in a house" },
+  { id: "rotten-floor-joists-and-floorboards", text: "Rotten floor joists and floorboards" },
+  { id: "wet-rot-treatment-and-repair", text: "Wet rot treatment and repair" },
+  { id: "dry-rot-treatment", text: "Dry rot treatment: what has to happen" },
+  { id: "filler-hardener-or-new-timber", text: "Filler, wood hardener, resin or new timber?" },
+  { id: "how-urgent-is-timber-rot", text: "How urgent is it?" },
+  { id: "rot-insurance-and-buying-a-house", text: "Insurance, surveys and buying a house with rot" },
+  { id: "how-to-prevent-timber-rot", text: "How to prevent timber rot" },
+  { id: "who-to-call-about-rot", text: "Joiner, surveyor or rot specialist?" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "wet-rot-and-dry-rot-repair-west-yorkshire", text: "Wet rot and dry rot repair in Wakefield, Pontefract and West Yorkshire" },
+];
+
+const compareRows = [
+  { check: "Does it spread?", wet: "No further than the damp timber.", dry: "Yes. It can cross brick, stone and plaster to reach other timber." },
+  { check: "Moisture it likes", wet: "Very wet timber, typically 50 to 60%.", dry: "Damp rather than soaking, roughly 30 to 40%." },
+  { check: "Where you find it", wet: "Window sills, door frames, roof timbers, cellars, anywhere that keeps getting wet.", dry: "Dark, still, unventilated places: under floors, behind panelling, plaster and skirting." },
+  { check: "What the wood looks like", wet: "Darker and cracked mostly along the grain, or bleached, stringy and soft.", dry: "Brown, dry and crumbly, shrunk and split into deep cubes." },
+  { check: "Growth on the surface", wet: "Often none. Sometimes a thin skin or fern-like sheets.", dry: "White, cotton wool-like growth, or a silver-grey skin with yellow and lilac patches." },
+  { check: "Strands", wet: "Thin threads. Yellowish turning dark brown or black, or white like string.", dry: "Grey, sometimes as thick as a pencil. They snap when dry." },
+  { check: "Fruiting body", wet: "Rarely seen indoors.", dry: "A fleshy pancake or bracket, rust-red in the middle with a white edge." },
+  { check: "Dust", wet: "No red dust.", dry: "Fine rust-red spore dust on floors, furniture and sills." },
+  { check: "How common", wet: "By far the more common of the two.", dry: "Less common, but the more serious find." },
+  { check: "What it takes to fix", wet: "Stop the water, cut out what has failed, repair with new timber.", dry: "Stop the water, find how far it has gone, open up around it, then repair." },
+];
+
+const lookalikeRows = [
+  { sign: "Cube-shaped cracks", meaning: "Dry rot, but some wet rots crack timber into cubes too. In wet rot the cracks are usually shallower, and there is often a thin skin of sounder wood over the top." },
+  { sign: "Old, dry, crumbling timber with grey strands", meaning: "A dry rot outbreak that died years ago. If the timber and the wall are dry, it may not be active at all." },
+  { sign: "Black or green spots on paint or plaster", meaning: "Mould. It lives on the surface and does not rot timber, but it does tell you the room is damp." },
+  { sign: "Small round holes and gritty dust", meaning: "Woodworm. It is an insect, not a fungus, though it likes damp timber as well." },
+  { sign: "White, fluffy crystals on brick", meaning: "Salts left behind as the wall dries. They crunch and dissolve in water. Fungus does neither." },
+  { sign: "Grey, rough timber that is still hard", meaning: "Weathering. If a bradawl will not go in, it needs a finish, not a repair." },
+];
+
+const placeRows = [
+  { place: "Window sills and bottom rails", kind: "Usually wet rot", look: "Flaking paint, open joints at the corners, soft wood where the upright meets the sill." },
+  { place: "Bay window posts", kind: "Usually wet rot", look: "The bottom few inches, where the post sits on the sill." },
+  { place: "External door frames", kind: "Usually wet rot", look: "The foot of each upright, next to the threshold. It is often soft behind paint that looks fine." },
+  { place: "Garage doors, gates and fascias", kind: "Usually wet rot", look: "Bottom edges, joints and anything below a leaking gutter." },
+  { place: "Flat roof timbers", kind: "Usually wet rot", look: "Joist ends and boarding near a failed covering or a blocked outlet." },
+  { place: "Pitched roof timbers", kind: "Either", look: "Rafter feet, valleys, and the timber round chimneys." },
+  { place: "Floor joists and floorboards", kind: "Either", look: "Joist ends built into outside walls. Bounce, dips, or a gap opening under the skirting." },
+  { place: "Skirting, panelling and door linings", kind: "Either", look: "Warping, wavy paint, or wood that gives when you press it with your thumb." },
+  { place: "Bathrooms and kitchens", kind: "Either", look: "Boards round the toilet, bath, shower and sink. Look for slow leaks at the joints." },
+  { place: "Cellars and timber built into walls", kind: "Either", look: "Lintels, wall plates and fixing blocks in damp masonry." },
+];
+
+const fixRows = [
+  { fix: "Filler", good: "Small, shallow damage with hard timber underneath.", watch: "It carries no load, and it falls out if the wood behind it is soft." },
+  { fix: "Wood hardener", good: "Firming up a thin layer of slightly soft wood before filling.", watch: "It only reaches as far as it soaks in. It does not rebuild a rotten joist, sill or post." },
+  { fix: "Repair resin", good: "Rebuilding a shape on a sound base, where cutting in timber would do more harm.", watch: "It needs dry, firm timber to grip. Structural resin repairs need a proper specification." },
+  { fix: "Splice repair", good: "Rot at one end or one corner, with sound timber next to it.", watch: "The joint must be cut to shed water, with the grain running the same way." },
+  { fix: "New timber alongside", good: "Joists that have lost strength at one end.", watch: "It has to run to solid bearings, not just bridge the bad patch." },
+  { fix: "Full replacement", good: "Rot right through, or too little sound timber left to join to.", watch: "Find the water first, or the new one goes the same way." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-27"
+  />
+
+  <CaseStudyHero
+    eyebrow="Timber Problems guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Rotten timber raked out from the corner of a window sill in Pontefract, with soft, broken wood lying on the stone', width: 1920, height: 1080 }}
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I've found some rotten timber and I'd like your opinion"
+  >
+    <p>Wet rot stays in the timber that is wet. Dry rot can spread, through brick and plaster, to timber somewhere else. Both are fungi, both need damp, and both stop when the wood dries out. This guide shows you how to tell them apart, what causes them, and what it takes to put the timber right.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wet-rot-vs-dry-rot-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wet rot vs dry rot at a glance</h2>
+<p class="text-ink/70 mb-6">No single sign settles it. Look for several from the same column before you decide which one you have.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Wet rot vs dry rot at a glance">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to check</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Wet rot</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Dry rot</th></tr></thead>
+    <tbody>
+      {compareRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.check}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.wet}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.dry}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">The one that matters most is the first. If the fungus has crossed brick or plaster, treat it as dry rot until somebody qualified tells you otherwise.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="what-is-wet-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is wet rot?</h2>
+<p class="text-ink/70 mb-4"><strong>Wet rot</strong> is the everyday kind of wood rot. It is not one fungus but a whole group of them, and they all do much the same thing: they feed on timber that is kept wet, and they stop where the damp stops.</p>
+<p class="text-ink/70 mb-4">There are two sorts, and they look different.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Brown rot</strong> turns the wood darker and makes it crack. Cellar fungus, <em>Coniophora puteana</em>, is the common one indoors.</li>
+  <li><strong>White rot</strong> bleaches the wood and leaves it soft and stringy. This is the one you often get in window and door frames.</li>
+</ul>
+<p class="text-ink/70 mb-4">Either way, wet rot feels spongy while it is wet. Once it dries out, it breaks up in your fingers. Paint often hides it. The film stays in one piece while the wood behind it goes soft, which is why a frame can look tired but sound until you press it.</p>
+<p class="text-ink/70 ">The photo is from a <a href="/blog/flat-roof-repair-wakefield" class="text-oak underline">flat roof repair in Wakefield</a>. Water had been getting in for years. The joists had rotted at one end, over roughly the first metre, where the water sat longest. The rest of the timber was sound. That is typical of wet rot.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <img src="/images/blog/flat-roof-wakefield/04-rotten-flat-roof-joist-end-wakefield.webp" alt="Wet rot in the end of a flat roof joist in Wakefield, with dark, split and crumbling timber" width="1200" height="675" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Wet rot in a flat roof joist in Wakefield. The wood has gone dark, soft and stringy where the water sat.</figcaption>
+</figure>
+<figure>
+  <img src="/images/blog/flat-roof-wakefield/03-water-damaged-flat-roof-timbers-exposed.webp" alt="Rotten OSB deck and wet insulation over flat roof joists after the covering was removed, Wakefield" width="1000" height="563" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same roof with the covering off. The boarding had broken down completely.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="what-is-dry-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is dry rot?</h2>
+<p class="text-ink/70 mb-4"><strong>Dry rot</strong> is one particular fungus, <em>Serpula lacrymans</em>. The name is misleading. It needs damp to start and damp to keep going, like any other rot. It is called dry rot because of how it leaves the timber: dry, brown and crumbling.</p>
+<p class="text-ink/70 mb-6">What sets the dry rot fungus apart is that it can travel. It grows fine strands that carry food and water, and those strands can work through mortar joints and behind plaster to reach timber on the other side. It does not eat the wall. It only passes through it. It mostly attacks softwood, which is what most floors, roofs and skirting boards are made from.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">White growth</h3>
+    <p class="text-ink/70">Soft, white and fluffy like cotton wool in still, damp air. In drier places it is a thin silver-grey skin, often with lemon-yellow patches and a tinge of lilac.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Grey strands</h3>
+    <p class="text-ink/70">Flat or root-like, running over timber, brick or the back of plaster. They can be as thick as a pencil, and they go brittle when they dry.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Rust-red dust</h3>
+    <p class="text-ink/70">These are the spores. A fine, reddish-brown dust that keeps coming back on a floor, shelf or sill can be the first thing anybody notices.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">The fruiting body</h3>
+    <p class="text-ink/70">A tough, fleshy pancake or bracket, rust-red and folded in the middle with a white edge. By the time you see one, the rot has normally been there a while.</p>
+  </div>
+</div>
+<p class="text-ink/70 "><strong>There is no photo of dry rot here</strong> because we only use pictures from our own jobs, and we do not have a clear one. We would rather say so than show you wet rot and call it dry rot. There are good photos in the <a href="https://www.historicenvironment.scot/archives-and-research/publications/publication/?publicationid=b0845edf-c789-43ce-adb1-a598009936b6" class="text-oak underline">Rot in Timber guide from Historic Environment Scotland</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="how-to-tell-wet-rot-from-dry-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to tell wet rot from dry rot</h2>
+<p class="text-ink/70 mb-4">You can learn a lot in ten minutes with a torch and a bradawl or an old screwdriver. Work through it in this order.</p>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li><strong>Press the timber.</strong> Push the point in firmly, across the grain. Sound wood stops it. Rotten wood lets it in, or lifts out in a soft lump instead of a clean splinter.</li>
+  <li><strong>Find where the soft part ends.</strong> Keep pressing, moving away from the worst spot, until the wood is hard. Check every side you can reach.</li>
+  <li><strong>Look at the cracks.</strong> Mostly along the grain points to wet rot. Deep cracks both ways, leaving cubes, point towards dry rot, but do not prove it.</li>
+  <li><strong>Look at what is next to it.</strong> Check the brick, the plaster and the back of the skirting. Growth or strands crossing the wall are the strongest sign of dry rot.</li>
+  <li><strong>Look for red dust</strong> on level surfaces nearby.</li>
+  <li><strong>Try a dry strand.</strong> Dry rot strands snap. Wet rot strands usually stay bendy.</li>
+  <li><strong>Find the water.</strong> If there is an obvious leak right above soft timber, and sound timber either side, it is most likely wet rot.</li>
+</ol>
+<p class="text-ink/70 ">Stop there if you find strands or growth. Pulling more panelling off disturbs the evidence a surveyor needs, and makes it harder to tell how far it had gone. Take photos instead. Never test a joist, stair or lintel by putting your weight on it.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/bay-window-frame-repair-wakefield/rotten-wooden-bay-window-frame-before-repair-wakefield.webp" alt="Cracked and lifting paint at the foot of a wooden bay window post in Wakefield, with soft timber behind it" width="768" height="1024" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Cracked, lifting paint at the foot of a bay window post in Wakefield. The timber behind it was soft.</figcaption>
+</figure>
+<figure>
+  <img src="/images/blog/listed-casement-window-repair-bradford/rotten-timber-cut-out-of-casement-window-bottom-rail.webp" alt="Soft, rotten wood chiselled out of the bottom rail of a casement window, with the chippings lying on the glass" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Rotten wood chiselled out of a casement window rail. Keep going until the timber is hard.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="what-else-it-could-be" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Signs that are easy to get wrong</h2>
+<p class="text-ink/70 mb-6">Plenty of timber gets condemned as dry rot when it is something else. These are the usual mix-ups.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Signs that are easy to get wrong">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you see</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it might be</th></tr></thead>
+    <tbody>
+      {lookalikeRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.meaning}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">The second one catches people out when they buy an old house. The <a href="https://www.spab.org.uk/advice/timber-decaying-fungi" class="text-oak underline">Society for the Protection of Ancient Buildings</a> warns that active dry rot is sometimes reported in a dry building, when what has been found is an old outbreak that finished long ago. Before anyone starts stripping plaster, ask them for the moisture readings.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="what-causes-wet-rot-and-dry-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What causes wet rot and dry rot?</h2>
+<p class="text-ink/70 mb-4">Water. The spores are in the air all the time and do nothing until they land on damp wood. Guidance from the Property Care Association and Historic Environment Scotland gives the same line: timber below about <strong>20% moisture content</strong> will not decay. So behind every bit of rot there is a leak, a gap or a lack of air.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Outside</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Blocked or leaking gutters and downpipes</li>
+  <li>Slipped tiles, worn flashing and failed flat roof coverings</li>
+  <li>Cracked sealant between a frame and the brickwork</li>
+  <li>Paint or stain that has worn through</li>
+  <li>Soil, paving or decking built up above the damp-proof course</li>
+  <li>Blocked or buried airbricks</li>
+</ul>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Inside</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Slow leaks from a toilet, bath, shower, sink or radiator</li>
+  <li>Condensation on cold pipes and windows</li>
+  <li>Joist ends sitting in a damp wall</li>
+  <li>Vinyl or laminate laid over a floor with no air underneath</li>
+  <li>An extension that has cut off the airflow under the old floor</li>
+</ul>
+<p class="text-ink/70 ">A cheap moisture meter helps you compare one spot with another, but do not hang everything on one reading. Meters mostly read near the surface, and salts in old plaster can fool them.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <img src="/images/blog/timber-window-sill-repair/failed-sealant-removed-from-window-sill.webp" alt="Failed sealant raked out from between a timber window frame and the brickwork in Pontefract" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Failed sealant raked out from round a window in Pontefract. Water had been getting in behind the frame.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/bay-window-frame-repair-wakefield/bay-window-corner-post-with-rotten-timber-removed-wakefield.webp" alt="Bay window corner post in Wakefield with the rotten casing cut away and the framing behind exposed" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">A bay window post opened up in Wakefield. An old repair had been cut straight across, the joint opened, and water got in behind it.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="where-timber-rot-starts" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Where timber rot starts in a house</h2>
+<p class="text-ink/70 mb-6">Rot is predictable. It starts where water collects, where end grain is exposed, or where air cannot get in to dry the wood.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Where timber rot starts in a house">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Where</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Most likely</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to look for</th></tr></thead>
+    <tbody>
+      {placeRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.place}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.kind}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.look}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">Outside joinery dries in the wind, so it nearly always has wet rot. Take more care with anything hidden: under a floor, behind panelling, or built into a wall. For windows in particular, see <a href="/blog/can-timber-windows-be-repaired" class="text-oak underline">can timber windows be repaired?</a></p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="rotten-floor-joists-and-floorboards" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Rotten floor joists and floorboards</h2>
+<p class="text-ink/70 mb-4">Floors are where rot matters most, because you cannot see it and you are standing on it. The usual trouble is a <strong>rotten joist end</strong>, where the joist is built into a damp outside wall. The middle of the same joist can be perfectly good.</p>
+<p class="text-ink/70 mb-4">Lift a board near the wall and look along the joists with a torch. Check the ends, the timber they sit on, and the ground below for standing water or old builders&rsquo; rubbish.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Repairing rotten joist ends</h3>
+<p class="text-ink/70 mb-4">The bad end is cut back to sound timber. Then either a new length is joined on, or full-length timber is fixed alongside and carried on a solid bearing. The new end should not go straight back into a wet wall. It is held clear on a joist hanger, or protected with a damp-proof membrane. Structural work may need building control, so check before you start.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Keep the air moving</h3>
+<p class="text-ink/70 mb-4">A timber ground floor stays dry because air blows through underneath it. For new floors, <a href="https://www.gov.uk/government/publications/site-preparation-and-resistance-to-contaminates-and-moisture-approved-document-c" class="text-oak underline">Approved Document C</a> asks for a gap of at least 150mm from the ground to the underside of the floor. It also asks for openings on two opposite walls, of at least 1500mm&sup2; for every metre of wall or 500mm&sup2; for every square metre of floor, whichever is more. Older houses often have less than that, and some of what they have is blocked. Clearing the airbricks costs nothing.</p>
+<p class="text-ink/70 ">A bouncy floor is not always rot. On the job in the photo, <a href="/blog/engineered-oak-floor-joist-repair-wakefield" class="text-oak underline">subsidence had disturbed the supporting walls</a>. We doubled the joists up with new timber.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <img src="/images/blog/floor-joists-engineered-oak-wakefield/doubled-floor-joists-and-noggins-wakefield.webp" alt="Floor taken up in a Wakefield house, with new timber fixed alongside the joists and noggins between them" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A Wakefield floor with new timber fixed alongside the joists. The cause here was movement, not rot, but rotten joists can be strengthened the same way.</figcaption>
+</figure>
+<figure>
+  <img src="/images/blog/flat-roof-wakefield/13-rotten-joist-beside-new-timber-repair.webp" alt="Rotten original joist with new full-length timber fixed beside it on a Wakefield flat roof" width="1350" height="759" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Old and new side by side on the Wakefield flat roof. The new full-length timber carries the load, not the rotten one.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="wet-rot-treatment-and-repair" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wet rot treatment and repair</h2>
+<p class="text-ink/70 mb-4">Treating wet rot is mostly joinery. The chemical part is small, and it comes near the end.</p>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li><strong>Stop the water.</strong> Mend the leak, clear the gutter, renew the sealant. Nothing else is worth doing until this is done.</li>
+  <li><strong>Cut out the rot.</strong> Take the soft timber out until you reach wood that is hard and dry.</li>
+  <li><strong>Let it dry.</strong> Open it up and get air to it. Sealing damp timber behind new paint traps the problem in.</li>
+  <li><strong>Decide on the repair.</strong> That depends on what is left and whether the timber carries weight.</li>
+  <li><strong>Treat what stays.</strong> Brush a fungicidal wood preserver onto the sound timber around the repair, and onto any freshly cut ends.</li>
+  <li><strong>Join in new timber.</strong> Match the shape and the grain, and cut the joint so water runs off it.</li>
+  <li><strong>Seal and finish it.</strong> Every face, and the end grain most of all.</li>
+</ol>
+<p class="text-ink/70 mb-4">On a <a href="/blog/rotten-timber-window-sill-repair-pontefract" class="text-oak underline">commercial building in Pontefract</a> two of the front windows were past filling at the sill and the feet of the uprights. We cut the rot out and let in shaped sapele. All eleven windows on the building were kept.</p>
+<p class="text-ink/70 ">There is no need to treat the brickwork for wet rot. If somebody quotes for injecting the walls, ask them to show you why they think it is dry rot.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <img src="/images/blog/flat-roof-wakefield/06-treating-retained-roof-timbers-for-wet-rot.webp" alt="Wood preserver being brushed onto sound roof joists after the wet rot was scraped back, Wakefield" width="1350" height="759" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Brushing preserver onto the timbers we kept, after the soft wood had been scraped off.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/timber-window-sill-repair/sapele-splice-let-into-window-sill-and-stile.webp" alt="New sapele let into the bottom of a window upright and along the sill in Pontefract" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">New sapele let into the foot of the upright and along the sill, before finishing.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="dry-rot-treatment" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Dry rot treatment: what has to happen</h2>
+<p class="text-ink/70 mb-4">Dry rot starts the same way: find the water and stop it. The difference is that you cannot assume the damage ends where you can see it end.</p>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li><strong>Get it identified.</strong> Treating for the wrong one wastes money or misses the problem.</li>
+  <li><strong>Find how far it goes.</strong> That usually means lifting boards, taking off skirting and removing some plaster, until there is clear, sound material all round.</li>
+  <li><strong>Dry the building.</strong> This is the real cure. Air and time do more than chemicals.</li>
+  <li><strong>Remove timber that has failed,</strong> and clear away the growth and any old wood lying under the floor.</li>
+  <li><strong>Treat where it is justified.</strong> Sound timber nearby gets a fungicide. Infected masonry may be treated too, but soaking a whole wall makes it take longer to dry.</li>
+  <li><strong>Keep new timber off damp walls,</strong> using treated timber, hangers, an air gap or a membrane.</li>
+</ol>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">How much should be cut out?</h3>
+<p class="text-ink/70 mb-4">You may be told that everything within a metre of the last sign of dry rot has to go. The <a href="https://www.spab.org.uk/advice/timber-decaying-fungi" class="text-oak underline">SPAB</a> says routinely cutting back 0.3m to 1m past the decay is rarely justified. The <a href="https://www.property-care.org/media/hjslby5m/guidance-document-fungal-decay-in-buildings-8.pdf" class="text-oak underline">Property Care Association guidance</a> leaves it to the surveyor, and allows for keeping sound or historic timber that will dry out. In an old building, that can save a lot of good material.</p>
+<p class="text-ink/70 ">If the building is listed, talk to the council&rsquo;s conservation officer before opening up or replacing anything. Some of that work may need listed building consent.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+<div>
+<h2 id="filler-hardener-or-new-timber" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Filler, wood hardener, resin or new timber?</h2>
+<p class="text-ink/70 mb-4">Shops sell plenty of products for wood rot repair, and most have a proper use. The trouble comes when they are asked to do the job of the timber.</p>
+<p class="text-ink/70 mb-4">Press the wood underneath. If it is firm, fill it. If there is nothing firm there, cut it out.</p>
+<p class="text-ink/70 ">A splice joint on outside timber should slope down towards the outside face, so water runs out of it. The bay window posts in Wakefield had been repaired before with joints cut straight across. They held water and rotted again. We recut them at 45 degrees. The <a href="/blog/bay-window-frame-repair-wakefield" class="text-oak underline">bay window frame repair</a> shows how it was done.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/bay-window-frame-repair-wakefield/softwood-splice-repair-at-bay-window-frame-base-wakefield.webp" alt="New softwood spliced into the foot of a bay window post in Wakefield, before painting" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">New softwood spliced into the foot of a bay window post, before it was painted.</figcaption>
+</figure>
+</div>
+</div>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Filler, wood hardener, resin or new timber?">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Repair</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good for</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to watch</th></tr></thead>
+    <tbody>
+      {fixRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.fix}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.good}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.watch}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-urgent-is-timber-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How urgent is it?</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Keep off it and get help now</h3>
+    <p class="text-ink/70">A floor that has dropped, a stair that moves, a sagging ceiling, or a crack opening over a door or window. The timber may no longer be holding.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Get it looked at this week</h3>
+    <p class="text-ink/70">Growth or strands on a wall, a fruiting body, red dust that keeps coming back, or a strong mushroom smell from under a floor.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Book it in</h3>
+    <p class="text-ink/70">Soft window sills, door frames and fascias. Stop the water now if you can, and get it repaired before another winter.</p>
+  </div>
+</div>
+<p class="text-ink/70 ">Whatever it is, fix the leak today. Drying the timber stops either kind of rot from going any further, and it is often the cheapest part of the whole job.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="rot-insurance-and-buying-a-house" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Insurance, surveys and buying a house with rot</h2>
+<p class="text-ink/70 mb-4"><strong>Insurance.</strong> Do not count on it. The <a href="https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/home-insurance/gradual-damage" class="text-oak underline">Financial Ombudsman Service</a> says policies often exclude damage that happens gradually, and that some exclude rot by name. If the rot came from something your policy covers, such as a burst pipe, tell your insurer and take photos before anything is ripped out.</p>
+<p class="text-ink/70 mb-4"><strong>Buying.</strong> If a survey mentions rot, ask which kind, whether it is active, how wet the timber is and where the water is coming from. A lender may want a specialist report before it will lend. A soft window sill is an ordinary repair. Dry rot under a floor needs opening up before anybody can tell you what it will take.</p>
+<p class="text-ink/70 "><strong>Selling.</strong> Put the cause right first, and keep photos and paperwork for the repair. A buyer&rsquo;s surveyor will want to see that the damp was dealt with, not just the timber.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="how-to-prevent-timber-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to prevent timber rot</h2>
+<p class="text-ink/70 mb-4">Dry wood does not rot. There are timbers in Yorkshire that have been up for centuries because somebody kept the roof on and the gutters clear.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Clear the gutters every autumn, and go out in the rain to see where they drip.</li>
+  <li>Keep airbricks open, and keep soil and paving below the damp-proof course.</li>
+  <li>Repaint or restain outside timber before the finish breaks down, not after.</li>
+  <li>Look at the sealant round windows and doors once a year.</li>
+  <li>Mend small leaks straight away, and check the floor underneath once it has dried.</li>
+  <li>Use extractor fans, and do not block the vents.</li>
+  <li>Press the sills and the feet of the door frames every spring. It takes five minutes.</li>
+</ul>
+<p class="text-ink/70 ">New timber in a risky spot should be a durable species or pre-treated, with the cut ends treated again on site.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/timber-window-sill-repair/treating-window-sill-with-wood-preserver.webp" alt="Wood preserver being brushed along the bottom edge of a bare timber window in Pontefract" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Preserver going onto bare timber in Pontefract, before the finish goes over it.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="who-to-call-about-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joiner, surveyor or rot specialist?</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">A joiner</h3>
+    <p class="text-ink/70">Rot in windows, doors, frames, sills, fascias, skirting and floors where the cause is clear. That is <a href="/services/timber-repair" class="text-oak underline">timber repair</a>, and it is our work.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">An independent surveyor</h3>
+    <p class="text-ink/70">You think it is dry rot, you cannot find the water, or the timber is structural. They have nothing to sell you but the answer, which is why the SPAB recommends one.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">A damp and timber specialist</h3>
+    <p class="text-ink/70">Dry rot has been confirmed and walls or hidden timber need treating. Look for membership of a recognised trade body, and a written report with moisture readings.</p>
+  </div>
+</div>
+<p class="text-ink/70 ">We will tell you plainly if it is not a joiner&rsquo;s job. When dry rot has been in a building, the usual order is survey, drying and treatment first, then the joinery put back. If you have found small round holes as well as soft timber, read about <a href="/services/woodworm-treatment" class="text-oak underline">woodworm treatment</a> too. If you are weighing up whether something is worth saving, see <a href="/repair-or-replace" class="text-oak underline">how we decide between repair and replacement</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wet-rot-and-dry-rot-repair-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wet rot and dry rot repair in Wakefield, Pontefract and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality}. We repair rotten timber in <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>: window sills, rotten window frames and door frames, bay windows, floor joists, floorboards and roof timbers. Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience, much of it in old buildings.</p>
+<p class="text-ink/70 ">Every photo in this guide is from our own jobs in Wakefield, Pontefract and Greengates in Bradford. The technical points were checked against published guidance from the <a href="https://www.property-care.org/media/hjslby5m/guidance-document-fungal-decay-in-buildings-8.pdf" class="text-oak underline">Property Care Association</a>, the <a href="https://www.spab.org.uk/advice/timber-decaying-fungi" class="text-oak underline">SPAB</a>, <a href="https://www.historicenvironment.scot/archives-and-research/publications/publication/?publicationid=b0845edf-c789-43ce-adb1-a598009936b6" class="text-oak underline">Historic Environment Scotland</a> and <a href="https://www.buildingconservation.com/articles/envmon/timber_decay.htm" class="text-oak underline">Building Conservation</a>. It is general advice. What your timber needs has to be decided by looking at it.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Found soft timber and not sure what it is?"
+    text="Send a close photo of the damage, one from further back, and one of anything growing on the wall or timber. Rob will give you an honest first view, and tell you if it needs a surveyor instead."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I've found some rotten timber and I'd like your opinion"
+    related={[
+      { name: 'Timber repair', href: '/services/timber-repair' },
+      { name: 'Timber window repair', href: '/services/windows' },
+      { name: 'Rotten window sill repair', href: '/blog/rotten-timber-window-sill-repair-pontefract' },
+      { name: 'Repair or replace?', href: '/repair-or-replace' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

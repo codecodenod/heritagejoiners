@@ -28,7 +28,7 @@ Timber windows get condemned far too quickly. A bit of soft wood at the bottom o
 
 ## Can Rotten Timber Windows Usually Be Repaired?
 
-The honest answer is usually yes, but it depends where the rot is and how much sound timber is left around it. Localised decay — a soft rail end, a tired section of sill — is a different proposition to a window that has failed all over.
+The honest answer is usually yes, but it depends where [the rot](/guides/wet-rot-vs-dry-rot) is and how much sound timber is left around it. Localised decay — a soft rail end, a tired section of sill — is a different proposition to a window that has failed all over.
 
 A window has to be judged as one thing. The frame, sill, sashes and joints work together, so it's the condition of the whole unit that decides the route, not one soft spot on its own. It's also worth being realistic about what you can see: the visible damage often understates the extent, because timber can be soft behind paint that still looks intact. Photographs give a useful first view, but they don't replace opening the area up and testing the timber properly. That repair-first approach is the same one behind our [timber window repairs](/services/windows) — keep what's sound, replace only what has genuinely failed.
 

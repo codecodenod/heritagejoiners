@@ -83,7 +83,7 @@ This is the point where flat roof repairs tend to go one of two wrong ways. Eith
 
 ## Treating the wet rot the right way
 
-The recognised way to deal with wet rot is straightforward in principle, and it's what guidance from bodies such as Historic England sets out: stop the water getting in, let the timber dry, remove what's genuinely lost its strength, and treat and keep what's still sound. Wet-rot fungus can't keep working once the timber is dry — the water is the real problem, not the wood itself.
+The recognised way to deal with wet rot is straightforward in principle, and it's what guidance from bodies such as Historic England sets out: stop the water getting in, let the timber dry, remove what's genuinely lost its strength, and treat and keep what's still sound. Wet-rot fungus can't keep working once the timber is dry — the water is the real problem, not the wood itself. If you are not sure which kind you have, see our guide to [wet rot vs dry rot](/guides/wet-rot-vs-dry-rot).
 
 So that's what we did. The moment the old covering came off, the source of the water was gone. We scraped back all the loose, soft, friable material until we were down to firm timber, then treated the retained timbers with a fungicidal wet-rot preservative.
 
