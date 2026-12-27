@@ -1,0 +1,538 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is Rob's own. Do not add the 600x600 supplier photos
+// used on the staircase service pages.
+const { url } = siteConfig;
+const title = 'Parts of a Staircase Explained';
+const description = 'The parts of a staircase explained by a joiner, with photos: treads, risers, strings, newel posts, spindles, handrails, landings and single to triple winders.';
+const canonicalUrl = `${url}/guides/parts-of-a-staircase`;
+const heroImage = '/images/case-studies/snow-hill-staircase/oak-staircase-renovation-black-metal-spindles-snow-hill-wakefield.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the main parts of a staircase?", answer: "The steps are made of treads and risers, held between two sloping boards called strings. The guard on the open side is the balustrade, made up of newel posts, a handrail, a base rail and spindles. A stair that turns will also have winders or a landing." },
+  { question: "What is the post at the bottom of the stairs called?", answer: "It is the newel post. The handrail and the outer string are both fixed into it, so it does structural work as well as finishing off the balustrade. There is normally another at the top, and one at each turn." },
+  { question: "What is the difference between a banister and a balustrade?", answer: "In everyday use, nothing. Balustrade is the trade word for the whole guard, meaning the newels, handrail, base rail and spindles. Banister is what most people call the same thing, although some use it for the handrail alone." },
+  { question: "Is a spindle the same as a baluster?", answer: "Yes. They are two names for the uprights between the handrail and the base rail. Spindle is the word you will hear most in the UK." },
+  { question: "What is the difference between a tread and a going?", answer: "The tread is the board itself. The going is a measurement: the depth from the front edge of one step to the front edge of the next. Because the nosing overhangs the step below, the tread board is deeper than the going." },
+  { question: "What is a triple winder staircase?", answer: "It normally means a staircase with three separate turns, each made with tapered steps. Some people use it for a single corner made with three tapered steps, which is a different stair. When asking for a price, say how many corners the stair turns." },
+  { question: "How far apart should stair spindles be?", answer: "In a building that children under five may use, Approved Document K says a 100mm sphere should not be able to pass through the guarding. That is the gap between spindles, not the distance from centre to centre." },
+  { question: "Why do stairs creak?", answer: "Usually because two pieces of timber have come slightly loose and rub when you step on them. The common causes are a tread moving against a riser, a wedge that has worked loose underneath, or a glue block that has dropped off." },
+  { question: "Can you replace the banister without replacing the stairs?", answer: "Usually, yes. If the strings, treads and risers are sound, the handrail, base rail and spindles can be replaced and the newels either clad or replaced, with the staircase left where it is." },
+];
+
+const contents = [
+  { id: "staircase-parts-at-a-glance", text: "Staircase parts at a glance" },
+  { id: "treads-risers-and-nosings", text: "Treads, risers and nosings" },
+  { id: "rise-going-and-pitch", text: "Rise, going and pitch" },
+  { id: "stair-strings", text: "Stair strings" },
+  { id: "what-holds-a-staircase-together-underneath", text: "What holds a staircase together underneath" },
+  { id: "newel-posts-and-caps", text: "Newel posts and caps" },
+  { id: "handrails-and-base-rails", text: "Handrails and base rails" },
+  { id: "stair-spindles-and-the-balustrade", text: "Stair spindles and the balustrade" },
+  { id: "landings", text: "Landings" },
+  { id: "what-is-a-winder-staircase", text: "What is a winder staircase?" },
+  { id: "single-double-and-triple-winder-staircases", text: "Single, double and triple winder staircases" },
+  { id: "staircase-measurements-and-building-regulations", text: "Staircase measurements and Building Regulations" },
+  { id: "which-staircase-parts-can-be-replaced", text: "Which staircase parts can be replaced?" },
+  { id: "common-staircase-faults", text: "Common staircase faults and the part to blame" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "staircase-work-across-west-yorkshire", text: "Staircase work across West Yorkshire" },
+];
+
+const staircaseParts = [
+  { part: "Tread", meaning: "The flat part you stand on." },
+  { part: "Riser", meaning: "The upright board between one tread and the next." },
+  { part: "Nosing", meaning: "The front edge of the tread, usually standing slightly proud of the riser below." },
+  { part: "String", meaning: "The long sloping board at each side that carries the treads and risers. Also called a stringer." },
+  { part: "Wall string", meaning: "The string fixed against the wall." },
+  { part: "Outer string", meaning: "The string on the open side of the stair." },
+  { part: "Wedges and glue blocks", meaning: "Hidden timber on the underside that locks the treads and risers tight." },
+  { part: "Carriage", meaning: "A rough timber bearer under the middle of a wider stair, there to stop it flexing." },
+  { part: "Newel post", meaning: "The large upright post at the bottom, top or turn of a stair." },
+  { part: "Half newel", meaning: "A half-thickness post fixed to the wall where a landing balustrade ends." },
+  { part: "Newel cap", meaning: "The finishing piece on top of the newel." },
+  { part: "Handrail", meaning: "The rail you hold." },
+  { part: "Base rail", meaning: "The lower rail that the spindles stand in, fixed on top of the string or along the landing." },
+  { part: "Spindle", meaning: "The upright between the base rail and the handrail. Also called a baluster." },
+  { part: "Balustrade", meaning: "The whole guard: newels, handrail, base rail and spindles together. Most people call it the banister." },
+  { part: "Flight", meaning: "An unbroken run of steps between one floor or landing and the next." },
+  { part: "Landing", meaning: "The level platform at the top of a flight, or part-way up where the stair turns." },
+  { part: "Winder", meaning: "A tapered step that turns the stair round a corner without a landing." },
+  { part: "Kite winder", meaning: "The middle step in a turn of three winders, named after its shape." },
+  { part: "Bullnose step", meaning: "A bottom step with a rounded corner at one or both ends." },
+  { part: "Curtail step", meaning: "A bottom step that sweeps round past the newel in a fuller curve." },
+  { part: "Apron", meaning: "The board covering the edge of the floor where the stairwell opening has been cut." },
+];
+
+const stairRules = [
+  { item: "Rise", figure: "150mm to 220mm", note: "The height of each step. Every rise in the flight should be the same." },
+  { item: "Going", figure: "220mm to 300mm", note: "The depth of each step, measured from nosing to nosing." },
+  { item: "Twice the rise plus the going", figure: "550mm to 700mm", note: "The check that a step suits a natural stride." },
+  { item: "Pitch", figure: "42° at most", note: "The slope of the stair." },
+  { item: "Headroom", figure: "At least 2m", note: "Measured straight up from the line of the nosings. There is a reduced allowance for some loft conversions." },
+  { item: "Handrail height", figure: "900mm to 1000mm", note: "Measured to the top of the rail. A stair 1000mm wide or more needs a handrail on both sides." },
+  { item: "Guarding height", figure: "900mm", note: "For stairs and landings inside a single family home." },
+  { item: "Gaps in the guarding", figure: "A 100mm sphere must not pass through", note: "Where children under five may use the building. The same limit applies to open risers." },
+  { item: "Narrow end of a winder", figure: "At least 50mm", note: "Measured where the step tapers in towards the newel." },
+];
+
+const stairTurns = [
+  { type: "Straight", turns: "None", note: "One flight, bottom to top. The simplest to make and to fit, but it needs the longest run of floor." },
+  { type: "Single winder", turns: "One, usually 90°", note: "One set of tapered steps, at the bottom, the top or part-way up." },
+  { type: "Double winder", turns: "Two", note: "Two sets of tapered steps. Turn the same way twice and you finish facing back the way you came." },
+  { type: "Triple winder", turns: "Three", note: "Three sets of tapered steps, used where the stairwell is very tight." },
+  { type: "Quarter landing", turns: "One, 90°", note: "A square platform in the corner instead of winders." },
+  { type: "Half landing", turns: "One, 180°", note: "A platform the width of both flights, with the second flight running back alongside the first." },
+];
+
+const replaceable = [
+  { part: "Spindles", answer: "Yes", note: "Often the simplest change if the handrail and newels are good." },
+  { part: "Handrail and base rail", answer: "Yes", note: "Normally changed together, because the grooves have to suit the same spindles." },
+  { part: "Newel post", answer: "Often", note: "A sound newel can be clad in oak. A loose or rotten one has to be fixed or replaced first." },
+  { part: "Newel cap", answer: "Yes", note: "Only the finishing piece." },
+  { part: "Treads and risers", answer: "Sometimes", note: "They can be clad in oak, or a damaged one repaired. Cladding alters the top and bottom step heights, so that has to be allowed for." },
+  { part: "Strings", answer: "Rarely", note: "They hold the stair together. They can be painted, clad or repaired in place." },
+  { part: "Winders", answer: "Rarely", note: "They are built into the strings and the newel. Changing the turn usually means a new staircase." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-27"
+  />
+
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title="Parts of a Staircase Explained"
+    image={{ src: heroImage, alt: 'Finished staircase in Snow Hill, Wakefield, showing oak newel posts and caps, handrails, base rails, black metal spindles and black strings', width: 1080, height: 1920 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I'd like to discuss a staircase job"
+  >
+    <p>The main parts of a staircase are the treads and risers that make the steps, the strings that hold them up, and the balustrade of newel posts, handrail, base rail and spindles that stops you falling off. This guide goes through each one, what it does and what goes wrong with it, using photos from our own jobs.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="staircase-parts-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Staircase parts at a glance</h2>
+<p class="text-ink/70 mb-6">If you only need the right word for something, it is probably in this table. Each part is covered properly further down.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Staircase parts at a glance">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">What it is</th></tr></thead>
+    <tbody>
+      {staircaseParts.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-6 text-ink/70 align-top">{row.meaning}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="treads-risers-and-nosings" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Treads, risers and nosings</h2>
+<p class="text-ink/70 mb-4">The <strong>tread</strong> is the flat board you step on. The <strong>riser</strong> is the upright board that closes the gap between one tread and the next. Together they make a step, and on a traditional timber stair they also stiffen each other, because the riser holds up the front of the tread above it.</p>
+<p class="text-ink/70 mb-4">The <strong>nosing</strong> is the front edge of the tread, where it stands forward of the riser. It gives your foot a little more to land on without making the staircase any longer. It also takes the most wear, so it is usually the first part of a tread to split or round over.</p>
+<p class="text-ink/70 mb-4">Nosings make fitting harder too. The photo shows a cardboard template from our Snow Hill job, made so that oak could be fitted round a newel post. The straight cuts are the treads and risers. The rounded notches are where the nosings stick out.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Open risers</h3>
+<p class="text-ink/70 mb-4">Some stairs have no risers, or only a rail under the back of each tread, so you can see through them. These are called open riser or open tread stairs. The external oak stairs at <a href="/case-studies/counting-house/oak-staircases" class="text-oak underline">The Counting House</a> are made this way, with non-slip metal treads and an oak rail below each one. Outdoors, it lets rain drain through instead of sitting on the timber.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Shaped bottom steps</h3>
+<p class="text-ink/70 ">The bottom step is often wider than the rest. A <strong>bullnose</strong> step has a rounded corner. A <strong>curtail</strong> step carries on round in a fuller curve past the newel. Both make the foot of the stairs easier to walk onto from the side.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <img src="/images/case-studies/snow-hill-staircase/cardboard-template-oak-newel-post-cladding-stair-nosings-wakefield.webp" alt="Cardboard template cut to the shape of stair treads, risers and rounded nosings, laid on an oak board" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The shape of a staircase from the side. Straight cuts for the treads and risers, round notches for the nosings.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-oak-staircase-non-slip-treads-flight.webp" alt="Looking down an oak staircase with non-slip metal treads and open risers at The Counting House, Pontefract" width="750" height="1000" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Open risers at The Counting House, Pontefract, with metal treads between oak strings.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="rise-going-and-pitch" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Rise, going and pitch</h2>
+<p class="text-ink/70 mb-4">These three are measurements, not parts, but no staircase can be made without them.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Rise</strong> is the height from the top of one tread to the top of the next.</li>
+  <li><strong>Going</strong> is the depth from the front edge of one tread to the front edge of the next.</li>
+  <li><strong>Pitch</strong> is the slope of the stair, taken along the line of the nosings.</li>
+</ul>
+<p class="text-ink/70 ">The going is always less than the depth of the tread board, because the nosing overhangs the step below. People often measure the tread, order from that, and end up with the wrong stair.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3">A worked example</h3>
+<p class="text-ink/70 mb-4">Say it is 2600mm from finished floor to finished floor. Divide that into 13 rises and each one is 200mm. The top step is the floor itself, so 13 rises need only 12 treads.</p>
+<p class="text-ink/70 mb-4">Give each step a 230mm going. Twice the rise plus the going comes to 630mm, which is within the usual 550mm to 700mm. The pitch works out at about 41 degrees, just under the 42 degree limit for a private stair in England.</p>
+<p class="text-ink/70 ">The limits have to be checked together. A 220mm rise is allowed and a 220mm going is allowed, but put them in the same stair and the pitch is 45 degrees, which is too steep. At a 220mm rise the going needs to be about 245mm.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="stair-strings" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Stair strings</h2>
+<p class="text-ink/70 mb-4">The <strong>strings</strong> are the two long boards that run up the sides of the staircase. They carry the load from every step down to the floor. You will also hear them called stringers, which means the same thing.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>The <strong>wall string</strong> is fixed against the wall.</li>
+  <li>The <strong>outer string</strong> is on the open side. It is fixed into a newel post at each end, and the balustrade stands on it.</li>
+</ul>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Closed strings and cut strings</h3>
+<p class="text-ink/70 mb-4">On a <strong>closed string</strong>, the top edge is a straight line. Slots called housings are cut into the inside face, and the ends of the treads and risers sit in them. From the side you see only a sloping board. It is the kind found in most ordinary houses, and the kind in the first photo.</p>
+<p class="text-ink/70 mb-4">On a <strong>cut string</strong>, also called an open string, the top edge is cut away in steps so the ends of the treads show. The spindles usually stand directly on the treads, so there is no base rail. It is harder to make, and you see it more often in older and grander houses.</p>
+<p class="text-ink/70 ">On the Snow Hill stairs the closed strings were painted black, with a strip of oak along the edge to cover the joint with the plasterboard. The second photo shows a much heavier string, cut from solid oak for the stairs at The Counting House.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/snow-hill-staircase/oak-newel-black-string-oak-strip-staircase-snow-hill-wakefield.webp" alt="Side view of a staircase with a black painted closed string, oak base rail, black metal spindles and an oak-clad newel post" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">A closed string, painted black. The oak base rail sits on top of it and the spindles stand in the rail.</figcaption>
+</figure>
+<figure>
+  <img src="/images/case-studies/counting-house/the-counting-house-oak-stair-string-tenon-workshop.webp" alt="Solid oak stair string on the workshop bench with a tenon cut on the end, beside a template with sloping slots" width="1080" height="810" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">An oak string for The Counting House with the tenon cut on its end, ready for the newel. The board beside it is a template with sloping slots for the steps.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="what-holds-a-staircase-together-underneath" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What holds a staircase together underneath</h2>
+<p class="text-ink/70 mb-6">Turn a traditional timber staircase over and you find the parts that do the quiet work. They are normally hidden behind plasterboard or inside the cupboard under the stairs.</p>
+<div class="grid grid-cols-1 gap-4 mb-6">
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Wedges</h3>
+    <p class="text-ink/70">Long tapered pieces, glued and driven into the string housings behind the treads and risers. They push each board tight against the face of its slot.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Glue blocks</h3>
+    <p class="text-ink/70">Small blocks glued into the corner where the tread meets the riser. They stop the two moving against each other, which is what makes a stair creak.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Carriage</h3>
+    <p class="text-ink/70">A rough bearer up the middle of a wider stair, with brackets supporting each tread. Narrower stairs often do without one.</p>
+  </div>
+</div>
+<p class="text-ink/70 ">This is why a creak is much easier to cure from below. If you can get at the underside, a loose wedge or a missing glue block can be put right properly. From above, you are working blind.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-fitting-stair-treads-from-below.webp" alt="Joiner fitting metal stair treads from below between the oak strings of the staircase at The Counting House, Pontefract" width="1080" height="1350" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Fitting the metal treads at The Counting House from underneath, with an oak string on each side.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="newel-posts-and-caps" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Newel posts and caps</h2>
+<p class="text-ink/70 mb-4">The <strong>newel posts</strong> are the big uprights at the bottom, the top and each turn of the stairs. They are not just there for looks. The outer string and the handrail are both fixed into them, so if a newel is loose, the whole balustrade is loose.</p>
+<p class="text-ink/70 mb-4">On a jointed staircase the ends of the strings are cut with tenons that fit into mortices in the newel. The second photo shows oak tenons cut for the stairs at The Counting House. A joint like that holds because of its shape, not because of a bracket.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>A <strong>newel cap</strong> covers the end grain on top. It can be flat, pyramid, ball or acorn shaped.</li>
+  <li>A <strong>half newel</strong> is fixed to the wall where a landing balustrade ends.</li>
+  <li>A <strong>newel drop</strong> is the bottom of an upper newel where it hangs below the ceiling or the string, often with its own cap.</li>
+</ul>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Clad or replaced?</h3>
+<p class="text-ink/70 ">A newel that is sound but dated does not have to come out. In the first photo, the tall post has been clad in oak with mitred corners and the short one in front is still bare softwood. How that is done is written up in the <a href="/case-studies/snow-hill-oak-staircase-wakefield" class="text-oak underline">Snow Hill staircase case study</a>. A newel that moves when you push it needs fixing first, because cladding will only hide the problem.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/snow-hill-staircase/oak-newel-post-cladding-beside-bare-newel-snow-hill-wakefield.webp" alt="Tall newel post clad in oak with a square cap, beside a shorter bare softwood newel post, Snow Hill, Wakefield" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Two newels side by side: one clad in oak and capped, one still to do.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-oak-staircase-tenons-newels-workshop.webp" alt="Oak staircase timbers in the workshop with tenons cut on the ends" width="633" height="1000" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Tenons cut on oak for The Counting House stairs. Each one fits into a matching mortice.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="handrails-and-base-rails" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Handrails and base rails</h2>
+<p class="text-ink/70 mb-4">The <strong>handrail</strong> is the part you hold. It can be a plain square section, or a moulded shape that fits the hand. On most stairs in ordinary houses it runs from newel to newel. A continuous handrail passes over the tops of the newels in one flowing line, using curved fittings to get round the corners.</p>
+<p class="text-ink/70 mb-4">The <strong>base rail</strong> is the lower rail. It sits on top of a closed string, or runs along the floor at the edge of a landing. The bottom of every spindle stands in it.</p>
+<p class="text-ink/70 mb-4">Most handrails and base rails have a groove along their length. The spindles sit in the groove, and small strips called <strong>fillets</strong> or infill are cut to fit between them. The fillets set the gaps and lock the spindles in place.</p>
+<p class="text-ink/70 mb-4">On a slope, the handrail and base rail have to run exactly parallel. If they do not, every spindle comes out a slightly different length and your eye picks it up straight away.</p>
+<p class="text-ink/70 ">A rail fixed to the wall on brackets, on the closed side of the stairs, is simply called a wall handrail.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/snow-hill-staircase/square-oak-handrail-grooved-for-metal-spindles-wakefield.webp" alt="Underside of a square oak handrail showing the groove for metal spindles" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">The underside of an oak handrail, grooved to take metal spindles.</figcaption>
+</figure>
+<figure>
+  <img src="/images/case-studies/snow-hill-staircase/mitred-oak-base-rail-return-at-newel-post-wakefield.webp" alt="Grooved oak base rail with a mitred corner turning into the foot of a newel post" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A base rail on a landing, turned into the newel with a mitred corner.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="stair-spindles-and-the-balustrade" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Stair spindles and the balustrade</h2>
+<p class="text-ink/70 mb-4"><strong>Spindles</strong> are the uprights that fill the space between the handrail and the base rail. Baluster is the older name for the same thing. Put the newels, rails and spindles together and you have the <strong>balustrade</strong>, or the banister as most people call it.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Turned spindles</strong> are shaped on a lathe, like the timber ones in the first photo.</li>
+  <li><strong>Square or stop chamfered spindles</strong> are plainer. A stop chamfer takes the corners off the middle and leaves the ends square.</li>
+  <li><strong>Metal spindles</strong> are thinner, so they let more light through. They can be plain, twisted, or looped like the ones in the second photo.</li>
+</ul>
+<p class="text-ink/70 mb-4">Setting out is what makes or breaks a balustrade. The spacing is worked out for each run separately, so that the gaps are equal and the pattern finishes sensibly at both newels. Start at one end with a full gap and hope for the best, and you finish with an odd one at the other.</p>
+<p class="text-ink/70 mb-4">The gap itself matters as well. In a building that children under five may use, a 100mm sphere should not be able to pass through anywhere in the guarding, and it should not be easy to climb.</p>
+<p class="text-ink/70 ">If you are thinking of changing yours, <a href="/services/banister-replacement" class="text-oak underline">banister replacement</a> covers the options.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <img src="/images/services/extensions-conversions/loft-conversion-staircase-and-landing-balustrade.webp" alt="Timber staircase to a loft conversion with turned spindles, a moulded handrail, base rail and a square newel post with a cap" width="1672" height="941" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Turned timber spindles on a loft conversion staircase. You can also see the newel cap, the base rail and the string.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/snow-hill-staircase/fitting-black-metal-spindles-oak-landing-balustrade-wakefield.webp" alt="Black metal spindles, plain and looped, being fitted between an oak base rail and handrail on a landing" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Black metal spindles going in on the landing at Snow Hill, plain bars and loops set out in a pattern.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="landings" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Landings</h2>
+<p class="text-ink/70 mb-4">A <strong>landing</strong> is the level area at the top or bottom of a flight, or part-way up where the stairs turn. The one part-way up gives you somewhere to rest and breaks a fall, which is the main argument for a landing over winders when there is room for it.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>A <strong>quarter landing</strong> is a square platform where the stairs turn 90 degrees.</li>
+  <li>A <strong>half landing</strong> is as wide as both flights, and the stairs turn back on themselves.</li>
+  <li>The <strong>apron</strong> is the board that covers the cut edge of the floor around the stairwell.</li>
+  <li>A <strong>landing balustrade</strong> guards the open edge. Its base rail is fixed to the floor, not to a string.</li>
+</ul>
+<p class="text-ink/70 ">The awkward spot is where the sloping handrail from the flight meets the level one on the landing. They arrive at different heights, and the newel between them has to be tall enough to take both. That is why the newels at the head of a flight are often taller than the one at the bottom.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/snow-hill-staircase/oak-landing-balustrade-and-black-string-snow-hill-wakefield.webp" alt="Landing balustrade with an oak base rail fixed along the floor, oak newels and black metal spindles, with the next flight rising behind" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">A landing balustrade, with the next flight and its string going up behind.</figcaption>
+</figure>
+<figure>
+  <img src="/images/case-studies/counting-house/the-counting-house-oak-staircase-frame-strings-landing.webp" alt="Oak staircase frame at The Counting House, Pontefract, before the treads were fitted, showing the string, handrail, newel posts and braced landing" width="1080" height="810" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The Counting House stairs before the treads went in. You can pick out the newels, the string, the handrail, and the landing on its posts with curved braces.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="what-is-a-winder-staircase" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is a winder staircase?</h2>
+<p class="text-ink/70 mb-4">A <strong>winder</strong> is a tapered step, narrow at the inside and wide at the outside. A winder staircase uses a set of them to turn a corner, so the stairs keep climbing through the turn instead of stopping at a landing. That saves floor space, which is why winders are so common in terraced houses and loft conversions.</p>
+<p class="text-ink/70 mb-4">A 90 degree turn is usually made with three winders. Seen from above, the middle one runs into the outside corner and is shaped like a kite, so it is called the <strong>kite winder</strong>.</p>
+<p class="text-ink/70 mb-4">In the first photo you can see bare winders fanning in towards the newel. All of them meet the same post, each at a different height and angle. That is why the newel at a turn is the hardest one on the staircase to fit or to clad.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Walking on winders</h3>
+<p class="text-ink/70 ">The inside of a winder is narrow, so the safe place to walk is towards the middle or the outside, with a hand on the rail. For the same reason, a worn nosing or loose carpet matters more on a winder than anywhere else on the stairs.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/snow-hill-staircase/oak-clad-newel-post-winder-stairs-snow-hill-wakefield.webp" alt="Tapered winder treads fanning in to the foot of a newel post, with the straight flight rising behind, Snow Hill, Wakefield" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover object-bottom" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Winders at the foot of the attic stairs, Snow Hill. The tapered treads all run in to the newel.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-oak-bar-stair-fluted-newel.webp" alt="Timber stair with tapered steps at the bottom turning into a straight flight, The Counting House, Pontefract" width="563" height="1000" loading="lazy" class="w-full h-full object-cover object-bottom" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Tapered steps at the bottom of the bar stairs in The Counting House, Pontefract.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="single-double-and-triple-winder-staircases" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Single, double and triple winder staircases</h2>
+<p class="text-ink/70 mb-6">Staircase makers normally use single, double and triple to count the <strong>turns</strong>, not the steps. So a single winder staircase turns one corner, even though that corner probably has three tapered steps in it.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Single, double and triple winder staircases">
+  <table class="w-full min-w-[38rem] text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">Layout</th><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">Turns</th><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">What it means</th></tr></thead>
+    <tbody>
+      {stairTurns.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-6 text-ink align-top">{row.type}</td><td class="border-b border-ink/10 py-3 pr-6 text-ink/70 align-top">{row.turns}</td><td class="border-b border-ink/10 py-3 pr-6 text-ink/70 align-top">{row.note}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6 mb-4">Not everybody uses the words the same way. Some people say &ldquo;triple winder&rdquo; or &ldquo;three winder&rdquo; and mean one corner made with three steps. When you ask for a price, say how many corners the stairs turn, whether they go left or right on the way up, and whether each turn is at the bottom, middle or top. A photo or a rough sketch settles it.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Winders or a landing?</h3>
+<p class="text-ink/70 ">If there is room, a landing is easier to walk on and easier to get furniture round. If there is not, winders let the same staircase fit into a shorter space. In an existing house the stairwell has often made that decision already.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="staircase-measurements-and-building-regulations" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Staircase measurements and Building Regulations</h2>
+<p class="text-ink/70 mb-6">These are the main figures for a private stair, meaning one that serves a single home, from Approved Document K. It is the government guidance for England. Wales, Scotland and Northern Ireland have their own.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Staircase measurements and Building Regulations">
+  <table class="w-full min-w-[38rem] text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">Measurement</th><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">Figure</th><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">What it means</th></tr></thead>
+    <tbody>
+      {stairRules.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-6 text-ink align-top">{row.item}</td><td class="border-b border-ink/10 py-3 pr-6 text-ink/70 align-top">{row.figure}</td><td class="border-b border-ink/10 py-3 pr-6 text-ink/70 align-top">{row.note}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">How winders are measured</h3>
+<p class="text-ink/70 mb-4">Winders have to match the rest of the stairs where you actually walk. On a stair less than 1m wide, the going of a winder is measured along the middle of the step. At 1m wide or more, it is measured 270mm in from each side. Every winder in a run should have the same going, and it should not be less than the going of the straight steps.</p>
+<p class="text-ink/70 ">Older staircases often do not match these figures. That does not mean they have to be ripped out, but it does matter when you alter one, so check with building control before work starts. The full document is <a href="https://www.gov.uk/government/publications/protection-from-falling-collision-and-impact-approved-document-k" class="text-oak underline">Approved Document K on GOV.UK</a>. For stairs into a new loft room, see <a href="/guides/loft-conversion-building-regulations" class="text-oak underline">loft conversion building regulations</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="which-staircase-parts-can-be-replaced" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Which staircase parts can be replaced?</h2>
+<p class="text-ink/70 mb-6">Think of a staircase as two things: the structure you walk on and the balustrade that guards it. The balustrade can usually be changed without disturbing the structure. The structure is a different matter, because every part of it holds up another.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Which staircase parts can be replaced?">
+  <table class="w-full min-w-[38rem] text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">Can it be changed on its own?</th><th class="border-b border-ink/20 py-3 pr-6 font-display font-normal text-ink align-bottom">What to know</th></tr></thead>
+    <tbody>
+      {replaceable.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-6 text-ink/70 align-top">{row.answer}</td><td class="border-b border-ink/10 py-3 pr-6 text-ink/70 align-top">{row.note}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">Most of the staircases we are asked about need a new balustrade, not a new staircase. <a href="/services/staircases" class="text-oak underline">Staircase renovation</a> explains how that works, and what the options are when the structure really has failed.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="common-staircase-faults" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common staircase faults and the part to blame</h2>
+<p class="text-ink/70 mb-4">Knowing the names helps when something goes wrong, because you can say which part it is.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>A creak on one step:</strong> usually a tread rubbing on a riser, a loose wedge or a missing glue block.</li>
+  <li><strong>A wobbly banister:</strong> usually a newel that has come loose at the base. New spindles will not cure it.</li>
+  <li><strong>A rattle when you run your hand along:</strong> loose spindles, often because the fillets between them have shrunk or dropped out.</li>
+  <li><strong>A split or rounded front edge:</strong> a worn nosing. It can often be cut back and new timber let in.</li>
+  <li><strong>A gap between the stairs and the wall:</strong> the wall string may have moved, or the plaster may have shrunk back. If the gap is growing, have it looked at.</li>
+  <li><strong>Soft or crumbling timber at the bottom:</strong> damp or rot in the foot of the string or newel. Find where the water is coming from before repairing the wood.</li>
+</ul>
+<p class="text-ink/70 ">Repairs to the timber itself come under <a href="/services/timber-repair" class="text-oak underline">timber repair</a>.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/snow-hill-staircase/old-painted-banister-beside-new-oak-balustrade-snow-hill-wakefield.webp" alt="Old white painted banister on the lower flight beside the new oak and black metal balustrade on the landing above, Snow Hill, Wakefield" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Old and new on the same staircase. The treads, risers and strings stayed, and only the balustrade changed.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="staircase-work-across-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Staircase work across West Yorkshire</h2>
+<p class="text-ink/70 ">Based in {siteConfig.address.locality}, covering <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. The photos in this guide are from our own jobs, mostly the <a href="/case-studies/snow-hill-oak-staircase-wakefield" class="text-oak underline">oak staircase renovation in Snow Hill, Wakefield</a> and <a href="/case-studies/counting-house" class="text-oak underline">The Counting House in Pontefract</a>.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Got a staircase that needs work?"
+    text="Send a photo of the whole stair from the bottom and one from the top, and say what you would like to change. You do not need to know the names of the parts."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I'd like to discuss a staircase job"
+    related={[
+      { name: 'Staircase renovation', href: '/services/staircases' },
+      { name: 'Banister replacement', href: '/services/banister-replacement' },
+      { name: 'Snow Hill oak staircase', href: '/case-studies/snow-hill-oak-staircase-wakefield' },
+      { name: 'Oak staircases at The Counting House', href: '/case-studies/counting-house/oak-staircases' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>
