@@ -8,6 +8,7 @@ const categories = [
   'Windows',
   'Staircases',
   'Kitchens',
+  'Fitted Wardrobes',
   'Timber Repair',
   'Wall Panelling & Cladding',
   'Skirting, Architrave & Mouldings',
@@ -46,6 +47,9 @@ const galleryItems: { category: (typeof categories)[number]; title: string; imag
   { category: 'Staircases', title: 'Oak Newels & Black Spindles', image: '/images/services/staircases/oak-newel-posts-black-metal-spindles-landing-balustrade-wakefield.webp', alt: 'Oak newel posts and oak handrail with black metal spindles on a landing balustrade in Wakefield', width: 2362, height: 3150 },
   { category: 'Staircases', title: 'Three-Storey Staircase Renovation', image: '/images/services/staircases/oak-handrail-black-metal-spindles-three-storey-staircase-wakefield.webp', alt: 'Oak handrail and newel with black metal spindles rising up a three-storey staircase in Wakefield', width: 2362, height: 3150 },
   { category: 'Staircases', title: 'Oak Landing Balustrade', image: '/images/services/staircases/oak-landing-balustrade-black-metal-spindles-staircase-renovation-wakefield.webp', alt: 'Oak landing balustrade with black metal spindles and a square oak newel at the head of the stairs in Wakefield', width: 2362, height: 3150 },
+  { category: 'Fitted Wardrobes', title: 'Full Wall of Wardrobes', image: '/images/services/bespoke-joinery/fitted-wardrobes-full-wall-pontefract.webp', alt: 'Full wall of fitted wardrobes with glazed doors and drawers in a Pontefract home', width: 1474, height: 1058 },
+  { category: 'Fitted Wardrobes', title: 'Corner Wardrobes & Chest', image: '/images/services/bespoke-joinery/fitted-corner-wardrobes-chest-of-drawers-pontefract.webp', alt: 'Fitted wardrobes turning the corner of a room in Pontefract, with a matching chest of drawers', width: 1586, height: 1103 },
+  { category: 'Fitted Wardrobes', title: 'Glazed Wardrobe Doors', image: '/images/services/bespoke-joinery/fitted-wardrobes-glazed-doors-drawers-pontefract.webp', alt: 'Fitted wardrobes in Pontefract with a pair of glazed doors and drawers below', width: 1600, height: 1079 },
   { category: 'Timber Repair', title: 'Splice Repairs', image: '/images/gallery/sapele-splice-repair-window-sill-pontefract.webp', alt: 'New sapele shaped and fitted into the decayed bottom of a timber window sill in Pontefract', width: 1920, height: 1080 },
   { category: 'Timber Repair', title: 'Sapele Splice Repair', image: '/images/case-studies/dunster-windows/sapele-splice-repair-window-stile-and-sill-pontefract.webp', alt: 'Sapele spliced into the bottom of a window stile and along the sill, cut in flush before coating', width: 1080, height: 1920 },
   { category: 'Timber Repair', title: 'Rotten Window Sill', image: '/images/case-studies/dunster-windows/rotten-window-sill-timber-decay-pontefract.webp', alt: 'Decayed timber raked off a window sill, soft and fibrous after years of trapped water', width: 1920, height: 1080 },
@@ -147,6 +151,10 @@ const categoryMeta: Record<(typeof categories)[number], { blurb: string; href: s
   'Kitchens': {
     blurb: 'Kitchen fitting and worktops, from bespoke oak cabinetry to a cost-effective refit set out around an existing splashback.',
     href: '/services/kitchens', linkText: 'Kitchen fitting',
+  },
+  'Fitted Wardrobes': {
+    blurb: 'A full wall of ready-made wardrobes assembled and fitted in Pontefract, turning the corner, with glazed doors, drawers and a matching chest.',
+    href: '/services/bespoke-joinery', linkText: 'Fitted wardrobes and built-in storage',
   },
   'Timber Repair': {
     blurb: 'Wet rot and dry rot repair, splice and let-in repairs, beam repairs and decayed sills — cutting back to firm timber and letting new timber in to match.',

@@ -9,7 +9,7 @@ const { phone, url } = siteConfig;
 
 const breadcrumbs = [{ name: 'Built-in & Bespoke Joinery', url: `${url}/services/bespoke-joinery` }];
 const schemaProps = {
-  description: 'Fitted wardrobes, bespoke joinery, and built-in storage across Pontefract, Wakefield, and West Yorkshire.',
+  description: 'Fitted wardrobes, alcove units and built-in storage in Pontefract, Wakefield and West Yorkshire. Ready-made wardrobes assembled and fitted, or made to measure.',
   url: `${url}/services/bespoke-joinery`,
   priceRange: '££',
 };
@@ -18,63 +18,76 @@ const faqItems = [
   {
     question: 'How much do fitted wardrobes cost?',
     answer:
-      'Joiner fitted wardrobes, carpenter to fit wardrobes, bespoke wardrobes, and made to measure wardrobes all come back to the same question: do you need design, manufacture, fitting, or all three?',
+      'It depends first on whether they are ready-made or made to measure. Ready-made units, assembled and fitted, keep the cost down. Made to measure costs a good deal more, because every part is sized to your room. After that it comes down to the length of the run, the number of doors and drawers, and how square the room is. Send photos and rough sizes for an honest first view.',
   },
   {
-    question: 'What helps Rob start a bespoke joinery job?',
+    question: 'Can you fit wardrobes I have already bought?',
     answer:
-      'A few room photos and rough sizes are usually enough for Rob to start the first conversation.',
+      'Yes. If you have bought flat-pack or ready-made wardrobes, we can assemble them, set them level and fit them. Send the product details with photos of the room, so we can check the sizes before a day is booked in.',
   },
   {
-    question: 'Can you get built-in storage made around the room?',
+    question: 'Should I choose ready-made or made to measure wardrobes?',
     answer:
-      'Built-in cupboards, alcove units, shelving, media units, and window seats are all part of the bespoke joinery work on this service.',
+      'If the wall is reasonably straight and standard sizes come close to filling it, ready-made usually makes sense. Made to measure is for the rooms that standard units will not suit, such as a sloping ceiling, a narrow alcove or a chimney breast in the wrong place. If ready-made will do the job, we will tell you.',
+  },
+  {
+    question: 'Can fitted wardrobes go under a sloping ceiling?',
+    answer:
+      'Yes, but it is usually a made to measure job. The height at the back, the height at the front and the angle of the slope all need measuring, because they decide how deep the wardrobe can be and where a hanging rail will work.',
+  },
+  {
+    question: 'Are fitted wardrobes better than freestanding ones?',
+    answer:
+      'Fitted wardrobes use the wall from end to end and can go close to the ceiling, so there is no dead space above or beside them. Freestanding wardrobes can be moved and will go with you if you leave. If you are staying put and short of storage, fitted is normally the better use of the room.',
+  },
+  {
+    question: 'What photos should I send for a fitted wardrobe quote?',
+    answer:
+      'One of the whole wall, one of each corner, and one of the ceiling line and the skirting. Add the rough width and height, and mention any sockets, switches, radiators or pipes on that wall.',
   },
 ];
 
 const bespokeServices = [
-  'Fitted wardrobes and built in wardrobes',
-  'Fitted wardrobes and made to measure wardrobes',
-  'Built-in cupboards and storage',
-  'Bespoke alcove units and shelving',
-  'Bookcases, media units, and window seats',
-  'Bench seating, boot rooms, and utility joinery',
-  'Home office and study furniture',
-  'Bespoke cabinetry and bespoke joinery',
+  { title: 'Fitted wardrobes', text: 'Ready-made wardrobes assembled and fitted, or made to measure where standard sizes will not work.' },
+  { title: 'Alcove units and shelving', text: 'Cupboards and shelves either side of a chimney breast, scribed to walls that are rarely straight.' },
+  { title: 'Built-in cupboards', text: 'Storage for the awkward places: under the stairs, over a bulkhead or along a landing.' },
+  { title: 'Bookcases and media units', text: 'Shelving sized to what is going on it, with room allowed for sockets and cables.' },
+  { title: 'Window seats', text: 'Bench seats set into a bay or window reveal, with storage underneath where there is the depth.' },
+  { title: 'Home offices and boot rooms', text: 'Desks, bench seating, coat hooks and cupboards for rooms that have to work hard.' },
 ];
 ---
 
 <ServiceLayout
   title="Fitted Wardrobes in Pontefract & Wakefield"
-  description="Fitted wardrobes, bespoke joinery, built-in cupboards, alcove units, and made-to-measure storage across Pontefract, Wakefield and West Yorkshire."
+  description="Fitted wardrobes in Pontefract, Wakefield and West Yorkshire. Ready-made and flat-pack wardrobes assembled and fitted, made to measure, alcove units and shelving."
   serviceName="Built-in & Bespoke Joinery"
   breadcrumbs={breadcrumbs}
   schemaProps={schemaProps}
-  ogImage="/images/services/bespoke-joinery/bespoke-joinery-workshop-bench-pontefract.webp"
+  ogImage="/images/services/bespoke-joinery/fitted-wardrobes-full-wall-pontefract.webp"
 >
   <FAQPageSchema slot="schema" faqs={faqItems} />
 
-  <!-- Hero: same pattern as the doors page. -->
+  <!-- Hero: our own Pontefract wardrobe job. Same pattern as the doors page. -->
   <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
-      src="/images/services/bespoke-joinery/bespoke-joinery-workshop-bench-pontefract.webp"
-      alt="A traditional hand plane and fresh wood shavings on the workshop bench"
-      width="1200"
-      height="800"
+      src="/images/services/bespoke-joinery/fitted-wardrobes-full-wall-pontefract.webp"
+      alt="Wall of fitted wardrobes with glazed doors and drawers, assembled and fitted by Heritage Joiners in Pontefract"
+      width="1474"
+      height="1058"
       fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
+      class="absolute inset-0 w-full h-full object-cover object-[48%_center] lg:object-center"
     />
     <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
     <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Built-in and bespoke joinery</p>
+          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Fitted furniture</p>
           <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Fitted Wardrobes in Pontefract, Wakefield &amp; West Yorkshire</h1>
           <p class="text-lg text-bone/85 leading-relaxed mb-8">
-            Rob designs and builds fitted wardrobes, built-in cupboards, alcove units, shelving, and bespoke joinery across West Yorkshire. The job is still joinery: measuring the room properly, solving the awkward corners, and making the storage look as if it belongs there.
+            Fitted wardrobes, ready-made or made to measure, put in by a fully qualified apprentice trained bench hand joiner, time served, with over 35 years at the trade. Set level, fixed properly and finished neatly to the room. Send a few photos on WhatsApp for an honest first view.
           </p>
           <div class="flex flex-wrap gap-4">
-            <WhatsAppCTA />
+            <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss fitted wardrobes" />
             <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
           </div>
       </div>
@@ -83,10 +96,13 @@ const bespokeServices = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Fitted wardrobes and bespoke joinery</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Fitted wardrobes and built-in storage</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {bespokeServices.map((item) => (
-          <div class="p-4 bg-paper rounded-lg border border-ink/10 text-ink/80">{item}</div>
+          <div class="p-4 bg-paper rounded-lg border border-ink/10">
+            <h3 class="font-display text-lg text-ink mb-1">{item.title}</h3>
+            <p class="text-ink/70">{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -95,30 +111,84 @@ const bespokeServices = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Built in wardrobes made to the room</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">A full wall of fitted wardrobes in Pontefract</h2>
         <p class="text-ink/70 mb-3">
-          Fitted wardrobes only work when the room has been measured properly and the awkward details have been handled: out-of-plumb walls, chimney breasts, sloping ceilings, alcoves, and existing trims.
+          The wardrobes in these photos are ready-made units that we assembled and fitted in a Pontefract home. They run the full length of one wall and turn the corner onto the next, with a matching chest of drawers alongside.
+        </p>
+        <p class="text-ink/70 mb-3">
+          There are full-height panelled doors, a pair of glazed doors in the middle of the run, and drawers built in below the end pair. It is all in the same pale wood finish, with one cornice carried along the top so it reads as a single piece of furniture and not a row of boxes.
         </p>
         <p class="text-ink/70">
-          That is where a fully qualified apprentice trained bench hand joiner, time served, can make the difference between units that merely fit and joinery that looks settled in the room.
+          A long run like this shows every mistake. If the first unit is out of level, the error travels along the wall, and by the far end the doors no longer line up. So the setting out comes first, before any doors are hung.
+        </p>
+
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Already bought your wardrobes?</h2>
+        <p class="text-ink/70 mb-3">
+          We fit flat-pack and ready-made wardrobes too. You buy the units you like, and we assemble them, level them, fix them back to the wall and adjust the doors and drawers until they run as they should.
+        </p>
+        <p class="text-ink/70">
+          Send the product details before you order if you can. It is easier to change a size on paper than to find out on the day that a unit will not stand up under the ceiling.
         </p>
       </div>
-      <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Bespoke shelving, alcove units and window seats</h2>
-        <p class="text-ink/70 mb-3">
-          The same approach applies to window seats, bookcases, media units, boot rooms, home office joinery, and storage where the first enquiry may be fitted wardrobe specialists but the real need is custom fitted furniture.
-        </p>
-        <p class="text-ink/70">
-          If you are comparing fitted wardrobes cost or fitted wardrobes prices, size, internal layout, doors, hardware, scribed edges, and finish level are the big variables.
-         <a href="/case-studies/counting-house" class="text-oak underline">The Counting House case study</a> shows bench-made oak joinery at the larger end of the scale.
-        </p>
+      <div class="space-y-8">
+        <img
+          src="/images/services/bespoke-joinery/fitted-corner-wardrobes-chest-of-drawers-pontefract.webp"
+          alt="Fitted wardrobes turning the corner of a room in Pontefract, with a matching chest of drawers"
+          width="1586"
+          height="1103"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+        <img
+          src="/images/services/bespoke-joinery/fitted-wardrobes-glazed-doors-drawers-pontefract.webp"
+          alt="Run of fitted wardrobes in Pontefract with glazed doors in the middle and drawers below the end pair"
+          width="1600"
+          height="1079"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
       </div>
     </div>
   </section>
 
   <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Made to measure wardrobes, and when they are worth it</h2>
+        <p class="text-ink/70 mb-3">
+          Made to measure wardrobes cost a good deal more than ready-made, so it is worth knowing whether you need them. On a straight wall with a flat ceiling, ready-made units and a well-fitted filler will often do the job.
+        </p>
+        <p class="text-ink/70">
+          They earn their money where standard sizes give up: under a sloping ceiling, in a narrow alcove, or around a chimney breast that leaves two gaps of different widths. If yours is one of those rooms, we will say so, and if it is not, we will say that as well.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Built in wardrobes and rooms that are not square</h2>
+        <p class="text-ink/70 mb-3">
+          Wardrobes are square and most bedrooms are not. Floors drop, walls lean and corners are rarely a true right angle, more so in older houses. Put a straight unit against a wall like that and you get a gap that is wider at the top than the bottom.
+        </p>
+        <p class="text-ink/70">
+          The answer is ordinary joinery. The units are packed up level off the high point of the floor, the end panels and fillers are scribed to the shape of the wall, and the <a href="/services/skirting-architrave" class="text-oak underline">skirting</a> is cut back or returned so it meets the wardrobe cleanly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Fitted wardrobe questions</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Alcove units, bespoke shelving and window seats</h2>
+      <p class="text-ink/70 mb-3">
+        The same care goes into the smaller pieces. Two alcoves either side of a chimney breast are hardly ever the same width, so each one is measured on its own and the shelves are cut to suit. Window seats, bookcases and bench seating are worked out the same way, from the room outwards.
+      </p>
+      <p class="text-ink/70">
+        For bench joinery in oak, see the work at <a href="/case-studies/counting-house" class="text-oak underline">The Counting House in Pontefract</a>. If the wardrobes are part of a bigger job, they fit in with the rest of the <a href="/services/second-fix-carpentry" class="text-oak underline">second fix carpentry</a>, and storage in the eaves can be planned into a <a href="/services/extensions-conversions" class="text-oak underline">loft conversion</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Fitted wardrobes: common questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
@@ -130,19 +200,19 @@ const bespokeServices = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Bespoke joinery across West Yorkshire</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Fitted wardrobes across West Yorkshire</h2>
       <p class="text-ink/70">
-        Bespoke joinery is available across <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
+        We fit wardrobes and built-in storage across <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
       </p>
     </div>
   </section>
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Need fitted wardrobe specialists near you?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send room photos, rough dimensions, and any inspiration images so Rob can advise on the best route.</p>
+      <h2 class="font-display text-3xl text-ink mb-4">Thinking about fitted wardrobes?</h2>
+      <p class="text-ink/70 mb-8 mx-auto">Send photos of the room and a rough width and height, and Rob will tell you whether ready-made will do or whether it needs making to measure.</p>
       <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
+        <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss fitted wardrobes" />
         <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
       </div>
     </div>
