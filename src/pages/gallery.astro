@@ -20,6 +20,7 @@ const categories = [
   'Workshop & Bench Joinery',
   'The Counting House',
   'Dunster Windows',
+  'Snow Hill Staircase',
 ] as const;
 
 const galleryItems: { category: (typeof categories)[number]; title: string; image: string; alt: string; width: number; height: number }[] = [
@@ -85,6 +86,10 @@ const galleryItems: { category: (typeof categories)[number]; title: string; imag
   { category: 'The Counting House', title: 'Heritage Award', image: '/images/case-studies/counting-house/heritage-award-counting-house.webp', alt: 'Heritage Joiners receiving the Heritage Award for The Counting House at the Pontefract Civic Society 2025 Design Awards', width: 1479, height: 602 },
   { category: 'Dunster Windows', title: 'Dunster Windows', image: '/images/case-studies/dunster-windows/sash-window-refurbishment-pontefract.webp', alt: 'The former Perfect’s Hospital, 18-22 Micklegate, Pontefract, after all eleven timber sash windows were repaired and refinished', width: 1920, height: 1080 },
   { category: 'Dunster Windows', title: 'The Perfects of Pontefract', image: '/images/case-studies/dunster-windows/perfects-of-pontefract-blue-plaque-micklegate.webp', alt: 'Pontefract Civic Society blue plaque marking the former Perfect’s Hospital at 18-22 Micklegate', width: 1180, height: 1080 },
+  { category: 'Snow Hill Staircase', title: 'Snow Hill Oak Staircase', image: '/images/case-studies/snow-hill-staircase/oak-staircase-renovation-black-metal-spindles-snow-hill-wakefield.webp', alt: 'Finished oak and black metal balustrade on the landing and attic stairs in Snow Hill, Wakefield', width: 1080, height: 1920 },
+  { category: 'Snow Hill Staircase', title: 'Attic Staircase, Wakefield', image: '/images/case-studies/snow-hill-staircase/oak-handrail-black-metal-spindles-attic-staircase-snow-hill-wakefield.webp', alt: 'Looking up an attic staircase with an oak handrail and looped black metal spindles in Snow Hill, Wakefield', width: 1080, height: 1920 },
+  { category: 'Snow Hill Staircase', title: 'Oak Newel & Black String', image: '/images/case-studies/snow-hill-staircase/oak-newel-black-string-oak-strip-staircase-snow-hill-wakefield.webp', alt: 'Oak-clad newel post and a black painted string framed by oak strips in Snow Hill, Wakefield', width: 1080, height: 1920 },
+  { category: 'Snow Hill Staircase', title: 'Newel Cladding In Progress', image: '/images/case-studies/snow-hill-staircase/oak-newel-post-cladding-beside-bare-newel-snow-hill-wakefield.webp', alt: 'Newel post clad in mitred oak standing beside a bare softwood newel in Snow Hill, Wakefield', width: 1080, height: 1920 },
   { category: 'Kitchens', title: 'Fitted Kitchen, Wakefield', image: '/images/blog/kitchen-fitting-wakefield/light-grey-fitted-kitchen-wakefield.webp', alt: 'Light grey fitted kitchen with white marble effect worktops in a Wakefield terraced house', width: 1920, height: 1080 },
   { category: 'Kitchens', title: 'Galley Kitchen Fit', image: '/images/blog/kitchen-fitting-wakefield/galley-kitchen-fitting-wakefield-rental-property.webp', alt: 'Galley kitchen fitted down both walls of a Wakefield rental property', width: 1080, height: 1920 },
   { category: 'Kitchens', title: 'Integrated Handle Units', image: '/images/blog/kitchen-fitting-wakefield/grey-kitchen-units-integrated-handles-wakefield.webp', alt: 'Light grey kitchen drawer fronts with the handle built into the top edge of each front', width: 1080, height: 1920 },
@@ -190,6 +195,10 @@ const categoryMeta: Record<(typeof categories)[number], { blurb: string; href: s
   'Dunster Windows': {
     blurb: 'Eleven timber sash windows and the main entrance door on Micklegate in Pontefract, repaired, sealed and refinished rather than replaced.',
     href: '/case-studies/dunster-windows', linkText: 'Dunster Windows case study',
+  },
+  'Snow Hill Staircase': {
+    blurb: 'A staircase over three floors in Snow Hill, Wakefield. Five old newel posts clad in mitred oak, with new oak handrails, base rails and black metal spindles.',
+    href: '/case-studies/snow-hill-oak-staircase-wakefield', linkText: 'Snow Hill oak staircase case study',
   },
 };
 

@@ -17,7 +17,7 @@ First fix is the carpentry that happens before the plasterer — floor joists, s
 - Hanging internal doors and fitting the ironmongery — handles, hinges, latches
 - Skirting boards and architraves
 - Window boards
-- Staircase finishing — handrails, spindles, newel posts
+- Staircase finishing — handrails, spindles, newel posts ([see an oak staircase in Wakefield](/case-studies/snow-hill-oak-staircase-wakefield))
 - Built-in cupboards, shelving and boxing-in around pipes and boilers
 
 ## Why it's the part that shows

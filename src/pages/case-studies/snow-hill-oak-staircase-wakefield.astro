@@ -1,0 +1,375 @@
+---
+/**
+ * Snow Hill oak staircase — balustrade renovation over three floors, Wakefield
+ *
+ * Facts come from Rob (27 Dec 2026) and the dated site photos, Oct–Nov 2026.
+ * PRIVACY: never publish the street name — "Snow Hill, Wakefield" only.
+ * The newels are the existing posts CLAD in oak, not new solid oak newels.
+ * The review is the customer's own public Google review, reproduced verbatim.
+ */
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import FeatureRows from '../../components/case-study/FeatureRows.astro';
+import ReviewBand from '../../components/case-study/ReviewBand.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import { siteConfig } from '../../config/site';
+
+const { url } = siteConfig;
+const pageUrl = `${url}/case-studies/snow-hill-oak-staircase-wakefield`;
+
+const breadcrumbs = [{ name: 'Oak Staircase, Snow Hill, Wakefield', url: pageUrl }];
+
+const articleProps = {
+  headline: 'Oak Staircase Renovation in Snow Hill, Wakefield',
+  url: pageUrl,
+  datePublished: '2026-12-27',
+};
+
+const base = '/images/case-studies/snow-hill-staircase';
+const heroImage = '/images/services/staircases/oak-handrail-black-metal-spindles-three-storey-staircase-wakefield.webp';
+
+const features = [
+  {
+    title: 'Cardboard templates for the newel post cladding',
+    body: [
+      'A newel post does not stand on a flat floor. Treads, risers and nosings run into it at different heights, so a board that is going to wrap round it has to be cut to the shape of the stairs. Get one nosing wrong and there is a gap in the oak that nothing will hide.',
+      'So nothing was cut in oak first. We made cardboard templates at each newel, cutting and trimming the card until it sat tight around every step and nosing. The template was then laid on the oak board, marked round and cut.',
+      'You can see it in the photo: the straight cuts are the treads and risers, and the rounded notches are where the nosings poke through. A piece of cardboard costs nothing to get wrong. An oak board does.',
+    ],
+    images: [
+      { src: `${base}/cardboard-template-oak-newel-post-cladding-stair-nosings-wakefield.webp`, alt: 'Cardboard template laid on an oak newel cladding board, with the stair treads and rounded nosings cut out ready to mark the oak', portrait: false, width: 1920, height: 1080 },
+    ],
+  },
+  {
+    title: 'Oak newel post cladding with mitred corners',
+    body: [
+      'The old newels stayed where they were. Each of the five was wrapped in oak boards around 12mm thick, with the long edges mitred so that two faces meet exactly on the corner.',
+      'The mitre is what makes it work. Butt two boards together and you see the edge of one of them all the way down the post, which gives the game away. With a mitre there is no edge to see. The grain runs up to the corner and turns, and the post reads as one solid piece of oak.',
+      'This photo was taken partway through. The tall newel has been clad and capped. The short one in front of it is still the bare softwood post, waiting its turn.',
+    ],
+    images: [
+      { src: `${base}/oak-newel-post-cladding-beside-bare-newel-snow-hill-wakefield.webp`, alt: 'Tall newel post clad in mitred oak with an oak cap, standing beside a bare softwood newel that has not been clad yet, Snow Hill, Wakefield', portrait: true, width: 1080, height: 1920 },
+    ],
+  },
+  {
+    title: 'Gluing and clamping the oak to the old newels',
+    body: [
+      'Two glues were used, because there are two different joints. A strong Evo-Stik adhesive fixed the oak boards to the old newel posts. PVA wood glue went down the mitred edges, where oak meets oak.',
+      'Then it all has to be pulled together at once: four faces, four long mitres, and the cut-outs at the bottom still sitting right around the stairs. An ordinary clamp only squeezes in one direction. Ratchet straps pull evenly all the way round, so they close every corner at the same time.',
+      'The scraps of card under the ratchets are there to stop the metal marking the oak. The straps stayed on while the glue went off.',
+    ],
+    images: [
+      { src: `${base}/clamping-oak-newel-cladding-ratchet-straps-snow-hill-wakefield.webp`, alt: 'Blue ratchet straps pulling mitred oak cladding tight around a newel post at the top of the attic stairs, with card packed under the ratchets', portrait: true, width: 1080, height: 1920 },
+      { src: `${base}/gluing-mitred-oak-newel-cladding-attic-stairs-wakefield.webp`, alt: 'Oak-clad newel post strapped up while the glue sets, cut around the top steps of the attic staircase, with a bottle of wood glue on the tread', portrait: true, width: 1080, height: 1920 },
+    ],
+  },
+  {
+    title: 'The newel at the foot of the attic stairs',
+    body: [
+      'This is the sort of corner that makes cladding a newel so tricky. The attic stairs turn at the bottom, so the steps there are tapered, and they all fan in towards the same newel. The oak had to be cut around several steps, each meeting the post at its own height and its own angle.',
+      'It is also one of the tallest posts on the job, and it stands right beside the shorter newel that carries the landing balustrade. Two posts nearly touching leaves very little room to get a board in, let alone a strap round it.',
+      'That is what we mean when we say good joinery is problem-solving. There is no kit that fits a corner like this one out of the box.',
+    ],
+    images: [
+      { src: `${base}/oak-clad-newel-post-winder-stairs-snow-hill-wakefield.webp`, alt: 'Tall oak-clad newel post strapped up where the tapered winder steps meet at the foot of the attic stairs, close beside a shorter bare newel', portrait: true, width: 1080, height: 1920 },
+    ],
+  },
+  {
+    title: 'Oak base rails on the stairs and landing',
+    body: [
+      'With the newels done, the oak base rails went on. The base rail is the bottom half of the balustrade. It runs along the top of the string on the stairs and along the floor at the edge of the landing, and every spindle stands in it.',
+      'It is grooved along its length to take the spindles, so it has to be fixed straight and true. Any wander in the base rail shows up in every spindle above it.',
+      'On the landing the rail runs past the face of the newel, so it was turned back into the post with a mitred corner rather than being left with a sawn end showing. It is a small detail, and it is the sort that separates a fitted balustrade from one that has just been cut to length.',
+    ],
+    images: [
+      { src: `${base}/oak-base-rail-landing-balustrade-snow-hill-wakefield.webp`, alt: 'Grooved oak base rail fixed along the edge of the landing, with the old painted handrail and spindles still in place on the flight below', portrait: true, width: 1080, height: 1920 },
+      { src: `${base}/mitred-oak-base-rail-return-at-newel-post-wakefield.webp`, alt: 'Close view of a grooved oak base rail with a mitred corner returning into the bottom of an oak-clad newel post', portrait: true, width: 1920, height: 1080 },
+    ],
+  },
+  {
+    title: 'Square oak handrails cut to the pitch of the stairs',
+    body: [
+      'The handrail is a plain square oak section, grooved underneath for metal spindles to match the base rail. A moulded traditional rail would have fought with the black metal.',
+      'On the flights, each end is cut to the pitch of the stairs so that it meets the face of the newel cleanly. The rail and the base rail have to run exactly parallel, or the spindles between them end up different lengths and none of them look right.',
+      'Along the landing the handrail does the same as the base rail below it: it passes the newel and returns into it with a mitred corner, so the two line up one above the other.',
+    ],
+    images: [
+      { src: `${base}/square-oak-handrail-grooved-for-metal-spindles-wakefield.webp`, alt: 'Underside of a square oak handrail showing the groove that takes the metal spindles, laid out before fitting', portrait: true, width: 1080, height: 1920 },
+      { src: `${base}/oak-handrail-fitted-between-clad-newel-posts-wakefield.webp`, alt: 'Oak handrail running down the attic stairs between two oak-clad newel posts, before the spindles were fitted', portrait: true, width: 1080, height: 1920 },
+    ],
+  },
+  {
+    title: 'Black metal spindles, plain and looped',
+    body: [
+      'The spindles are black metal, a mix of plain straight bars and ones with a long loop in the middle. Alternating them gives the staircase a pattern without making it fussy.',
+      'The setting out was done run by run. Each flight and the landing is a different length, so the spacing is worked out for each one before anything is fixed. The pattern has to start and finish sensibly at the newels, with the loops following the slope of the stairs and the gaps staying even.',
+      'We worked from the top of the house down: the attic stairs first, then the landing, then the main flight to the hall.',
+    ],
+    images: [
+      { src: `${base}/black-metal-spindles-oak-handrail-attic-stairs-wakefield.webp`, alt: 'Black metal spindles fitted between an oak handrail and base rail on the attic stairs, looking down towards the landing', portrait: true, width: 1080, height: 1920 },
+      { src: `${base}/fitting-black-metal-spindles-oak-landing-balustrade-wakefield.webp`, alt: 'Landing balustrade being fitted, with plain and looped black metal spindles between an oak base rail and square oak handrail', portrait: true, width: 1080, height: 1920 },
+    ],
+  },
+  {
+    title: 'Oak strips against black strings',
+    body: [
+      'The strings are the long sloping boards at the sides of the stairs. These were painted black, which was the making of it. Black string, black spindles, oak above and below.',
+      'Where the outside of the string met the plasterboard there was a joint that needed covering. We ran an oak strip along it, following the slope of the stairs. It hides the gap, and it frames the black string with a clean line of oak on both edges.',
+      'It is the simplest piece of timber on the whole job, and it is one of the first things you notice.',
+    ],
+    images: [
+      { src: `${base}/oak-newel-black-string-oak-strip-staircase-snow-hill-wakefield.webp`, alt: 'Finished lower flight from the hall, with an oak-clad newel, a black painted string framed by oak strips and black metal spindles, Snow Hill, Wakefield', portrait: true, width: 1080, height: 1920 },
+    ],
+  },
+  {
+    title: 'Oak caps and a clear hard wax oil finish',
+    body: [
+      'Every newel was finished with a square oak cap. As well as looking right, the cap covers the top of the old post and the edges of the cladding around it.',
+      'The oak was then finished with Odenwald OD-700 Clear, a natural hard wax oil made for interior joinery such as stairs. The oil brings the grain up and gives the oak its warmth. You can see the difference between the pale bare oak in the earlier photos and the finished colour here.',
+      'It is a good choice for a handrail, because it leaves the timber feeling like timber. Once that was done the stairs and landings were carpeted.',
+    ],
+    images: [
+      { src: `${base}/oiled-oak-newel-post-and-cap-attic-stairs-snow-hill-wakefield.webp`, alt: 'Finished oak newel post and cap at the top of the attic stairs, oiled and carpeted, looking down the flight in Snow Hill, Wakefield', portrait: true, width: 1080, height: 1920 },
+    ],
+  },
+];
+
+const finished = [
+  { src: `${base}/oak-staircase-renovation-black-metal-spindles-snow-hill-wakefield.webp`, alt: 'Finished oak staircase renovation in Snow Hill, Wakefield, with oak-clad newels, black strings and black metal spindles on the landing and attic stairs' },
+  { src: `${base}/oak-handrail-black-metal-spindles-attic-staircase-snow-hill-wakefield.webp`, alt: 'Looking up the finished attic staircase with its oak handrail and looped black metal spindles, Snow Hill, Wakefield' },
+  { src: `${base}/finished-oak-staircase-hallway-snow-hill-wakefield.webp`, alt: 'The finished main staircase from the hallway, with an oak-clad newel, oak handrail, black metal spindles and grey carpet, Snow Hill, Wakefield' },
+];
+
+const faqItems = [
+  {
+    question: 'Can old newel posts be clad in oak instead of replaced?',
+    answer:
+      'Yes, as long as the post is sound and firmly fixed. All five newels on this Wakefield staircase were kept and wrapped in oak boards around 12mm thick. The old post carries on doing the structural work and the oak is what you see. A newel that moves when you push it needs fixing properly before any cladding goes on.',
+  },
+  {
+    question: 'Does oak newel post cladding look like solid oak?',
+    answer:
+      'It does if the corners are mitred. A mitred corner hides the edges of the boards, so the grain runs up to the corner and turns it, just as it would on a solid post. With an oak cap on top there is nothing to show that there is an older post inside.',
+  },
+  {
+    question: 'How do you fit newel cladding around stair treads and nosings?',
+    answer:
+      'With a template. Cardboard is cut and trimmed until it fits tightly around every tread, riser and nosing at that newel. The shape is then transferred to the oak board and cut. Every newel is different, so every one gets its own template.',
+  },
+  {
+    question: 'Can you change the handrail and spindles without replacing the stairs?',
+    answer:
+      'Yes, and that is what was done here. The treads, risers and strings all stayed. The old handrail and spindles came out, the newels were clad, and new oak base rails, oak handrails and black metal spindles went in.',
+  },
+  {
+    question: 'Do the treads need cladding in oak as well?',
+    answer:
+      'No. On this staircase the treads were carpeted and all the oak is in the newels, rails and trims. Oak treads are a separate choice, and they change the height of the top and bottom steps, so that has to be worked out before anything is cut.',
+  },
+];
+---
+
+<CaseStudyLayout
+  title="Oak Staircase Renovation, Snow Hill, Wakefield"
+  description="Oak staircase renovation in Snow Hill, Wakefield. Five newel posts clad in mitred oak, with new oak handrails, base rails and black metal spindles over three floors."
+  breadcrumbs={breadcrumbs}
+  articleProps={articleProps}
+  ogImage={heroImage}
+>
+  <FAQPageSchema faqs={faqItems} />
+  <article>
+    <CaseStudyHero
+      eyebrow="Staircase renovation — Snow Hill, Wakefield"
+      title="Oak Staircase Renovation in Snow Hill, Wakefield"
+      image={{ src: heroImage, alt: 'Finished staircase in Snow Hill, Wakefield, with oak handrails, oak-clad newel posts, black strings and black metal spindles', width: 2362, height: 3150 }}
+      layout="split"
+      trail={[{ name: 'Case studies', href: '/case-studies' }]}
+      whatsappMessage="Hi Heritage Joiners, I've seen the Snow Hill staircase and I'd like to discuss mine"
+      facts={[
+        { label: 'Location', value: 'Snow Hill, Wakefield, West Yorkshire' },
+        { label: 'Property', value: 'Six-bedroom house, stairs over three floors' },
+        { label: 'Joinery', value: 'Five newels clad in mitred oak, new oak rails and black metal spindles' },
+        { label: 'Finish', value: 'Clear hard wax oil on oak, black painted strings' },
+      ]}
+    >
+      <p>Two flights of stairs and a landing, from the hall to the attic, given a complete new oak and black metal balustrade. The stairs themselves stayed exactly where they were.</p>
+      <p class="text-base text-bone/75">The five old newel posts were clad in oak with mitred corners, each one cut from a template to fit around the stairs.</p>
+    </CaseStudyHero>
+
+    <!-- Establish subject + location -->
+    <section class="py-16 bg-bone">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">A staircase renovation over three floors</h2>
+        <p class="text-ink/70 mb-3">
+          This is a big house: six bedrooms, with three rooms up in the attic. One flight of stairs climbs from the hall to the first-floor landing, and a second carries on from there up to the attic. Stand on the landing and you can see nearly all of it at once, so whatever was done had to match from top to bottom.
+        </p>
+        <p class="text-ink/70 mb-3">
+          The stairs themselves were sound. As the customer puts it in the review below, they were &ldquo;needing some tlc&rdquo;. That did not call for a new staircase. It called for a new <a href="/services/banister-replacement" class="text-oak underline">balustrade</a>, made and fitted properly.
+        </p>
+        <p class="text-ink/70">
+          The work was done in autumn 2026 by Rob, a fully qualified apprentice trained bench hand joiner, time served. It is the sort of job where the finished thing looks simple and the getting there is not.
+        </p>
+      </div>
+    </section>
+
+    <!-- Client review, verbatim from Google. Do not edit or shorten it. -->
+    <ReviewBand name="Louise Brooke" context="Homeowner, Snow Hill, Wakefield" background="bg-paper">
+      <p>What can I say other than excellent! Our staircase is large and over 3 floors and was needing some tlc and what we ended up with was more than we could have wished for❤️ the quality and finish is gorgeous and everything from start to finish with this company was how it should be including great communication and great quote setup . Highly recommend if you want anything doing in your home would def use again for any future jobs we need! Everyone that visits is in love with the staircase and says it’s true part that’s changed the whole house to next level . Thanks again</p>
+    </ReviewBand>
+
+    <!-- Before -->
+    <section class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+          <div>
+            <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">The staircase before the work started</h2>
+            <p class="text-ink/70 mb-3 leading-relaxed">
+              The main flight had a rounded handrail and thin square spindles, all painted white. The attic stairs were bare softwood, with plain square newel posts and no finish on them. Two halves of the same staircase, and they looked nothing like each other.
+            </p>
+            <p class="text-ink/70 mb-3 leading-relaxed">
+              There were two ways to go. Cut the old newels out and fit new solid oak ones, or keep them and clad them. A newel is not just a post standing on the floor. The strings and the steps are fixed into it, so taking one out means disturbing a staircase that has nothing wrong with it.
+            </p>
+            <p class="text-ink/70 mb-3 leading-relaxed">
+              These posts were solid, so they stayed. That kept the strength of the original stairs, and it put the skill where it belonged: into making the oak around them look as though it had always been there.
+            </p>
+            <p class="text-ink/70 leading-relaxed">
+              The second photo shows both at once. The old painted banister is still on the main flight while the new oak and black metal balustrade is already up on the landing above it.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 lg:gap-4">
+            <div class="overflow-hidden rounded-xl shadow-md aspect-[4/5]">
+              <img src={`${base}/staircase-before-renovation-snow-hill-wakefield.webp`} alt="The staircase in Snow Hill, Wakefield, at the start of the job, with a white painted handrail and spindles and bare softwood on the attic stairs" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="overflow-hidden rounded-xl shadow-md aspect-[4/5]">
+              <img src={`${base}/old-painted-banister-beside-new-oak-balustrade-snow-hill-wakefield.webp`} alt="Old white painted banister on the main stairs with the new oak and black metal landing balustrade fitted above it" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FeatureRows
+      features={features}
+      background="bg-bone"
+      heading="h3"
+      title="How the oak staircase was done, step by step"
+      intro="From the first cardboard template to the finished oil."
+    />
+
+    <!-- Outcome -->
+    <section class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">The finished oak staircase in Snow Hill</h2>
+        <p class="text-ink/70 mb-3 max-w-3xl">
+          From the hall to the attic it now reads as one staircase. The same oak, the same black spindles and the same lines carry all the way up, and the newels look like solid oak posts that were built in from the start.
+        </p>
+        <p class="text-ink/70 mb-8 max-w-3xl">
+          The stairs stayed in place throughout and nothing sound was ripped out. The customers were over the moon with it, and their review says the rest.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {finished.map((img) => (
+            <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+              <img src={img.src} alt={img.alt} width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Clad or replace — internal links -->
+    <section class="py-16 lg:py-24 bg-paper">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+          <div>
+            <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Should you clad your newel posts or replace them?</h2>
+            <p class="text-ink/70 mb-3 leading-relaxed">
+              Start by leaning on the post. If it is solid, cladding is usually the better job. The stairs are left alone, there is far less mess, and done with mitred corners it gives you the look of a solid oak newel. If the post moves, find out why and fix that first. Cladding a loose newel only hides the problem.
+            </p>
+            <p class="text-ink/70 mb-3 leading-relaxed">
+              Replacing makes sense when a newel is split, badly cut about, or in the wrong place for the new layout. And where a staircase is being built from scratch, solid oak is the way to do it, as on the <a href="/case-studies/counting-house/oak-staircases" class="text-oak underline">oak staircases at The Counting House</a> in Pontefract.
+            </p>
+            <p class="text-ink/70 mb-3 leading-relaxed">
+              You can buy a newel cladding kit, and on a post standing on a flat landing it is a fairly straightforward thing to fit. The difficulty is all at the bottom, where the stairs run into it. That part does not come in the box.
+            </p>
+            <p class="text-ink/70 leading-relaxed">
+              There is more on the options in <a href="/services/banister-replacement" class="text-oak underline">banister replacement</a>, which covers handrails, spindles and newels, and <a href="/services/staircases" class="text-oak underline">staircase renovation</a>, which covers oak treads, stair repairs and new stairs. If yours leads to a new attic room, see <a href="/services/extensions-conversions" class="text-oak underline">loft conversions</a>.
+            </p>
+          </div>
+          <div>
+            <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+              <img src={`${base}/oak-landing-balustrade-and-black-string-snow-hill-wakefield.webp`} alt="Finished landing in Snow Hill, Wakefield, with oak-clad newel posts, an oak and black metal balustrade and a black string edged in oak above" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Oak staircase and newel cladding questions</h2>
+        {faqItems.map((faq) => (
+          <div class="mb-6 last:mb-0">
+            <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+            <p class="text-ink/70">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Overview + related -->
+    <section class="py-16 bg-bone">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 p-6 lg:p-8 bg-white rounded-2xl border border-ink/10">
+          <h3 class="font-display text-lg text-ink mb-4">Project overview</h3>
+          <dl class="space-y-3 text-sm">
+            {[
+              ['Location', 'Snow Hill, Wakefield, West Yorkshire'],
+              ['Property', 'Six-bedroom house with three attic rooms'],
+              ['Staircase', 'Two flights and a landing, over three floors'],
+              ['Date', 'Autumn 2026'],
+              ['Newel posts', 'Five existing newels clad in oak around 12mm thick, mitred corners, oak caps'],
+              ['Fixing', 'Evo-Stik adhesive to the old posts, PVA on the mitres, clamped with ratchet straps'],
+              ['Rails', 'Square oak handrails and oak base rails, grooved for metal spindles'],
+              ['Spindles', 'Black metal, plain and looped'],
+              ['Strings', 'Painted black, with oak strips covering the joint to the plasterboard'],
+              ['Finish', 'Odenwald OD-700 Clear hard wax oil'],
+            ].map(([k, v], i, all) => (
+              <div class:list={['flex flex-col sm:flex-row sm:justify-between gap-1', i < all.length - 1 && 'border-b border-ink/10 pb-2']}>
+                <dt class="text-ink/70">{k}</dt>
+                <dd class="text-ink sm:text-right sm:max-w-md">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="p-6 lg:p-8 bg-white rounded-2xl border border-ink/10">
+          <h3 class="font-display text-lg text-ink mb-3">Related pages</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/services/staircases" class="text-oak underline">Staircase Renovation</a></li>
+            <li><a href="/services/banister-replacement" class="text-oak underline">Banister Replacement</a></li>
+            <li><a href="/case-studies/counting-house/oak-staircases" class="text-oak underline">Oak Staircases at The Counting House</a></li>
+            <li><a href="/services/timber-hardwoods" class="text-oak underline">Oak &amp; Hardwoods</a></li>
+            <li><a href="/services/finishing" class="text-oak underline">Oiling &amp; Wood Finishing</a></li>
+            <li><a href="/services/second-fix-carpentry" class="text-oak underline">Second Fix Carpentry</a></li>
+            <li><a href="/services/extensions-conversions" class="text-oak underline">Loft Conversions</a></li>
+            <li><a href="/gallery" class="text-oak underline">Photo gallery</a></li>
+            <li><a href="/areas/wakefield" class="text-oak underline">Joiner in Wakefield</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <CaseStudyCTA
+      title="Want your staircase to look like this?"
+      text="Send photos of the bottom newel, the landing and the whole flight. Rob will tell you whether your newels can be clad and what the job would involve."
+      whatsappMessage="Hi Heritage Joiners, I've seen the Snow Hill staircase and I'd like to discuss mine"
+      related={[
+        { name: 'Staircase Renovation', href: '/services/staircases' },
+        { name: 'Banister Replacement', href: '/services/banister-replacement' },
+        { name: 'Timber & Hardwoods', href: '/services/timber-hardwoods' },
+        { name: 'Loft Conversions', href: '/services/extensions-conversions' },
+      ]}
+    />
+  </article>
+</CaseStudyLayout>
