@@ -9,39 +9,62 @@ const { phone, url } = siteConfig;
 
 const breadcrumbs = [{ name: 'First Fix Carpentry', url: `${url}/services/first-fix-carpentry` }];
 const schemaProps = {
-  description: 'First fix joiner services across Pontefract, Wakefield, and West Yorkshire, including floor joists, stud partitions, and structural timber carpentry.',
+  description: 'First fix joinery and carpentry across Pontefract, Wakefield and West Yorkshire, including stud partition walls, floor joist repair and replacement, door linings and studwork.',
   url: `${url}/services/first-fix-carpentry`,
   priceRange: '££',
 };
 
 const faqItems = [
   {
-    question: 'How much does floor joist replacement cost?',
+    question: 'What is first fix joinery?',
     answer:
-      'Cost to replace a floor joist and replacing floor joists both depend on span, access, floor build-up, and whether the problem is local or widespread.',
+      'It is the timber work done before the plasterer comes in: floor joists, stud partition walls, door linings, noggins and boxing. First fix joinery and first fix carpentry mean the same thing. Second fix is what goes on afterwards, such as doors, skirting and architrave.',
   },
   {
-    question: 'What should I send for a first-fix job?',
+    question: 'How much does it cost to replace a floor joist?',
     answer:
-      'Photos, plans, and a short description of the build stage help Rob quickly tell whether the job is straightforward first fix or something more structural.',
+      'It depends on the length of the joist, how much of the floor has to come up to reach it, and whether the trouble is in one joist or right across the room. Whatever caused it has to be put right too, such as a leak or movement underneath. Send photos and Rob will give you an honest first view.',
+  },
+  {
+    question: 'Can a floor joist be repaired instead of replaced?',
+    answer:
+      'Often, yes. If most of the joist is sound, new timber can be fixed alongside it to carry the load, which is usually called doubling up. A rotten end can sometimes be cut back and a new section joined on. If the timber has gone along most of its length, replacement is the better answer.',
+  },
+  {
+    question: 'Do I need Building Regulations approval for a stud partition wall?',
+    answer:
+      'Generally, yes. Planning Portal says new internal walls will generally need approval, and what applies depends on the room: sound insulation next to a bedroom, ventilation in a bathroom, and a safe way out in a fire. Your council can tell you for your own job, so ask before the wall goes up.',
+  },
+  {
+    question: 'Can you hang a heavy TV or cupboard on a stud wall?',
+    answer:
+      'Yes, if there is timber behind the board where the fixings go. The easy time to put it there is at first fix, before the wall is boarded. Tell us where the TV, radiators, wall units and grab rails are going and we will fit extra noggins or a sheet of ply in the right place.',
+  },
+  {
+    question: 'Will you do the first fix if someone else is doing the rest?',
+    answer:
+      'Yes. Some of our first fix work is for builders and some is direct for homeowners. We can do the first fix on its own, or come back after the plasterer and do the second fix as well.',
+  },
+  {
+    question: 'What should I send for a first fix job?',
+    answer:
+      'Photos of the room as it is now, rough sizes, drawings if you have them, and what stage the job is at. For a floor, include a photo of anywhere it dips or bounces, and one from underneath if you can get to it.',
   },
 ];
 
 const firstFixServices = [
-  'First fix carpentry and first fix joiner work',
-  'First fix carpenter packages for refurbishments',
-  'Floor joists, joist replacement, and floor structures',
-  'Stud partition walls and timber partition walls',
-  'Door linings and frames at first fix stage',
-  'Window fitting and structural openings',
-  'Noggins, firrings, and flat roof set-out',
-  'Structural timber and decked floor work',
+  { title: 'Stud partition walls', text: 'Timber partition walls to split a room or form an en-suite, with the door opening framed and noggins fitted.' },
+  { title: 'Floor joists', text: 'Joist repair, joist replacement and new floor joists installed, with noggins between them to stop the floor bouncing.' },
+  { title: 'Door linings and frames', text: 'Linings set plumb and square, and to the finished thickness of the wall, so the door hangs properly later.' },
+  { title: 'Wall linings and studwork', text: 'Timber framing in front of old stone or brick, to give a flat face for the plasterboard.' },
+  { title: 'Loft floors and roof timbers', text: 'New joists for loft floors, firrings and flat roof joists. Pitched roofs are on the roof carpentry page.' },
+  { title: 'Noggins, boxing and fixing points', text: 'Timber put in behind the boards for radiators, wall units, basins and TVs, and framing for boxed-in pipes.' },
 ];
 ---
 
 <ServiceLayout
   title="First Fix Joiner in Pontefract & Wakefield"
-  description="First fix joiner services across Pontefract, Wakefield and West Yorkshire, including floor joists, stud partition walls, door linings, and structural timber work."
+  description="First fix joiner in Pontefract, Wakefield and West Yorkshire for stud partition walls, floor joist repair and replacement, door linings and studwork."
   serviceName="First Fix Carpentry"
   breadcrumbs={breadcrumbs}
   schemaProps={schemaProps}
@@ -65,12 +88,12 @@ const firstFixServices = [
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
           <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">First fix carpentry</p>
-          <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">First Fix Joiner in Pontefract, Wakefield &amp; West Yorkshire</h1>
+          <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">First Fix Joiner &amp; Carpenter in Pontefract, Wakefield &amp; West Yorkshire</h1>
           <p class="text-lg text-bone/85 leading-relaxed mb-8">
-            Rob takes on first fix joiner and first fix carpenter work across West Yorkshire, drawing on a bench joinery and site carpentry background. Floor joists, stud partition walls, timber partition walls, linings, frames and structural timber all need correct setting out before anything gets covered up.
+            First fix carpentry is the timber work that goes in before the plasterer: stud partition walls, floor joists, door linings and noggins. None of it shows at the end, and all of it decides how straight the finished room is. It is done by a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience.
           </p>
           <div class="flex flex-wrap gap-4">
-            <WhatsAppCTA />
+            <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a first fix job" />
             <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
           </div>
       </div>
@@ -79,10 +102,13 @@ const firstFixServices = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Stud partition walls and first fix carpentry</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">What first fix carpentry covers</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {firstFixServices.map((item) => (
-          <div class="p-4 bg-paper rounded-lg border border-ink/10 text-ink/80">{item}</div>
+          <div class="p-4 bg-paper rounded-lg border border-ink/10">
+            <h3 class="font-display text-lg text-ink mb-1">{item.title}</h3>
+            <p class="text-ink/70">{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -91,22 +117,154 @@ const firstFixServices = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">First fix carpenter for set-out and structure</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Stud partition walls that do not flex</h2>
         <p class="text-ink/70 mb-3">
-          First fix work does not get seen at the end, but it controls almost everything that follows. Rob treats levels, openings, bearing points, and structural order properly so the second-fix and finishing work has a clean base.
+          A stud wall should not feel weak or springy. The difference is in the frame: proper timber sizes, studs set out so every plasterboard joint lands on timber, and enough noggins to tie it all together.
+        </p>
+        <p class="text-ink/70 mb-3">
+          On a job in Doncaster, for a local builder, we split a room to make an en-suite. The studs went in at 400mm centres to suit the boards. We doubled the timber round the doorway, because that is where a wall takes the most punishment, and fitted two rows of noggins where a lot of walls get one.
+        </p>
+        <p class="text-ink/70 mb-3">
+          The door lining went in next and one side was boarded. Mineral wool then went between the studs to keep the noise down before the second side was closed up.
         </p>
         <p class="text-ink/70">
-          That applies equally to extensions, loft work, refurbs, and selective remedial carpentry.
+          The whole job is written up step by step in <a href="/blog/how-to-build-a-stud-partition-wall" class="text-oak underline">how to build a stud partition wall</a>.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <img
+          src="/images/blog/stud-partition/stud-partition-wall-noggins-and-door-opening-doncaster.webp"
+          alt="Timber stud partition wall in Doncaster with two straight rows of noggins and the door opening framed"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+        <img
+          src="/images/blog/stud-partition/rockwool-insulation-in-stud-partition-wall-doncaster.webp"
+          alt="Mineral wool fitted between the studs of a timber partition wall in Doncaster before the second side is boarded"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Floor joist repair and joist replacement</h2>
+        <p class="text-ink/70 mb-3">
+          A floor bounces, dips or creaks for a reason. The joists may be too small, rotten at the ends, or cut about for old pipes. Or something underneath has moved. We find out which before any timber is ordered.
+        </p>
+        <p class="text-ink/70 mb-3">
+          This floor in Wakefield had gone bouncy from one end to the other. Subsidence had disturbed the low walls that held the joists up. The whole floor came up, new timber was fixed alongside the joists to double them, and noggins went in between. Then it was decked with tongue and groove chipboard, every joint glued.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Not every bad joist has to come out. If it is mostly sound, doubling it up is less work and makes less mess. If it has gone along most of its length, it is replaced.
+        </p>
+        <p class="text-ink/70">
+          See the <a href="/blog/engineered-oak-floor-joist-repair-wakefield" class="text-oak underline">Wakefield joist repair</a> from start to finish. If the timber is soft, our guide to <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot and dry rot</a> shows you how to test it. For small round holes, see <a href="/services/woodworm-treatment" class="text-oak underline">woodworm treatment</a>.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <img
+          src="/images/blog/floor-joists-engineered-oak-wakefield/floor-up-and-joists-being-strengthened-wakefield.webp"
+          alt="Floor taken up in a Wakefield house with the joists exposed and new timber being fixed alongside them"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+        <img
+          src="/images/blog/floor-joists-engineered-oak-wakefield/strengthened-floor-joists-living-room-wakefield.webp"
+          alt="Doubled-up floor joists with noggins between them across a living room in Wakefield, ready for boarding"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">First fix in old buildings</h2>
+        <p class="text-ink/70 mb-3">
+          Old walls are rarely flat, plumb or square. At The Counting House, one of Pontefract&rsquo;s oldest buildings, the room that became the kitchen had bare, uneven stone and brick walls.
+        </p>
+        <p class="text-ink/70 mb-3">
+          We built a timber frame in front of it, straight and plumb, and worked it round the doorways and a sloping section. Then it was plasterboarded. The old wall stays where it is behind the frame, and the fitters get a flat one to work to.
+        </p>
+        <p class="text-ink/70">
+          There is more on that job in <a href="/case-studies/counting-house/beam-repair-and-restoration" class="text-oak underline">beam repair and restoration at The Counting House</a>.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <img
+          src="/images/case-studies/counting-house/the-counting-house-kitchen-studwork-first-fix.webp"
+          alt="New timber studwork built in front of old stone and brick walls at The Counting House, Pontefract"
+          width="1100"
+          height="619"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+        <img
+          src="/images/case-studies/counting-house/the-counting-house-kitchen-studwork-plasterboarded.webp"
+          alt="The same room at The Counting House with the studwork plasterboarded round the doorways"
+          width="1100"
+          height="619"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">1st fix and 2nd fix: where the line falls</h2>
+        <p class="text-ink/70 mb-3">
+          The plasterer is the line. Anything that gets covered up is first fix. Anything you can still see at the end is <a href="/services/second-fix-carpentry" class="text-oak underline">second fix</a>.
+        </p>
+        <p class="text-ink/70 mb-3">
+          On most jobs the order goes like this:
+        </p>
+        <ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+          <li>Floor joists and any structural timber</li>
+          <li>Stud walls and door linings</li>
+          <li>Pipes and cables, run by the plumber and electrician</li>
+          <li>Noggins and fixing points, then plasterboard</li>
+          <li>Plastering, and time for it to dry</li>
+          <li>Second fix: doors, skirting, architrave and trims</li>
+        </ol>
+        <p class="text-ink/70">
+          We do both, for homeowners and for builders. If the same joiner sets the linings and hangs the doors, there is nobody else to blame for a gap.
         </p>
       </div>
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Joist replacement and timber partition walls</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">What to decide before the boards go on</h2>
         <p class="text-ink/70 mb-3">
-          A stud wall should not feel weak or springy. Where the job allows, Rob uses proper timber sizing, accurate setting out, and extra noggins or blocking to stiffen the frame before boarding, so it resists knocks and flex.
+          Ten minutes now saves opening a finished wall later. Work out where these are going, so there is timber behind anything that needs a fixing:
+        </p>
+        <ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+          <li>Radiators and towel rails</li>
+          <li>Kitchen wall units and heavy shelves</li>
+          <li>The TV bracket</li>
+          <li>Basins, shower screens and grab rails</li>
+          <li>Curtain poles and blinds</li>
+          <li>Which way each door opens, so the light switch ends up on the right side</li>
+        </ul>
+        <p class="text-ink/70 mb-3">
+          Take photos of the open walls with a tape measure in the shot. Years from now you will know exactly where the timber, pipes and cables are.
         </p>
         <p class="text-ink/70">
-          Floor joist replacement cost depends heavily on access, the size of the affected area, and whether the cause of failure has been solved.
-         Two first-fix jobs written up step by step: <a href="/blog/how-to-build-a-stud-partition-wall" class="text-oak underline">building a timber stud partition wall</a> and <a href="/blog/loft-boarding-south-kirkby" class="text-oak underline">a loft storage floor in South Kirkby</a>.
+          New internal walls <a href="https://www.planningportal.co.uk/permission/common-projects/internal-walls/what-building-regulations-apply-to-internal-walls" class="text-oak underline">generally need Building Regulations approval</a>, so speak to your council&rsquo;s Building Control early. Never take an old stud wall out until somebody has checked what it is holding up.
         </p>
       </div>
     </div>
@@ -128,17 +286,17 @@ const firstFixServices = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">First fix joiner across West Yorkshire</h2>
       <p class="text-ink/70">
-        First fix carpentry is available across <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
+        First fix carpentry is available across <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. For rafters, purlins and roof joists, see <a href="/services/roofing-carpentry" class="text-oak underline">roof carpentry</a>. For a new room upstairs, see <a href="/services/extensions-conversions" class="text-oak underline">loft conversions and extensions</a>, or <a href="/blog/loft-boarding-south-kirkby" class="text-oak underline">a loft floor we built in South Kirkby</a> if you only want storage.
       </p>
     </div>
   </section>
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Need first fix carpentry on site?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send drawings, room sizes, or photos of the current stage and Rob can advise on scope and availability.</p>
+      <h2 class="font-display text-3xl text-ink mb-4">Need a first fix joiner?</h2>
+      <p class="text-ink/70 mb-8 mx-auto">Send photos of the room as it is now, rough sizes, and drawings if you have them. Rob will give you an honest first view.</p>
       <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
+        <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a first fix job" />
         <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
       </div>
     </div>
