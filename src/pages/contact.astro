@@ -271,6 +271,8 @@ const labelClass = 'block font-display text-sm text-ink mb-1.5';
               fetch(form.action, { method: 'POST', body: new FormData(form) })
                 .then(function (res) {
                   if (res.url.indexOf('sent=1') !== -1) {
+                    // Count the enquiry in Analytics. Nothing the visitor typed is sent.
+                    if (window.gtag) window.gtag('event', 'contact_form_sent');
                     form.reset();
                     resetTurnstile();
                     show(sentBanner);

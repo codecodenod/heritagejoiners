@@ -96,13 +96,18 @@ const twitterCard = 'summary_large_image';
          Both were tried on 2026-07-25 and cost ~1.5s of FCP. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G5BC6EPE36"></script>
     <script is:inline>
+      // Only real visits to the live site count. Local previews, test copies and
+      // automated browsers are switched off here, before anything is sent.
+      if (location.hostname !== 'heritagejoiners.co.uk' || navigator.webdriver) {
+        window['ga-disable-G-G5BC6EPE36'] = true;
+      }
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag('js', new Date());
       gtag('config', 'G-G5BC6EPE36');
       // Enquiry tracking: one listener catches every phone and WhatsApp link
-      // on the page (header, mobile bar, buttons, footer). Mark phone_click and
-      // whatsapp_click as key events in GA4 admin.
+      // on the page (header, mobile bar, buttons, footer). contact.astro sends
+      // contact_form_sent. Mark all three as key events in GA4 admin.
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a) return;
