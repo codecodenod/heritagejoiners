@@ -9,68 +9,83 @@ const { phone, url } = siteConfig;
 
 const breadcrumbs = [{ name: 'Windows', url: `${url}/services/windows` }];
 const schemaProps = {
-  description: 'Sash window repair, timber window repairs, draught proofing windows, and timber window restoration across Pontefract, Wakefield, and West Yorkshire.',
+  description: 'Timber window repair and restoration, sash, casement and bay window repairs, draught proofing and new timber windows across Pontefract, Wakefield and West Yorkshire.',
   url: `${url}/services/windows`,
   priceRange: '££',
 };
 
 const faqItems = [
   {
-    question: 'How much does sash window repair cost?',
+    question: 'How much does timber window repair cost?',
     answer:
-      'Sash window repair cost, timber windows prices, wooden double glazed windows cost, and wooden window prices all vary by access, decay, glazing, and how much original fabric can stay.',
+      'It depends on how many windows there are, how far the rot has gone, how easy they are to get to and whether any glass has to come out. A repair to one sill or bottom rail is a much smaller job than rebuilding a frame. Send photos and Rob will give you an honest first view, then look at the windows in person if the job needs it before he quotes.',
   },
   {
-    question: 'What photos help with timber window repairs?',
+    question: 'Can rotten wooden windows be repaired?',
     answer:
-      'Clear photos of the full opening plus any damaged sills, rails, or boxes usually give enough information for Rob to give an honest first steer.',
+      'Usually, yes. Rot tends to start at the bottom, in the sill, the bottom rail or the feet of the frame, while the timber above is still sound. The rotten part is cut back to firm timber and new timber is let in to match. If the decay has gone through several of the main parts, or there is nothing solid left to join onto, a new window is the better answer and Rob will say so.',
+  },
+  {
+    question: 'Can you repair a rotten window sill without replacing the window?',
+    answer:
+      'Yes, as long as the frame it joins is sound. Small areas of decay can be cut out, treated and filled. Where the timber has gone soft right through, a new section is cut to the same shape and fitted in its place. On a job in Pontefract we did both, depending on how far the rot had gone on each window.',
+  },
+  {
+    question: 'Can you stop draughts in old timber windows?',
+    answer:
+      'In most cases. Draughts come from worn or missing beads, gaps where a sash or casement no longer closes up, and failed sealant around the frame. Easing the window, putting the joinery right and fitting draught proofing deals with most of it. Secondary glazing is another option where you want to leave the original window alone.',
+  },
+  {
+    question: 'Do I need consent to repair windows in a listed building?',
+    answer:
+      "It depends on the building and the work. A like-for-like repair is treated differently from a replacement, which will normally need listed building consent. Check with your council's conservation team before any work starts. If the building is not listed but is in a conservation area, it is still worth asking.",
+  },
+  {
+    question: 'What photos should I send for a window repair?',
+    answer:
+      'One of the whole window from outside, one from inside, and close-ups of the damage: the sill, the bottom corners and any joints that have opened up. If a window will not open or close, say so. A rough idea of the size and which floor it is on helps too.',
   },
 ];
 
 const windowServices = [
-  'Timber window installation and bespoke timber windows',
-  'Sash window installation and box sash windows',
-  'Casement windows and period timber window work',
-  'Bay window timber repairs and new sections',
-  'Window sill and sill replacement',
-  'Draught proofing windows and easing operation',
-  'Secondary glazing in timber-led settings',
-  'Period and sash window repair and restoration',
-  'Internal timber shutters',
-  'Timber window restoration for heritage properties',
+  { title: 'Timber window repairs', text: 'Rotten sills, bottom rails, stiles and frames cut back to sound timber, with new timber let in to match.' },
+  { title: 'Sash windows', text: 'Stuck sashes freed, and cords, pulleys, beads and boxes looked at before anyone talks about replacement.' },
+  { title: 'Casement and bay windows', text: 'Repairs to opening casements, and to the posts and framework that hold a bay together.' },
+  { title: 'Draught proofing', text: 'Windows eased so they close properly, then draught proofed so they stop rattling and letting the cold in.' },
+  { title: 'New timber windows', text: 'New sash, casement and bespoke timber windows, made to suit the building, where the old ones are past saving.' },
+  { title: 'Secondary glazing and shutters', text: 'Secondary glazing fitted behind the original window, and internal timber shutters.' },
 ];
 ---
 
 <ServiceLayout
-  title="Sash Window Repair in Pontefract & Wakefield"
-  description="Sash window repair, timber window repairs, draught proofing windows, and timber window restoration across Pontefract, Wakefield and West Yorkshire."
+  title="Timber Window Repair in Pontefract & Wakefield"
+  description="Timber window repair and restoration in Pontefract, Wakefield and West Yorkshire. Sash, casement and bay windows, rotten sills, draughts and new timber windows."
   serviceName="Windows"
   breadcrumbs={breadcrumbs}
   schemaProps={schemaProps}
 
-  ogImage="/images/services/windows/yorkshire-stone-building-timber-sash-windows.webp"
+  ogImage="/images/case-studies/dunster-windows/refurbished-timber-sash-windows-micklegate-pontefract.webp"
 >
   <FAQPageSchema slot="schema" faqs={faqItems} />
 
-  <!-- Hero: timber sash windows on a Yorkshire stone building, with fade for
-       text legibility. Same pattern as the doors page. -->
+  <!-- Hero: our own Micklegate job, with fade for text legibility. Same pattern as the doors page. -->
   <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
-      src="/images/services/windows/yorkshire-stone-building-timber-sash-windows.webp"
-      alt="Timber sash windows in a Yorkshire gritstone building at golden hour, with open countryside beyond"
-      width="2880"
-      height="1440"
+      src="/images/case-studies/dunster-windows/refurbished-timber-sash-windows-micklegate-pontefract.webp"
+      alt="Timber sash windows and entrance door on Micklegate, Pontefract, after repair and refinishing by Heritage Joiners"
+      width="1920"
+      height="1080"
       fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
+      class="absolute inset-0 w-full h-full object-cover object-[10%_center] lg:object-center"
     />
     <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
     <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-        <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Timber windows and sash work</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Sash Window Repair in Pontefract, Wakefield &amp; West Yorkshire</h1>
+        <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Timber windows</p>
+        <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Timber &amp; Sash Window Repair in Pontefract, Wakefield &amp; West Yorkshire</h1>
         <p class="text-lg text-bone/85 leading-relaxed mb-8">
-          Rob covers sash window repair, timber window repairs, wooden window repair, and full timber window restoration across West Yorkshire. The work starts with condition: cords, pulleys, staff beads, sills, rails, boxes, glazing beds and draughts all tell you what the window needs.
+          Timber window repair for sash, casement and bay windows, by a fully qualified apprentice trained bench hand joiner, time served, with over 35 years at the trade. The rot is cut out and new timber let in, so a window worth keeping gets kept. Send a few photos for an honest first view.
         </p>
         <div class="flex flex-wrap gap-4">
           <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a timber window job" />
@@ -85,7 +100,10 @@ const windowServices = [
       <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Timber window repairs and restoration</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {windowServices.map((item) => (
-          <div class="p-4 bg-paper rounded-lg border border-ink/10 text-ink/80">{item}</div>
+          <div class="p-4 bg-paper rounded-lg border border-ink/10">
+            <h3 class="font-display text-lg text-ink mb-1">{item.title}</h3>
+            <p class="text-ink/70">{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -94,39 +112,64 @@ const windowServices = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Wooden window repair before replacement</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Eleven timber windows repaired in Pontefract, none replaced</h2>
         <p class="text-ink/70 mb-3">
-          The business carries a strong repair-first timber background. If the sash box, sill, rail, or frame still has enough sound timber, Rob will usually look for a repair route before replacing more than necessary.
+          The windows at the top of this page are on Micklegate, in the Pontefract Castle Conservation Area. They are sliding sashes, and nothing had been done to them for eighteen years. The finish had worn through, the sealant round the frames had failed, some of the upper sashes had seized and the bottom corners were rotting.
         </p>
         <p class="text-ink/70 mb-3">
-          If not, the answer is sympathetic timber replacement, set out and detailed properly for the building.
+          We numbered every window and wrote down what each one needed before starting. Where the decay was local it was cut out, treated and filled. On two of the front windows the sills and the bottoms of the stiles were past filling, so the rot was cut back to a firm base and new pieces of sapele were shaped to the old profile and let in.
         </p>
-        <p class="text-ink/70">
-          Not sure whether your existing windows can be saved? Read our guide on <a href="/blog/can-timber-windows-be-repaired" class="text-oak underline">whether timber windows can be repaired, restored or replaced</a>, or our longer technical article on <a href="/blog/timber-window-repair-and-restoration-west-yorkshire" class="text-oak underline">timber window repair and restoration</a>, which goes through how splice repairs are cut and how sashes and casements are put back into working order. For a bay window, see how we repaired a <a href="/blog/bay-window-frame-repair-wakefield" class="text-oak underline">rotten bay window frame in Wakefield</a>, where an earlier straight-cut repair had failed.
+        <p class="text-ink/70 mb-6">
+          The front upper sashes were freed, the joints round the frames resealed, and all eleven windows and the main entrance door were given two coats of exterior woodstain. Every window stayed in the building. The customer&rsquo;s review is with the full write-up.
         </p>
-
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Draught proofing windows and comfort</h2>
-        <p class="text-ink/70 mb-3">
-          Many people searching for timber window repairs are really trying to solve draughts, failed cords, rattles, or windows that no longer open cleanly. Draught-proofing, easing, correct setting out, and secondary glazing often solve that without changing the look of the building.
-        </p>
-        <p class="text-ink/70">
-          Window work follows the same rule as every heritage joinery decision: keep what is sound, replace only what has genuinely failed, and make the new timber sit properly with the building. On a recent commercial job we kept all eleven windows on a Pontefract office rather than replacing any of them &mdash; see the <a href="/case-studies/dunster-windows" class="text-oak underline">timber window refurbishment case study</a>.
-        </p>
+        <a href="/case-studies/dunster-windows" class="text-oak font-display">View the Micklegate windows &rarr;</a>
       </div>
       <div class="space-y-8">
         <img
-          src="/images/blog/timber-window-repair/damaged-wooden-window-sill-before-repair.webp"
-          alt="Damaged wooden window sill showing decay before a timber repair"
-          width="640"
-          height="480"
+          src="/images/case-studies/dunster-windows/rotten-timber-cut-out-of-window-sash-pontefract.webp"
+          alt="Rotten timber raked out of the bottom corner of a wooden window in Pontefract, before repair"
+          width="1920"
+          height="1080"
           loading="lazy"
           class="w-full h-auto rounded-xl shadow-lg"
         />
         <img
-          src="/images/homepage/timber-sash-window-stone-surround.webp"
-          alt="White-painted timber sash window set in a stone surround"
-          width="800"
-          height="533"
+          src="/images/case-studies/dunster-windows/sapele-window-splice-repair-pontefract.webp"
+          alt="New sapele shaped and dry-fitted along a decayed timber window sill in Pontefract before bonding"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Wooden window repair or replacement?</h2>
+        <p class="text-ink/70 mb-3">
+          It comes down to how much sound timber is left and where the water is getting in. If there is firm timber to join onto, repair is usually the better job. If there is not, a new timber window is made to suit the building.
+        </p>
+        <p class="text-ink/70 mb-3">
+          The way the joint is cut matters as much as the timber. The posts on this Wakefield bay had been repaired before, by somebody else, with the new pieces cut in straight across. Water sat on the joints and the rot came back. We spliced new timber in at 45 degrees, sloping to the outside, so water runs off it. That job is in <a href="/blog/bay-window-frame-repair-wakefield" class="text-oak underline">bay window frame repair in Wakefield</a>.
+        </p>
+        <p class="text-ink/70">
+          To work out which way yours will go, start with <a href="/blog/can-timber-windows-be-repaired" class="text-oak underline">can timber windows be repaired?</a> There is more on how the repairs are cut in <a href="/blog/timber-window-repair-and-restoration-west-yorkshire" class="text-oak underline">timber window repair and restoration</a>, and on sills in <a href="/blog/rotten-timber-window-sill-repair-pontefract" class="text-oak underline">rotten window sill repair</a>.
+        </p>
+
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Draught proofing windows that rattle or stick</h2>
+        <p class="text-ink/70">
+          A draughty window is not always a worn-out one. Often the sash has dropped, a bead has gone or paint has built up until nothing closes as it should. We put that right first, because draught proofing only works on a window that shuts properly. Secondary glazing can go behind it if you want more warmth and less noise without changing how the house looks.
+        </p>
+      </div>
+      <div>
+        <img
+          src="/images/blog/bay-window-frame-repair-wakefield/bay-window-frame-repair-in-progress-wakefield.webp"
+          alt="Bay window in Wakefield part way through repair, with the rotten bottoms of the timber posts cut out"
+          width="1920"
+          height="1080"
           loading="lazy"
           class="w-full h-auto rounded-xl shadow-lg"
         />
@@ -142,7 +185,7 @@ const windowServices = [
           Casement windows &mdash; the ones hinged at the side or top that swing open &mdash; nearly always fail in the same place. Water sits along the bottom rail, the paint film breaks somewhere nobody notices, and the timber underneath goes soft while the stiles, the top rail and the glazing are all still perfectly sound.
         </p>
         <p class="text-ink/70 mb-3">
-          That is a repair, not a replacement. The failed section is cut back to firm timber and new timber is let in to match, following the existing profile, with the glazing and the rest of the casement left alone. It is the same judgement as a <a href="/blog/rotten-timber-window-sill-repair-pontefract" class="text-oak underline">rotten window sill</a> &mdash; what matters is how much sound timber is left to join onto.
+          That is a repair, not a replacement. The failed section is cut back to firm timber and new timber is let in to match the old profile, with the glazing and the rest of the casement left alone.
         </p>
 
         <h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">The customer thought this listed window needed replacing</h3>
@@ -153,21 +196,15 @@ const windowServices = [
           Inspection said otherwise. The decay was confined to the bottom rail of the opening casement. Everything above it was sound, including the original leaded glazing.
         </p>
         <p class="text-ink/70 mb-3">
-          So the casement came off its hinges and went flat. The rot was cut back to firm timber, new timber was cut to fit the gap it left and let in along the rail, and the profile was carried through so the repair reads as part of the window rather than a patch. The glazing never came out. The casement went back on its hinges, back on its stay and back into use, and once it was painted you cannot pick out where the repair is.
+          So the casement came off its hinges and went flat. The rot was cut out, new timber was let in along the rail and the profile was carried through. The glazing never came out. Once it was painted you could not pick out where the repair is. The full job is in <a href="/blog/listed-casement-window-repair-bradford" class="text-oak underline">listed casement window repair in Bradford</a>.
         </p>
+
+        <h3 class="font-display text-xl lg:text-2xl text-ink mb-3 mt-8">Heritage window repairs and listed buildings</h3>
         <p class="text-ink/70">
-          The full job is written up in <a href="/blog/listed-casement-window-repair-bradford" class="text-oak underline">listed casement window repair in Bradford</a>, including what needs consent and what does not. On a listed building that distinction matters beyond the cost. Bradford Council's guidance states that &ldquo;the replacement of a door or window will always require Listed Building Consent, as this would be classed as an alteration rather than repair&rdquo;, and the council's stated approach is to &ldquo;repair rather than replace the original fabric of the building&rdquo;. What needs consent varies with the building and with what is proposed, so anything you are unsure about is worth confirming with the council's conservation team before work starts.
+          On a listed building, repair or replace is about more than cost. Bradford Council&rsquo;s guidance says &ldquo;the replacement of a door or window will always require Listed Building Consent, as this would be classed as an alteration rather than repair&rdquo;, and that its approach is to &ldquo;repair rather than replace the original fabric of the building&rdquo;. What needs consent varies with the building and the work, so check with your own council&rsquo;s conservation team before anything starts.
         </p>
       </div>
       <div class="space-y-8">
-        <img
-          src="/images/services/windows/rotten-timber-cut-out-of-casement-window-greengates.webp"
-          alt="Rotten timber chiselled out of the bottom rail of a casement window during repair in Greengates, Bradford"
-          width="1920"
-          height="1080"
-          loading="lazy"
-          class="w-full h-auto rounded-xl shadow-lg"
-        />
         <img
           src="/images/services/windows/new-timber-splice-let-into-casement-bottom-rail.webp"
           alt="New timber let into the bottom rail of a casement window alongside the retained original timber"
@@ -190,7 +227,7 @@ const windowServices = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Sash window repair questions</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Timber window repair: common questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>

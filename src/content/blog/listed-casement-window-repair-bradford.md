@@ -125,7 +125,7 @@ They also deal with the objection people usually raise:
 
 That is the crux of it. A repair is only as good as the person cutting it. Done properly, a let-in repair is not a stopgap — it becomes part of the window and lasts as long as the timber around it.
 
-On this job the owner expected to lose the window and pay for a new one. What they got was a rail. That is the same [repair-or-replace judgement](/repair-or-replace) behind every job we take on, and it runs through our [sash and casement window repair](/services/windows) and [timber repair and restoration](/services/timber-repair) work. If you are weighing it up yourself, [can timber windows be repaired?](/blog/can-timber-windows-be-repaired) goes through how the decision gets made.
+On this job the owner expected to lose the window and pay for a new one. What they got was a rail. That is the same [repair-or-replace judgement](/repair-or-replace) behind every job we take on, and it runs through our [timber window repair](/services/windows) and [timber repair and restoration](/services/timber-repair) work. If you are weighing it up yourself, [can timber windows be repaired?](/blog/can-timber-windows-be-repaired) goes through how the decision gets made.
 
 ## Timber window repairs in Bradford and West Yorkshire
 

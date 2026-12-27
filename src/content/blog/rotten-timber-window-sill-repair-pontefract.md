@@ -119,7 +119,7 @@ The questions are simple enough: how much sound timber is left, where is the wat
   <figcaption>All six front windows kept and repaired — sills included — rather than replaced.</figcaption>
 </figure>
 
-All 11 windows on this job were kept. That is the same [repair-or-replace judgement](/repair-or-replace) that runs through any [timber repair](/services/timber-repair) or [sash and timber window](/services/windows) job we take on, and it is worked through in more detail in [can timber windows be repaired?](/blog/can-timber-windows-be-repaired). The full job, including the conservation-area side of it, is written up as the [Dunster Windows case study](/case-studies/dunster-windows).
+All 11 windows on this job were kept. That is the same [repair-or-replace judgement](/repair-or-replace) that runs through any [timber repair](/services/timber-repair) or [timber window repair](/services/windows) job we take on, and it is worked through in more detail in [can timber windows be repaired?](/blog/can-timber-windows-be-repaired). The full job, including the conservation-area side of it, is written up as the [Dunster Windows case study](/case-studies/dunster-windows).
 
 ## Timber window sill repairs in Pontefract and West Yorkshire
 

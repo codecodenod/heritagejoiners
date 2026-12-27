@@ -73,7 +73,7 @@ It wasn't. The decay was confined to the bottom rail of the opening casement. Th
   <figcaption>The repaired casement back on its stay and painted — the new timber is in the bottom rail.</figcaption>
 </figure>
 
-That is the point of asking the question before reaching for a quote. The answer here was a rail, not a window. The full job, including what needed consent and what did not, is written up in [listed casement window repair in Bradford](/blog/listed-casement-window-repair-bradford). More on how we approach [casement and sash window repair](/services/windows), and on [repair or replace](/repair-or-replace) as a decision.
+That is the point of asking the question before reaching for a quote. The answer here was a rail, not a window. The full job, including what needed consent and what did not, is written up in [listed casement window repair in Bradford](/blog/listed-casement-window-repair-bradford). More on how we approach [timber window repair in Pontefract and Wakefield](/services/windows), and on [repair or replace](/repair-or-replace) as a decision.
 
 ## When a Timber Window Should Be Replaced
 
