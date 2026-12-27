@@ -1,0 +1,37 @@
+# Tells Bing which pages changed after each push to main. See scripts/indexnow.mjs.
+# Separate from the Cloudflare build: if this fails, the site still deploys as normal.
+name: Tell Bing about changed pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/pages/**
+      - src/content/blog/**
+      - src/data/lastmod.json
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Send the changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if ! git show "$BEFORE:src/data/lastmod.json" > "$RUNNER_TEMP/old-lastmod.json"; then
+            echo "No earlier version to compare with, nothing to send."
+            exit 0
+          fi
+          git diff --name-only "$BEFORE" "$GITHUB_SHA" > "$RUNNER_TEMP/changed-files.txt"
+          node scripts/indexnow.mjs "$RUNNER_TEMP/old-lastmod.json" "$RUNNER_TEMP/changed-files.txt"
