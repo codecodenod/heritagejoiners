@@ -115,6 +115,6 @@ If a floor is bouncy, the answer is rarely a new floor finish on its own. Find o
 
 ## Floor joist repairs and engineered oak flooring in Wakefield
 
-This floor was in Wakefield. Heritage Joiners strengthens and repairs floor joists, lays new floor decks, and fits engineered oak, solid wood and laminate flooring across Wakefield, Pontefract, Castleford and the wider West Yorkshire area.
+This floor was in Wakefield. Heritage Joiners strengthens and repairs floor joists, lays new floor decks, and fits engineered oak, solid wood and laminate flooring across Wakefield, Pontefract, Castleford and the wider West Yorkshire area. There are more local jobs on our [joiner in Wakefield](/areas/wakefield) page.
 
 If your floor is bouncy, creaking or uneven, [send Rob a few photos](/contact) on WhatsApp, of the floor and anywhere it dips or gaps, and he will give you an honest first view on what is going on underneath.

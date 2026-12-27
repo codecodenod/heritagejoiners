@@ -164,6 +164,6 @@ We didn't need to remove every discoloured timber just because it looked rough. 
 
 ## Flat roof repairs in Wakefield and across West Yorkshire
 
-This flat roof was in Wakefield. Heritage Joiners takes on flat roof timber repairs, roof structure and joist repairs, firrings, decking and wet-rot repair across Wakefield, Pontefract, Castleford and the wider West Yorkshire area.
+This flat roof was in Wakefield. Heritage Joiners takes on flat roof timber repairs, roof structure and joist repairs, firrings, decking and wet-rot repair across Wakefield, Pontefract, Castleford and the wider West Yorkshire area. There are more local jobs on our [joiner in Wakefield](/areas/wakefield) page.
 
 If you've got a flat roof that's leaking, sagging or soft underfoot, [send Rob some photos](/contact) — the covering, the ceiling below, and any damp patches — and he'll give you an honest first view on whether it's a repair or a full re-roof.
