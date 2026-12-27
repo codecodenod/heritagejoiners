@@ -34,7 +34,7 @@ The job was loft boarding and loft ladder installation together: a new timber fl
 
 ## Creating a loft storage floor
 
-Here is the bit that gets missed. The timbers you can see in an ordinary loft are **ceiling joists**, not floor joists. They were sized to hold up a plasterboard ceiling and not much else. They are not there to carry you, a few hundred kilos of boxes and a chest freezer full of last Christmas.
+Here is the bit that gets missed. The timbers you can see in an ordinary loft are **[ceiling joists](/guides/parts-of-a-roof)**, not floor joists. They were sized to hold up a plasterboard ceiling and not much else. They are not there to carry you, a few hundred kilos of boxes and a chest freezer full of last Christmas.
 
 So the floor gets built, not just covered. New 4x2 C16 structural timber was run across the existing ceiling joists, picking up bearing at the walls, to form a proper floor deck above the old ones.
 

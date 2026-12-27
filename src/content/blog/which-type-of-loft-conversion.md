@@ -40,7 +40,7 @@ If there is comfortably enough left afterwards, you have options. If there is no
 
 Put your head through the hatch and look at what is holding the roof up.
 
-**A traditional cut roof** has rafters, purlins and a ridge, with an open void underneath you could walk around in. Older houses generally have these, and they are the easier starting point because the space is already there.
+**A traditional cut roof** has rafters, purlins and a ridge, with an open void underneath you could walk around in. Older houses generally have these, and they are the easier starting point because the space is already there. If you are not sure which timber is which, see our guide to the [parts of a roof](/guides/parts-of-a-roof).
 
 **A trussed roof** has W-shaped webs filling the loft from end to end. Houses from roughly the 1960s onwards usually have these. The webs are not storage obstacles — they are structurally holding the roof in shape, and new structure has to take that job over before any of them come out.
 

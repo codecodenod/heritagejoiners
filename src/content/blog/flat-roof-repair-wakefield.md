@@ -67,7 +67,7 @@ The old OSB deck had been wet for so long it had lost all its strength. It had b
 
 ## Wet rot in the roof timbers
 
-With the deck off, we could properly assess the structure. The good news was that most of the joists were still sound. The decay had got into the timber at one end — roughly the first metre — where the water had been sitting longest. A couple of the firrings (the tapered timbers that give a flat roof its fall) had rotted through as well.
+With the deck off, we could properly assess the structure. The good news was that most of the joists were still sound. The decay had got into the timber at one end — roughly the first metre — where the water had been sitting longest. A couple of the firrings (the tapered timbers that give a [flat roof](/guides/parts-of-a-roof#parts-of-a-flat-roof) its fall) had rotted through as well.
 
 <figure>
   <img src="/images/blog/flat-roof-wakefield/04-rotten-flat-roof-joist-end-wakefield.webp" alt="Close-up of a rotten flat roof joist end found during repairs in Wakefield" width="1350" height="759" loading="lazy" />

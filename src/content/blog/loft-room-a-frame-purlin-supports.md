@@ -32,7 +32,7 @@ In this one it was the purlin struts — angled timbers running down from the pu
 
 The purlins are the long horizontal timbers running along the roof slope, carrying the rafters between the gable walls. They are doing real work, and because they span a long way they need propping somewhere along their length.
 
-That propping is the strut: a diagonal timber from the purlin down to a load-bearing wall or a binder below. Structurally sound, and in practical terms it puts a timber brace across the middle of your loft at about head height, usually in pairs.
+That propping is the strut: a diagonal timber from the purlin down to a load-bearing wall or a binder below. Our guide to the [parts of a roof](/guides/parts-of-a-roof) shows where each one sits. Structurally sound, and in practical terms it puts a timber brace across the middle of your loft at about head height, usually in pairs.
 
 You can board around them. People do. What you get is a floor with two diagonal timbers through the middle of it and no sensible way to lay the room out.
 

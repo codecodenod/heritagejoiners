@@ -1,0 +1,443 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs. The four diagrams were drawn for this page.
+const { url } = siteConfig;
+const title = "Parts of a Roof Explained";
+const description = "The parts of a roof explained by a joiner, with labelled diagrams: rafters, purlins, ridge boards, hips, valleys and trusses, and which timbers you must never cut.";
+const canonicalUrl = `${url}/guides/parts-of-a-roof`;
+const heroImage = '/images/case-studies/counting-house/the-counting-house-oak-roof-structure.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the main parts of a roof called?", answer: "The main timbers in a pitched roof are the ridge board, rafters, purlins, struts, collars, ceiling joists and wall plates. Where slopes meet at a corner there are hip rafters and valley rafters as well. The boards you see outside are the fascia, soffit and barge board." },
+  { question: "What is the difference between a rafter and a purlin?", answer: "A rafter slopes from the wall up to the ridge. A purlin is level and runs along the roof, underneath the rafters. The purlin holds up the rafters, and the rafters hold up the battens and tiles." },
+  { question: "What is the difference between a rafter and a joist?", answer: "A rafter slopes and carries the roof. A joist is level and carries a floor or a ceiling. A flat roof is the exception. Its main timbers are nearly level, so they are called joists." },
+  { question: "What is the difference between a hip and a valley?", answer: "A hip is an outside corner, where two slopes meet and shed water away from each other. A valley is an inside corner, where two slopes meet and drain into the same line. Valleys carry far more water, so that is where leaks tend to start." },
+  { question: "What is the difference between a ridge board and a ridge beam?", answer: "A ridge board is thin. The rafters lean on it from both sides and it keeps them in line. A ridge beam is much bigger, sits on supports at each end, and carries weight. You often see one where the ceiling follows the slope and there are no ceiling joists to tie the walls together." },
+  { question: "What is a birdsmouth cut?", answer: "It is a notch in the underside of a rafter, made with two cuts. The seat cut sits flat on the wall plate, and the plumb cut sits against its side. It gives the rafter a proper level bearing instead of resting on a sharp edge." },
+  { question: "How do I know if I have a cut roof or trusses?", answer: "Look in the loft. If it is full of thin timbers in a W shape, joined with flat metal plates, you have trussed rafters. If there are heavy timbers running along the slopes with a few props, and more open space, it is a cut roof." },
+  { question: "Can I remove a strut or purlin in my loft?", answer: "Not on its own. It is holding part of the roof up. It can sometimes be replaced with something that does the same job, such as a frame or a steel beam, but that has to be designed by a structural engineer and signed off by Building Control." },
+  { question: "Can you cut a roof truss?", answer: "No, not unless an engineer has designed what will take its place and that support is already in. That goes for the thin diagonal webs as well. If one has already been cut, get it looked at." },
+  { question: "Can a rotten or cracked rafter be repaired?", answer: "Often, yes. A new timber can be fixed alongside the old one, or a rotten end can be cut off and a new piece joined on. It depends on how much sound timber is left, and the cause of the damp has to be sorted first." },
+  { question: "Can I put heavier tiles on my roof?", answer: "Have the roof checked first. Approved Document A treats an increase of more than 15% in the load on the roof as significant, which means the structure should be checked and strengthened if it needs it." },
+];
+
+const contents = [
+  { id: "roof-parts-at-a-glance", text: "Roof parts at a glance" },
+  { id: "rafters-and-the-ridge", text: "Rafters and the ridge" },
+  { id: "purlins-struts-and-collars", text: "Purlins, struts and collars" },
+  { id: "wall-plates-and-birdsmouth-cuts", text: "Wall plates and birdsmouth cuts" },
+  { id: "cut-roof-or-trusses", text: "Cut roof or trusses: how to tell which you have" },
+  { id: "roof-timbers-you-must-never-cut", text: "Roof timbers you must never cut" },
+  { id: "roof-timbers-in-a-loft-conversion", text: "What changes in a loft conversion" },
+  { id: "types-of-roof", text: "Types of roof and the parts they use" },
+  { id: "parts-of-a-flat-roof", text: "Parts of a flat roof" },
+  { id: "common-roof-timber-problems", text: "Common roof timber problems" },
+  { id: "what-roof-timbers-are-made-of", text: "What roof timbers are made of" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "roof-carpenter-west-yorkshire", text: "Roof carpenter in Wakefield, Pontefract and West Yorkshire" },
+];
+
+const partRows = [
+  { part: "Ridge board", job: "The board along the very top. The rafters from each side meet against it." },
+  { part: "Common rafter", job: "A sloping timber that runs the full way from the wall plate to the ridge. It carries the battens and the tiles or slates." },
+  { part: "Hip rafter", job: "The heavier rafter running up an outside corner, where two slopes meet and point outwards." },
+  { part: "Valley rafter", job: "The heavier rafter running up an inside corner, where two slopes meet and form a gutter." },
+  { part: "Jack rafter", job: "A shortened rafter. It runs from the wall plate to a hip, or from a valley to the ridge. Some call it a cripple rafter." },
+  { part: "Purlin", job: "A big timber running along the roof, halfway up the slope. It holds the rafters up in the middle so they do not sag." },
+  { part: "Strut", job: "A prop that takes the weight from a purlin down to a load-bearing wall." },
+  { part: "Collar", job: "A level timber joining a pair of rafters part way up." },
+  { part: "Ceiling joist", job: "Holds up the ceiling below. Fixed to the feet of the rafters, it also ties the two sides together." },
+  { part: "Binder", job: "A timber running across the top of the ceiling joists to stiffen them." },
+  { part: "Hanger", job: "An upright that hangs the binder from a purlin or the ridge, so the ceiling does not drop." },
+  { part: "Wall plate", job: "The timber bedded along the top of the wall. The rafters and ceiling joists sit on it." },
+  { part: "Birdsmouth", job: "The notch cut in the underside of a rafter so it sits square on the wall plate." },
+  { part: "Trimmer", job: "Extra timber round an opening, such as a chimney or roof window. It carries the rafters that had to be cut." },
+  { part: "Gable end", job: "The triangular piece of wall at the end of a pitched roof." },
+  { part: "Barge board", job: "The board that covers the sloping edge of the roof at a gable." },
+  { part: "Fascia", job: "The upright board along the ends of the rafters. The gutter fixes to it." },
+  { part: "Soffit", job: "The board underneath, closing the gap between the fascia and the wall." },
+  { part: "Eaves", job: "Not a timber. It is the name for the bottom edge of the roof, where it hangs over the wall." },
+  { part: "Verge", job: "The sloping edge of the roof covering at a gable." },
+  { part: "Battens", job: "Thin strips nailed across the rafters. The tiles or slates hang on them." },
+];
+
+const kindRows = [
+  { check: "How it is made", cut: "Cut and fitted on site, one timber at a time.", truss: "Made in a factory, delivered whole and stood up in a row." },
+  { check: "Usual age of house", cut: "Most homes built before the 1960s, and many one-off jobs since.", truss: "Most new homes from the 1960s on." },
+  { check: "What you see in the loft", cut: "Heavy purlins, a few struts, and fairly open space between.", truss: "Thin timbers in a W shape, repeated every 600mm or so." },
+  { check: "The joints", cut: "Cut joints and nails or bolts.", truss: "Flat metal plates with teeth, pressed in both sides." },
+  { check: "What carries the load", cut: "Rafters, purlins, struts and an inside wall.", truss: "Every timber in the truss, working together from wall to wall." },
+  { check: "Converting the loft", cut: "Often simpler, though purlins and struts may need replacing with something else.", truss: "Can be done, but new structure has to go in before any web comes out." },
+];
+
+const neverRows = [
+  { part: "Strut", why: "It props the purlin. Take it out and the purlin sags, then the rafters follow." },
+  { part: "Purlin", why: "It holds up the middle of every rafter on that slope." },
+  { part: "Collar or ceiling joist", why: "They stop the rafters pushing the walls outwards." },
+  { part: "Hanger or binder", why: "They hold the ceiling up. The first sign is usually cracks in the room below." },
+  { part: "Any part of a trussed rafter", why: "Each piece relies on the others. Cutting one web weakens the whole truss." },
+  { part: "Diagonal bracing", why: "It looks like an afterthought. It stops the trusses leaning over like dominoes." },
+];
+
+const faultRows = [
+  { sign: "A dip in the ridge", cause: "Rafters or purlins that have sagged, or walls that have moved outwards.", action: "Get it looked at soon. Old roofs often have a dip that stopped moving years ago, but you need to know which it is." },
+  { sign: "A dip in the middle of a slope", cause: "A purlin that is too small, cracked, or has lost its strut.", action: "Look in the loft for a missing or loose prop." },
+  { sign: "Walls leaning out at the top", cause: "The feet of the rafters are spreading, often because a tie has been cut.", action: "This is one for a structural engineer." },
+  { sign: "Soft rafter feet and wall plate", cause: "Wet rot, from a blocked gutter or tiles that have slipped at the eaves.", action: "Stop the water, then repair the timber." },
+  { sign: "Stains along a valley", cause: "The valley lining has split or is blocked.", action: "Check the valley rafter and the jack rafters next to it." },
+  { sign: "Small round holes and dust", cause: "Woodworm, old or active.", action: "Find out if it is still active before you treat anything." },
+  { sign: "Black spots and wet nails in winter", cause: "Condensation. Warm, damp air is getting into a cold loft.", action: "Improve the ventilation and seal the loft hatch." },
+  { sign: "Sagging after a new roof covering", cause: "Tiles that are heavier than the ones that came off.", action: "Have the structure checked. It should have been done first." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-27"
+  />
+
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Timber roof at The Counting House, Pontefract, with rafters, purlins and the ridge lit from behind', width: 800, height: 1067 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about my roof timbers"
+  >
+    <p>The main parts of a roof are the rafters, which slope up to the ridge board; the purlins and struts, which hold the rafters up in the middle; the ceiling joists, which tie the two sides together; and the wall plates, which it all sits on. This guide shows where each one goes, what it does, and which ones you must never cut.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="roof-parts-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Roof parts at a glance</h2>
+<p class="text-ink/70 mb-6">This is a traditional cut roof with the tiles off. The diagram shows where each timber goes and the table says what it does. One rafter has been left out so you can see inside.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/parts-of-a-roof/parts-of-a-roof-labelled-diagram.webp" alt="Labelled diagram of the parts of a roof: ridge board, common rafter, hip rafter, valley rafter, jack rafter, purlin, strut, collar, ceiling joist, wall plate, gable end, barge board and fascia" width="1800" height="1720" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The parts of a cut roof. There is a hip on the right, a gable on the left, and a valley where the two roofs meet.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Roof parts and what they do">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {partRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="rafters-and-the-ridge" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Rafters and the ridge</h2>
+<p class="text-ink/70 mb-4"><strong>Rafters</strong> are the sloping timbers that give a roof its shape. They sit in a row, evenly spaced, with the battens nailed across them. The distance from the middle of one to the middle of the next is the <strong>rafter centres</strong>. In most houses that is somewhere between 400mm and 600mm.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Common rafters</strong> are all the same length and run from wall plate to ridge.</li>
+  <li><strong>Hip rafters</strong> run up the outside corners. They are deeper, because the jack rafters are cut against them.</li>
+  <li><strong>Valley rafters</strong> run up the inside corners, where one roof runs into another. They carry the jack rafters from both sides.</li>
+  <li><strong>Jack rafters</strong> get shorter one by one as they work into a hip or down a valley.</li>
+</ul>
+<p class="text-ink/70 mb-4">The <strong>ridge board</strong> runs along the top. In an ordinary roof it does not carry much. The rafters lean on it from both sides and hold each other up. It is there to keep them in line and give them something to be fixed to.</p>
+<p class="text-ink/70 ">Hips and valleys are where the hard cutting is. A jack rafter has an angle down its face and another across its edge, so both have to be right at once. That is a compound angle, and every pair is a different length.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/services/extensions-conversions/hipped-roof-extension-carpentry-yorkshire.webp" alt="Hipped roof being built on a house extension, with the hip rafter, jack rafters and ridge board in new timber beside the old slate roof" width="1535" height="867" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A hipped roof going up on an extension. The long sloping timber on the left is the hip. The jack rafters get longer as they climb it.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="purlins-struts-and-collars" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Purlins, struts and collars</h2>
+<p class="text-ink/70 mb-4">A long rafter with nothing under the middle of it will bend. That is what a <strong>purlin</strong> is for. It runs along the roof, under the rafters, about halfway up. In a terrace it often goes straight from one party wall to the other.</p>
+<p class="text-ink/70 mb-4">Where the purlin itself has a long way to go, it needs a prop. That is the <strong>strut</strong>. It carries the weight down at an angle to a wall inside the house, which is why a bedroom wall can turn out to be holding part of the roof up. The photo at the top of this page shows the arrangement: the ridge down the middle, a purlin on each slope, and the rafters passing over.</p>
+<p class="text-ink/70 mb-4">A <strong>collar</strong> joins two opposite rafters higher up. It helps stop them spreading or bending, and in older roofs you may only find one on every third or fourth pair.</p>
+<p class="text-ink/70 "><strong>Binders</strong> and <strong>hangers</strong> look after the ceiling. The binder runs across the joists, and the hanger holds it up from the purlin or ridge.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-roof/cut-roof-cross-section-labelled-diagram.webp" alt="Labelled diagram of a cut roof seen from the end, showing the ridge board, common rafter, collar, purlin, strut, hanger, binder, ceiling joist, wall plate and load-bearing wall" width="1800" height="1390" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A cut roof seen from the end. Follow the strut down and you can see how the weight gets to the wall in the middle.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="wall-plates-and-birdsmouth-cuts" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wall plates and birdsmouth cuts</h2>
+<p class="text-ink/70 mb-4">The <strong>wall plate</strong> is where the roof meets the house. It is a length of timber bedded on top of the wall, and it spreads the weight of the rafters along the brickwork instead of leaving it on a few points. Metal straps usually hold it down, because wind can lift a roof as well as push it.</p>
+<p class="text-ink/70 mb-4">Each rafter is notched to sit on it. The notch is called a <strong>birdsmouth</strong>, and it takes two cuts:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>the <strong>seat cut</strong>, which is level and sits on top of the plate</li>
+  <li>the <strong>plumb cut</strong>, which is upright and sits against the side of it</li>
+</ul>
+<p class="text-ink/70 mb-4">Both angles come from the pitch of the roof. Cut the notch too deep and the rafter is weak at the point where it matters most. The usual rule on site is to take out no more than a third of the depth of the rafter.</p>
+<p class="text-ink/70 ">This end of the roof is also the most likely to rot. It sits right behind the gutter, so when a gutter blocks or a tile slips, the rafter feet and the wall plate get wet first. Our guide to <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot and dry rot</a> shows how to test it.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-roof/birdsmouth-joint-rafter-wall-plate-diagram.webp" alt="Diagram of a birdsmouth joint, with the rafter lifted off the wall plate to show the plumb cut and the seat cut" width="1500" height="1180" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A birdsmouth, with the rafter lifted off the wall plate so you can see the two cuts.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="cut-roof-or-trusses" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Cut roof or trusses: how to tell which you have</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-10">
+<div>
+<p class="text-ink/70 mb-4">A <strong>cut roof</strong> is built on site, timber by timber. A <strong>trussed roof</strong> arrives as finished triangles called trussed rafters, made to order and set up in a row. You can tell which one you have in about ten seconds with a torch.</p>
+<p class="text-ink/70 mb-4">In a trussed roof, the sloping timbers are the rafters, the level one along the bottom is the <strong>ceiling tie</strong>, and the thin ones between are the <strong>webs</strong>. The metal plates at the joints are <strong>nail plates</strong>. The commonest pattern is the fink truss, where the webs make a W.</p>
+<p class="text-ink/70 mb-4">The timbers look too thin for the job. They are not, as long as they are all there. The <a href="https://www.tra.org.uk/wp-content/uploads/tra_buyers_guide_online_29.05.19.pdf" class="text-oak underline">Trussed Rafter Association</a> also makes the point that bracing is part of the design. If it is left out or badly fixed, the trusses can lean or bend out of shape.</p>
+<p class="text-ink/70 ">Old buildings have <strong>roof trusses</strong> too, but they are a different thing. Those are a few large timber frames spaced well apart, holding up the purlins. The photo further down shows some.</p>
+</div>
+<figure>
+  <img src="/images/guides/parts-of-a-roof/trussed-rafter-roof-labelled-diagram.webp" alt="Labelled diagram of a trussed rafter roof, showing the rafter, ceiling tie, webs, nail plates, binder, diagonal brace and wall plate" width="1800" height="1290" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A trussed rafter roof. The webs make a W, and flat metal nail plates hold every joint.</figcaption>
+</figure>
+</div>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Cut roof compared with a trussed roof">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to check</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Cut roof</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Trussed roof</th></tr></thead>
+    <tbody>
+      {kindRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.check}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cut}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.truss}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="roof-timbers-you-must-never-cut" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Roof timbers you must never cut</h2>
+<p class="text-ink/70 mb-4">People cut roof timbers to fit a loft ladder, a water tank, a bit of flooring or just to get past. The roof may not move that day. It can take years to show, and by then it is a bigger job.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Roof timbers you must never cut">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Timber</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Why it has to stay</th></tr></thead>
+    <tbody>
+      {neverRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.why}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6 mb-4">The <a href="https://www.fforest.co.uk/files/tra_product_data_sheets_loft_conversions_with_trussed_rafter_roofs.pdf" class="text-oak underline">Trussed Rafter Association&rsquo;s advice on loft conversions</a> could not be plainer. Trussed rafters should never be removed or altered without strengthening the roof first, with a qualified engineer or architect overseeing it.</p>
+<p class="text-ink/70 ">If you have found one that is already cut, do not panic and do not pull anything else out. Take photos and <a href="/contact" class="text-oak underline">send them to us</a>.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <img src="/images/blog/loft-boarding-south-kirkby/boarded-loft-floor-for-storage-south-kirkby.webp" alt="Boarded loft in South Kirkby with the rafters, uprights and cross timbers of the roof left in place" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A loft we boarded in South Kirkby. The uprights and cross timbers are awkward, but they belong to the roof, so the boards go round them.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-roof-trusses-tie-beam.webp" alt="Large timber roof trusses at The Counting House, Pontefract, with a curved beam across the bottom, level timbers above it and purlins between the frames" width="1080" height="1440" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Traditional trusses at The Counting House. Big frames, well apart, with the purlins and rafters carried between them.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="roof-timbers-in-a-loft-conversion" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What changes in a loft conversion</h2>
+<p class="text-ink/70 mb-4">A loft conversion is mostly a job of moving loads. The roof still has to be held up, but by something that is not standing in the middle of the room.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>The floor.</strong> Ceiling joists are not floor joists. New ones normally go in alongside, sized for a room.</li>
+  <li><strong>The purlins and struts.</strong> These are often replaced by steel or timber beams, or by low walls near the eaves that carry the rafters.</li>
+  <li><strong>The rafters.</strong> Some are cut for roof windows and dormers. Trimmers go in round each opening first, to carry the ones that were cut.</li>
+  <li><strong>The hip.</strong> In a <a href="/services/hip-to-gable-loft-conversions" class="text-oak underline">hip to gable conversion</a> the sloping end comes off and a gable wall goes up in its place, to win headroom.</li>
+  <li><strong>The webs.</strong> In a trussed roof, new beams and floors take over the load before a single web comes out.</li>
+</ul>
+<p class="text-ink/70 mb-4">Head height matters as much as the timbers. All of it needs an engineer&rsquo;s design and Building Control. See our guide to <a href="/guides/loft-conversion-building-regulations" class="text-oak underline">loft conversion Building Regulations</a>, or read <a href="/blog/which-type-of-loft-conversion" class="text-oak underline">which type of loft conversion suits your roof</a>.</p>
+<p class="text-ink/70 ">In the loft room in the photo, struts used to stand in the middle of the floor. A new A-frame now carries the purlins, so the struts could come out. There is more on <a href="/blog/loft-room-a-frame-purlin-supports" class="text-oak underline">how the A-frame works</a> in the full write-up.</p>
+</div>
+<div>
+<div class="space-y-8">
+<figure>
+  <img src="/images/blog/loft-room-a-frame/loft-room-a-frame-supporting-purlins.webp" alt="Loft room with a new timber A-frame holding up the original dark purlin, and a roof window in the slope" width="1536" height="1024" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The pale timber is the new A-frame. The dark one is the original purlin it now carries.</figcaption>
+</figure>
+<figure>
+  <img src="/images/blog/loft-room-a-frame/loft-room-twin-velux-roof-windows.webp" alt="Two roof windows in the slope of a plastered loft room, below the original dark purlin" width="1531" height="1027" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Two roof windows in the same room, set below the purlin.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="types-of-roof" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Types of roof and the parts they use</h2>
+<p class="text-ink/70 mb-6">The parts are much the same from one roof to the next. The shape decides which of them you need.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Gable roof</h3>
+    <p class="text-ink/70">Two slopes and a triangle of wall at each end. The simplest to cut: common rafters, a ridge and purlins.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Hipped roof</h3>
+    <p class="text-ink/70">Slopes on all sides, with no gable. It needs hip rafters and jack rafters, and it stands up well to wind.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Half-hipped roof</h3>
+    <p class="text-ink/70">A gable with the top corner sloped back. A bit of both.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Cross or L-shaped roof</h3>
+    <p class="text-ink/70">Two roofs that meet at an angle. Wherever they join, there is a valley.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Lean-to</h3>
+    <p class="text-ink/70">One slope against a taller wall. The top of the rafters is fixed to a wall plate or hanger on the house.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Mansard</h3>
+    <p class="text-ink/70">Two pitches on each side, the lower one very steep. It is built to fit a full room in the roof.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Dormer</h3>
+    <p class="text-ink/70">A box or small roof built out from the slope, to give headroom and a window. The opening is trimmed first.</p>
+  </div>
+  <div class="p-4 bg-paper rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Flat roof</h3>
+    <p class="text-ink/70">Joists instead of rafters. It is not quite flat, because it has to drain.</p>
+  </div>
+</div>
+<p class="text-ink/70 "><strong>Pitch</strong> is how steep the roof is, given as an angle. It decides the length of the rafters, the angle of every cut, and which tiles or slates you can use.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="parts-of-a-flat-roof" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Parts of a flat roof</h2>
+<p class="text-ink/70 mb-4">A flat roof has its own set of names.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Joists</strong> run from wall to wall and do the work the rafters would do.</li>
+  <li><strong>Firrings</strong> are long, thin wedges fixed on top of the joists. They make the slope that lets the water run off.</li>
+  <li><strong>Noggins</strong> are short pieces between the joists that stop them twisting.</li>
+  <li><strong>The deck</strong> is the boarding on top, often OSB or plywood.</li>
+  <li><strong>The covering</strong> is the waterproof layer, such as felt, rubber or fibreglass.</li>
+</ul>
+<p class="text-ink/70 ">When a flat roof leaks, the deck goes first and the joist ends follow. The photo is from a job where one end of the joists had rotted and the rest was sound. The full story is in our <a href="/blog/flat-roof-repair-wakefield" class="text-oak underline">flat roof repair in Wakefield</a>.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/services/roofing-carpentry/roof-carpentry-new-timber-joists-wakefield.webp" alt="Flat roof in Wakefield with the covering off, new timber going in beside the existing joists and the first board laid" width="1600" height="900" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A flat roof in Wakefield part way through. New timber is going in beside the old joists, with the first board down.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="common-roof-timber-problems" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common roof timber problems</h2>
+<p class="text-ink/70 mb-6">Most of these can be seen from the loft hatch or the pavement. You should not need to climb on anything.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Common roof timber problems">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you see</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Likely cause</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6 mb-4">Many of these are ordinary <a href="/services/roofing-carpentry" class="text-oak underline">roof carpentry</a> repairs. A single bad rafter can have a new one fixed beside it, and a rotten rafter foot can be cut back and a new end joined on. If you have found holes and dust, read about <a href="/services/woodworm-treatment" class="text-oak underline">woodworm treatment</a> before you buy a tin of anything.</p>
+<p class="text-ink/70 ">Thinking about new tiles? <a href="https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf" class="text-oak underline">Approved Document A</a> says the roof structure should be checked when the load on it goes up by more than 15%. Swapping slate for concrete tiles is a common way to get there. It also asks for a check when a roof is made much lighter, because the wind can then lift it.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="what-roof-timbers-are-made-of" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What roof timbers are made of</h2>
+<p class="text-ink/70 mb-4">Most house roofs are softwood. Structural timber is stamped with a strength grade, and the two you see most are <strong>C16</strong> and <strong>C24</strong>. C24 is the stronger. The grade, size, spacing and span all go together, so you cannot swap one without looking at the others.</p>
+<p class="text-ink/70 mb-4">Old roofs were built before any of that. You will find oak, reused timber, and rafters that were never quite straight to begin with. The sizes were settled by experience. That does not make them wrong, but it does mean each one has to be judged as it stands.</p>
+<p class="text-ink/70 ">New timbers are sized from published span tables or by an engineer. Treat any size you read online, including ours, as something to be checked for your own roof.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="roof-carpenter-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Roof carpenter in Wakefield, Pontefract and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">A traditional cut roof is not just pieces of timber fixed together. It has to be set out correctly, cut accurately and built so the loads are carried properly. Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience, and he takes on cut roofs, rafter repairs, dormers and flat roof timbers.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. If you are planning an extension or a loft, see <a href="/services/extensions-conversions" class="text-oak underline">extensions and conversions</a>.</p>
+<p class="text-ink/70 ">The photos and drawings in this guide are our own. The technical points were checked against <a href="https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf" class="text-oak underline">Approved Document A</a> and guidance from the <a href="https://www.tra.org.uk/wp-content/uploads/tra_buyers_guide_online_29.05.19.pdf" class="text-oak underline">Trussed Rafter Association</a>. The drawings show how the parts fit together and are not to scale, so do not build from them. Any change to a roof structure needs a proper design for that roof.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Got a question about your roof timbers?"
+    text="Send a few photos from the loft hatch, and one of the roof from outside. Rob will tell you what you are looking at, and whether it needs a joiner or a structural engineer."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about my roof timbers"
+    related={[
+      { name: 'Roof carpentry', href: '/services/roofing-carpentry' },
+      { name: 'Extensions and conversions', href: '/services/extensions-conversions' },
+      { name: 'Dormer loft conversions', href: '/services/dormer-loft-conversions' },
+      { name: 'Loft room with an A-frame', href: '/blog/loft-room-a-frame-purlin-supports' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>
