@@ -59,7 +59,7 @@ Margins through the house came out at a couple of millimetres down each side and
 
 Most doors that catch do it because the hinges were not let in properly.
 
-A hinge recess has to be cut to the exact thickness of the hinge leaf. Cut it shallow and the leaf stands proud, which holds the door off the lining on the hinge side and pushes it hard against the stop on the latch side. Cut it too deep and the door is pulled in, the hinge is under strain every time it shuts and the screws eventually work loose.
+A hinge recess has to be cut to the exact thickness of the hinge leaf. Cut it shallow and the leaf stands proud, which holds the door off the lining on the hinge side and pushes it hard against the stop on the latch side. Cut it too deep and the door is pulled in, the hinge is under strain every time it shuts and the screws eventually work loose. There are close-up photos of a hinge recess being cut in our guide to the [parts of a door](/guides/parts-of-a-door#door-hinges).
 
 Where new doors go onto existing linings there is a second question, which is whether to reuse the old hinge positions. Usually yes — the recesses are already cut in the lining and matching them means the lining does not need making good. The new door is marked off the lining rather than measured, which is more accurate and quicker than both.
 

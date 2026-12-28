@@ -1,0 +1,484 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs. The five diagrams were drawn for this page.
+const { url } = siteConfig;
+const title = "Parts of a Door and Door Frame Explained";
+const description = "The parts of a door and door frame explained by a joiner, with labelled diagrams: stiles, rails, linings, stops, hinges and latches, and why doors stick or drop.";
+const canonicalUrl = `${url}/guides/parts-of-a-door`;
+const heroImage = '/images/blog/oak-doors-normanton/single-panel-oak-door-hung-chrome-lever-handle.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the parts of a door called?", answer: "The uprights on each side of a door are the stiles. The level pieces are the rails, the short uprights in the middle are muntins, and the pieces that fill the gaps are panels. Round the door you have the lining or frame, the stops, the architrave, the hinges and the strike plate." },
+  { question: "What are the parts of a door frame called?", answer: "The two uprights are the jambs, sometimes called legs, and the piece across the top is the head. An outside frame often has a sill along the bottom. The step the door closes against is a rebate if it is cut into the frame, or a stop if it is a separate strip." },
+  { question: "What is the difference between a door lining and a door frame?", answer: "A lining is thinner, covers the full thickness of an inside wall, and usually has separate stops fixed to it. A frame is heavier, is mostly used for outside doors, and has a rebate cut into the timber for the door to shut against. A door casing is another name for a lining." },
+  { question: "What is an architrave?", answer: "An architrave is the moulding fixed round a door opening. It covers the gap between the lining and the wall. Skirting is the board along the bottom of the wall, and it runs into the side of the architrave." },
+  { question: "What is the metal plate on a door frame called?", answer: "It is a strike plate, also called a keep or a striking plate. It is let into the jamb, and the latch clicks into the hole in it." },
+  { question: "What is the side of a door called?", answer: "The long upright edge is the stile. The one with the hinges is the hanging stile. The one with the handle is the closing stile, or lock stile." },
+  { question: "How do I tell which side a door is hung?", answer: "Stand on the side where the door opens towards you, so you can see the hinge knuckles. Then say whether the hinges are on your left or your right. Shops do not all describe it the same way, so a photo is safer when you are ordering." },
+  { question: "Can I change a door without changing the frame?", answer: "Usually, yes. If the lining or frame is sound, firmly fixed and not badly twisted, a new door can be hung in it. The old hinge positions can often be used again." },
+  { question: "Why has my door suddenly started sticking?", answer: "The two usual reasons are damp and loose hinges. If it rubs all the way down the latch side, it has probably swollen. If it rubs at the top corner and drags at the bottom, the top hinge has most likely come loose and the door has dropped." },
+];
+
+const contents = [
+  { id: "door-parts-at-a-glance", text: "Door parts at a glance" },
+  { id: "stiles-rails-and-panels", text: "Stiles, rails and panels" },
+  { id: "door-lining-frame-or-casing", text: "Door lining, door frame or door casing?" },
+  { id: "what-is-behind-the-architrave", text: "What is behind the architrave" },
+  { id: "types-of-door", text: "Types of door and how they are made" },
+  { id: "ledged-and-braced-doors", text: "Ledged and braced doors" },
+  { id: "door-hinges", text: "Door hinges and hinge recesses" },
+  { id: "latches-locks-and-handles", text: "Latches, locks and handles" },
+  { id: "parts-of-an-external-door", text: "Parts of an external door" },
+  { id: "fire-door-parts", text: "What is different about a fire door" },
+  { id: "why-doors-stick-or-drop", text: "Why doors stick, drop or will not latch" },
+  { id: "repair-or-replace-a-door", text: "Repair the door or replace it?" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "joiner-for-doors-west-yorkshire", text: "Joiner for doors in Wakefield, Pontefract and West Yorkshire" },
+];
+
+const partRows = [
+  { part: "Door leaf", job: "The door itself, without the frame. It is the part that swings." },
+  { part: "Hanging stile", job: "The upright on the hinge side." },
+  { part: "Closing stile", job: "The upright on the latch side. Also called the lock stile." },
+  { part: "Top rail", job: "The level piece across the top of the door." },
+  { part: "Middle rail", job: "The level piece at about handle height. Also called the lock rail." },
+  { part: "Bottom rail", job: "The level piece across the bottom. Usually the deepest." },
+  { part: "Muntin", job: "The short upright between two panels." },
+  { part: "Panel", job: "The thinner piece that fills the space inside the stiles and rails." },
+  { part: "Lining jamb", job: "One of the two uprights of the lining. Also called a leg." },
+  { part: "Lining head", job: "The piece across the top of the lining." },
+  { part: "Door stop", job: "The strip the door closes against." },
+  { part: "Architrave", job: "The moulding round the opening. It hides the joint between the lining and the wall." },
+  { part: "Hinge", job: "Carries the weight of the door and lets it swing." },
+  { part: "Latch", job: "The sprung bolt that holds the door shut." },
+  { part: "Strike plate", job: "The metal plate on the jamb that the latch clicks into. Also called a keep." },
+  { part: "Handle", job: "Turns the spindle, which pulls the latch back." },
+  { part: "Skirting", job: "The board along the bottom of the wall. It runs into the side of the architrave." },
+  { part: "Margin", job: "Not a part. It is the gap between the door and the lining." },
+  { part: "Threshold", job: "The bottom of the doorway, or the strip that covers the join between two floors." },
+];
+
+const liningRows = [
+  { check: "Where it is used", lining: "Inside doors.", frame: "Outside doors, and some heavy inside ones." },
+  { check: "How thick it is", lining: "Fairly thin, and as wide as the wall is thick.", frame: "A heavier section. It does not have to match the wall." },
+  { check: "What the door shuts against", lining: "A separate stop, nailed or screwed on.", frame: "A rebate cut into the frame itself." },
+  { check: "What covers the edges", lining: "Architrave on both sides.", frame: "Often architrave inside, with mastic or mortar outside." },
+  { check: "The bottom", lining: "No sill. The floor runs through.", frame: "Often a timber sill." },
+];
+
+const typeRows = [
+  { type: "Panelled", made: "Stiles, rails and muntins with panels between them.", know: "The easiest type to take apart and repair." },
+  { type: "Flush, hollow core", made: "Two thin skins on a light frame, with cardboard or similar inside.", know: "Light and cheap. Only the edges and the lock block will take a screw, and little can be trimmed off." },
+  { type: "Flush, solid core", made: "Two skins over chipboard or a timber core.", know: "Heavier and quieter. Still only trim it as far as the edging allows." },
+  { type: "Engineered oak", made: "Oak veneer over a core made from smaller pieces, with solid oak along the edges.", know: "Stays flatter than a solid door. Trim too far and you go through the oak edging." },
+  { type: "Ledged and braced", made: "Upright boards fixed to ledges, with sloping braces.", know: "Common in cottages, sheds and gates." },
+  { type: "Framed, ledged and braced", made: "The same, with a jointed frame round it.", know: "Stiffer and heavier. Used for garages and wide openings." },
+  { type: "Stable door", made: "Split across the middle, so the top half opens by itself.", know: "Needs two sets of hinges and a bolt to join the halves." },
+  { type: "Glazed", made: "Glass held in rebates with beads.", know: "New glass low down has to be safety glass or protected." },
+  { type: "Fire door", made: "A tested leaf with a solid core, seals and matching parts.", know: "Never trim, drill or alter one without checking the maker’s instructions." },
+];
+
+const lockRows = [
+  { part: "Tubular latch", job: "The simple sprung latch on most inside doors. It fits in a drilled hole." },
+  { part: "Sashlock", job: "A latch and a key lock in one case, let into the edge of the door." },
+  { part: "Bathroom lock", job: "A latch and a bolt worked by a thumbturn, with a way to open it from outside in an emergency." },
+  { part: "Rim lock", job: "A lock in a box screwed to the face of the door. Common on old doors." },
+  { part: "Night latch", job: "Fixed to the inside of a front door. It locks itself when the door shuts." },
+  { part: "Multipoint lock", job: "Bolts at several heights, all thrown by one handle and key." },
+  { part: "Faceplate", job: "The metal strip you can see on the edge of the door." },
+  { part: "Spindle", job: "The square bar that joins the two handles through the latch." },
+  { part: "Strike plate", job: "The plate on the jamb that takes the bolt." },
+];
+
+const faultRows = [
+  { sign: "Rubs at the top corner on the latch side and drags on the floor", cause: "The door has dropped. The top hinge is loose or its screws have pulled.", action: "Tighten the top hinge. If the screws just spin, plug the holes with glued timber and fix again." },
+  { sign: "Rubs all the way down the latch side", cause: "The door has swollen, or the hinge recesses are too shallow.", action: "If it only happens in wet weather, wait. If it is always tight, check the hinges before you plane anything." },
+  { sign: "Springs back open when you push it shut", cause: "The door is hinge bound. The recesses are too deep, or a screw head is standing proud.", action: "Pack the hinge out with card, or put in a screw that sits flat." },
+  { sign: "Shuts but will not click", cause: "The latch is missing the hole in the strike plate, or the door hits the stop too soon.", action: "Look at the scratch marks on the plate. They show whether the latch is landing high or low." },
+  { sign: "Touches the stop at one corner only", cause: "The door or the lining is twisted.", action: "Moving the stop to suit is often the simplest answer." },
+  { sign: "Rattles when it is shut", cause: "There is slack between the door and the stop.", action: "Move the strike plate or the stop so the door is held snug." },
+  { sign: "Swings open or shut by itself", cause: "The lining is out of plumb.", action: "Adjust the hinges to bring the knuckles back in line, one above the other." },
+  { sign: "Catches on a new carpet", cause: "The new floor is thicker than the old one.", action: "Take the door off and trim the bottom. Do not do this to a fire door without checking first." },
+  { sign: "Soft wood at the foot of an outside frame", cause: "Wet rot, from water getting into the end grain.", action: "Cut back to sound timber and splice a new piece in. Then find where the water came from." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-28"
+  />
+
+  <CaseStudyHero
+    eyebrow="Doors & Windows guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Single panel oak door hung in a white lining with a chrome lever handle and hinges set flush into the edge', width: 1080, height: 1920 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about a door"
+  >
+    <p>The main parts of a door are the stiles, which are the uprights; the rails, which run across; and the panels, which fill the gaps. Round it is the lining or frame, made from two jambs and a head, with a stop for the door to shut against and an architrave to cover the joint. This guide shows where each part goes, what it does, and what has gone wrong when a door sticks or drops.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="door-parts-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Door parts at a glance</h2>
+<p class="text-ink/70 mb-6">This is a four panel door standing open in its lining. The diagram shows where each part is and the table says what it does.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/parts-of-a-door/parts-of-a-door-labelled-diagram.svg" alt="Labelled diagram of the parts of a door and door frame: top rail, middle rail, bottom rail, hanging stile, closing stile, muntin, panel, hinge, latch, handle, strike plate, door stop, lining jamb, lining head, architrave and skirting" width="1800" height="2250" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The parts of a door, its lining and the trim round it.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Door parts and what they do">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {partRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="stiles-rails-and-panels" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Stiles, rails and panels</h2>
+<p class="text-ink/70 mb-4">A panelled door is a frame with thinner pieces held inside it. The part that swings, without its frame, is called the <strong>door leaf</strong>.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Stiles</strong> are the two uprights. The <strong>hanging stile</strong> carries the hinges. The <strong>closing stile</strong> carries the latch, so it is also called the lock stile.</li>
+  <li><strong>Rails</strong> run across between the stiles. The bottom rail is usually the deepest.</li>
+  <li><strong>Muntins</strong> are the short uprights in the middle that split one panel into two.</li>
+  <li><strong>Panels</strong> fill the gaps. In a traditional door they sit in a groove and are left dry, not glued.</li>
+</ul>
+<p class="text-ink/70 mb-4">That last point matters. Solid timber swells and shrinks across its width as the air gets damper or drier. A loose panel can move without splitting. If you see a thin line of bare wood along the edge of a painted panel in winter, that is all it is. The panel has shrunk a little in its groove.</p>
+<p class="text-ink/70">In traditional work the rails are joined to the stiles with mortice and tenon joints. The end of the rail is cut down to a tongue, and it goes into a slot in the stile. Many modern doors use dowels or a veneered core instead.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/oak-doors-normanton/oak-internal-door-hung-white-architrave.webp" alt="Single panel oak door hung in a white lining, with the stiles, rails and architrave all visible" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">A single panel oak door in <a href="/blog/oak-internal-doors-fitted-normanton" class="text-oak underline">Normanton</a>. Two stiles, two rails and one big panel.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="door-lining-frame-or-casing" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Door lining, door frame or door casing?</h2>
+<p class="text-ink/70 mb-4">People use these words for the same thing, and most of the time nobody gets hurt. But there is a difference, and it helps when you are ordering.</p>
+<p class="text-ink/70 mb-6">A <strong>door lining</strong> covers the full thickness of the wall inside the house. It is fairly thin, and the stops are usually separate strips fixed on afterwards. A <strong>door casing</strong> is another name for a lining. A <strong>door frame</strong> is heavier. It is what you find on outside doors, and the step the door shuts against is normally cut out of the solid timber. That step is called a <strong>rebate</strong>.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Door lining compared with a door frame">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to check</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Lining or casing</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Frame</th></tr></thead>
+    <tbody>
+      {liningRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.check}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.lining}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.frame}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">Both are made of the same three pieces: two uprights called <strong>jambs</strong>, or legs, and a <strong>head</strong> across the top. An outside frame often has a fourth piece along the bottom, which is the sill. For leaf and opening sizes, see our <a href="/guides/standard-door-sizes" class="text-oak underline">standard door sizes guide</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="what-is-behind-the-architrave" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is behind the architrave</h2>
+<p class="text-ink/70 mb-4">The <strong>architrave</strong> is the moulding round the opening. It covers the joint between the lining and the wall, and that joint is never pretty. Take it off and you see how the door is really held up.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>The <strong>stud</strong> or the masonry is what everything fixes back to.</li>
+  <li>The <strong>packers</strong> fill the gap between the wall and the lining, so the lining can be set plumb in an opening that is not.</li>
+  <li>The <strong>lining</strong> is fixed through the packers. It should finish level with the plaster on both sides, or the architrave will not sit flat.</li>
+  <li>The <strong>door stop</strong> is the strip the door closes against.</li>
+</ul>
+<p class="text-ink/70 mb-4">The architrave is set back a few millimetres from the edge of the lining. That little step keeps it clear of the hinges and gives the eye a straight line to follow.</p>
+<p class="text-ink/70">A lining can be plumb on both sides and still be twisted. That is called <strong>winding</strong>. Hang a flat door in it and the door touches the stop at one corner and stands off it at the opposite one. It is far easier to check before the door goes on. For the shapes architrave comes in, see our <a href="/guides/skirting-architrave-timber-moulding-profiles" class="text-oak underline">guide to skirting, architrave and moulding profiles</a>.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-door/door-lining-architrave-section-diagram.svg" alt="Diagram looking down through a door lining, showing the stud, plasterboard, packers, lining, door stop, architrave, hinge and door" width="1800" height="1480" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Looking down from above, as if the wall had been sliced through at waist height.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="types-of-door" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Types of door and how they are made</h2>
+<p class="text-ink/70 mb-6">What a door is made of decides how much you can trim off it, what you can fix to it, and whether it can be repaired.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Types of door">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Type</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">How it is made</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good to know</th></tr></thead>
+    <tbody>
+      {typeRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.type}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.made}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.know}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">Glass has its own rules. <a href="https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf" class="text-oak underline">Approved Document K</a> treats glass in a door as a critical location up to 1500mm from the floor. New glass there has to break safely, be strong enough not to, be in small panes, or be protected.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="ledged-and-braced-doors" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Ledged and braced doors</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">This is the old cottage door, and it is still how most gates and shed doors are made. There is no frame round the edge. Upright <strong>boards</strong> are fixed to level pieces called <strong>ledges</strong>, and sloping <strong>braces</strong> run between them.</p>
+<p class="text-ink/70 mb-4">The brace does the real work, and it has to go the right way. It starts at the bottom on the <strong>hinge side</strong> and climbs towards the latch side. The weight of the door then pushes down the brace and into the hinges. Put it in the other way and the door is free to drop.</p>
+<p class="text-ink/70 mb-4">If there is a frame round the outside as well, it is a <strong>framed, ledged and braced</strong> door. That is heavier and stiffer, and it is the usual choice for a garage or a wide opening.</p>
+<p class="text-ink/70">These doors mostly hang on <strong>T hinges</strong>, which are long straps fixed across the ledges. The oak door in the photo was made this way for <a href="/case-studies/counting-house/oak-front-door" class="text-oak underline">The Counting House in Pontefract</a>. It finished over 60mm thick. Look at the braces: the hinges are on the right, so the foot of each brace is on the right too.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-oak-ledged-braced-door-interior.webp" alt="Inside face of the oak ledged and braced door at The Counting House, Pontefract, with black strap hinges on the right and braces rising away from them" width="563" height="1000" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">The inside of the oak door at The Counting House.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-3xl mx-auto">
+  <img src="/images/guides/parts-of-a-door/ledged-and-braced-door-labelled-diagram.svg" alt="Labelled diagram of the back of a ledged and braced door showing the boards, ledges, braces, T hinges, latch and frame, with the foot of each brace on the hinge side" width="1800" height="2050" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The back of a ledged and braced door. Here the hinges are on the left, so both braces start at the bottom left.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="door-hinges" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Door hinges and hinge recesses</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Most inside doors hang on <strong>butt hinges</strong>. A butt hinge has two flat <strong>leaves</strong>, a <strong>knuckle</strong> where they meet, and a <strong>pin</strong> through the middle. One leaf goes on the door and the other goes on the lining.</p>
+<p class="text-ink/70 mb-4">Each leaf sits in a shallow cut-out called a <strong>hinge recess</strong>. How well that is cut decides how the door behaves for the rest of its life.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Too shallow</strong> and the hinge stands proud. The door is pushed over and binds on the latch side.</li>
+  <li><strong>Too deep</strong> and the door is pulled in tight. The hinge strains every time it shuts and the screws work loose.</li>
+  <li><strong>Right</strong> and the leaf finishes dead level with the wood.</li>
+</ul>
+<p class="text-ink/70 mb-4">The photos show 3 inch butt hinges going into an oak door. The recess is marked round the hinge itself, then pared down with a sharp chisel until the bottom is flat and the edges are crisp. In the next two pictures there are no screws in the hinge at all. It is held there by the fit of the recess.</p>
+<p class="text-ink/70 mb-4">That is the test. If the hinge drops in and stays put, the screws only have to hold it. They are not being asked to make up for a sloppy hole.</p>
+<p class="text-ink/70">A heavy door wants three hinges rather than two. The third one shares the weight and helps keep the door straight.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/guides/parts-of-a-door/paring-hinge-recess-with-chisel-oak-door.webp" alt="Chisel paring out a hinge recess in the edge of an oak door" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Paring the recess to depth with a chisel.</figcaption>
+</figure>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
+<figure>
+  <img src="/images/guides/parts-of-a-door/butt-hinge-fitted-flush-oak-door-no-screws.webp" alt="Black 3 inch butt hinge sitting flush in its recess in the edge of an oak door before any screws are fitted" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">No screws yet. The hinge is held by the recess alone.</figcaption>
+</figure>
+<figure>
+  <img src="/images/guides/parts-of-a-door/3-inch-butt-hinge-recess-oak-door-close-up.webp" alt="Close-up of a black 3 inch butt hinge let into an oak door, with the leaf level with the timber and tight at both ends" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same hinge close up. Level with the oak, and tight at both ends.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="latches-locks-and-handles" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Latches, locks and handles</h2>
+<p class="text-ink/70 mb-4">A <strong>latch</strong> holds a door shut. A <strong>lock</strong> stops somebody opening it. Many doors have one case that does both.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Door latches, locks and handles">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {lockRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">One side of a latch bolt is sloped. That slope has to face the way the door is closing, so it meets the strike plate first and gets pushed in. If a new latch will not click shut, check it has not gone in back to front.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/services/doors/oak-bathroom-door-black-lever-handle-thumbturn-lock.webp" alt="Edge of an oak bathroom door showing the latch bolt and lock let into the closing stile, with a black lever handle and thumbturn" width="1080" height="1440" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">A bathroom lock let into the closing stile. The latch bolt is on the edge, and the thumbturn sits below the lever.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="parts-of-an-external-door" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Parts of an external door</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">An outside door has the same stiles, rails and panels. What it has on top of that is a set of parts for getting rid of water, and nearly all of them are at the bottom.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>The <strong>sill</strong> runs across the bottom of the frame. It slopes outwards so rain runs away from the house.</li>
+  <li>The <strong>weather bar</strong> is a strip set upright into the sill. The bottom of the door closes against it, and it stops rain being blown underneath.</li>
+  <li>The <strong>weatherboard</strong> is the sloping moulding across the bottom of the door. It throws water clear of the gap.</li>
+  <li>The <strong>drip groove</strong> is a small slot cut underneath. Water cannot run back across it, so it drops off.</li>
+  <li>The <strong>seals</strong> close the last of the gap and keep the draught out.</li>
+</ul>
+<p class="text-ink/70 mb-4">If your outside door is letting water in, start here. A blocked groove, a loose weatherboard or a perished seal is a small repair. Leave it and the water goes into the end grain at the foot of the frame, which is where <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot</a> nearly always starts.</p>
+<p class="text-ink/70">The red door in the photo is on Micklegate in Pontefract. Its weatherboard had worked loose, and that was put right when the door and windows were <a href="/case-studies/dunster-windows" class="text-oak underline">refurbished</a>.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/dunster-windows/refurbished-timber-entrance-door-micklegate-pontefract.webp" alt="Refurbished six panel timber entrance door on Micklegate, Pontefract, with a weatherboard across the bottom" width="700" height="1143" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">A six panel entrance door, with its weatherboard fixed back on at the bottom.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-door/external-door-sill-weather-bar-diagram.svg" alt="Labelled diagram slicing through the bottom of an external door to show the bottom rail, weatherboard, drip groove, weather bar, seal, sill, step and floor" width="1800" height="1500" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The bottom of an outside door that opens inwards, seen from the side.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="fire-door-parts" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is different about a fire door</h2>
+<p class="text-ink/70 mb-4">A fire door is not just a thick door. It is a set of parts that have been tested together, and changing one of them can undo the rest.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>The <strong>leaf</strong> has a core made to hold back fire for a set time. FD30 means 30 minutes.</li>
+  <li><strong>Intumescent strips</strong> sit in a groove round the edge of the door or the frame. They swell up in the heat and fill the gap.</li>
+  <li><strong>Smoke seals</strong> are the brush or rubber strips that stop cold smoke. They are often combined with the intumescent strip.</li>
+  <li>The <strong>hinges, latch and glass</strong> all have to be types that suit that door.</li>
+  <li>The <strong>closer</strong> pulls the door shut, where one is needed. A fire door wedged open does nothing.</li>
+</ul>
+<p class="text-ink/70 mb-4">Gaps matter more here than on any other door. <a href="https://www.gov.uk/government/publications/fire-safety-england-regulations-2022-fire-door-guidance/fire-safety-england-regulations-2022-fire-door-guidance" class="text-oak underline">Government guidance on fire doors</a>, written for blocks of flats, says the industry standard is a gap of no more than 4mm between the door and the frame. At the bottom it should be as small as you can get without the door catching.</p>
+<p class="text-ink/70">Do not plane, trim or cut into a fire door without checking the maker&rsquo;s instructions first. And do not judge one by its thickness. Look for a label or plug on the top or hanging edge, and get the specification for your building confirmed. We fit them as part of <a href="/services/internal-door-fitting" class="text-oak underline">internal door fitting</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="why-doors-stick-or-drop" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Why doors stick, drop or will not latch</h2>
+<p class="text-ink/70 mb-6">Before you reach for a plane, shut the door and look at the gap all the way round. On an ordinary inside door it should be about 2 to 3mm down each side and across the top. The shape of that gap tells you what is wrong.</p>
+<figure class="mb-10 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-door/door-sticking-dropped-swollen-gap-diagram.svg" alt="Three doors compared: a good door with an even gap, a dropped door rubbing at the top and bottom corners of the latch side, and a swollen door rubbing all the way down the latch side" width="1800" height="1360" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The gaps are drawn bigger than real life. Red shows where the door is rubbing.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Common door problems">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you see</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Likely cause</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6 mb-4">The mistake is planing a door that has dropped. It stops rubbing for a while, but the hinge is still loose, so it drops again. Now there is a gap at the top that you cannot put back. Fix the hinge first, then see what is left to do.</p>
+<p class="text-ink/70">The same goes for a swollen door in a wet winter. Wait for it to dry out if you can. Take it down to size while it is damp and it will be too small by summer.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="repair-or-replace-a-door" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Repair the door or replace it?</h2>
+<p class="text-ink/70 mb-4">A solid timber door can nearly always be taken apart, mended and put back. That is the good thing about something made from separate pieces.</p>
+<p class="text-ink/70 mb-2"><strong>Usually worth repairing:</strong></p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>loose joints between a rail and a stile</li>
+  <li>a split or shrunken panel</li>
+  <li>screw holes that no longer hold</li>
+  <li>a rotten foot on an outside door frame, cut back to sound timber with a new piece spliced in</li>
+  <li>an old lock cut-out, filled with a matching piece of timber</li>
+</ul>
+<p class="text-ink/70 mb-2"><strong>Usually time for a new one:</strong></p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>a hollow door with a hole through the skin</li>
+  <li>a door whose layers are coming apart</li>
+  <li>a frame that has rotted at the hinge fixings, or moved out of square with the opening</li>
+  <li>a fire door with damage the maker does not allow you to repair</li>
+</ul>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Old doors are worth a second look</h3>
+<p class="text-ink/70 mb-4">Doors in older houses were often made from slow grown timber with proper joints, and were sized for that opening. A new door from a rack may need so much trimming that it looks wrong. If yours sticks, rattles or has had five coats of paint, that is not a reason to throw it out.</p>
+<p class="text-ink/70 mb-4">Forced doors can often be saved as well. The damage is usually at the lock and the strike plate, where the timber has split. New timber can be let into the jamb and the closing stile. Get the door made secure first, then look at the repair.</p>
+<p class="text-ink/70">Our <a href="/services/timber-repair" class="text-oak underline">timber repair</a> page explains how splices are done. If the door is past it, <a href="/services/external-door-fitting" class="text-oak underline">external door fitting</a> and <a href="/services/door-fitting-costs" class="text-oak underline">door fitting costs</a> cover what comes next.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="joiner-for-doors-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joiner for doors in Wakefield, Pontefract and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. He has made doors on the bench as well as hung them, so he takes on everything from one sticking door to a solid oak entrance.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. See <a href="/services/doors" class="text-oak underline">door hanging and fitting</a> for the work we do.</p>
+<p class="text-ink/70">The photos and drawings in this guide are our own. The points on glass and fire doors were checked against <a href="https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf" class="text-oak underline">Approved Document K</a> and the <a href="https://www.gov.uk/government/publications/fire-safety-england-regulations-2022-fire-door-guidance/fire-safety-england-regulations-2022-fire-door-guidance" class="text-oak underline">government fire door guidance</a>. The drawings show how the parts fit together and are not to scale.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Got a door that is not behaving?"
+    text="Send a photo of the whole door shut, one of the gap at the top, and one of the hinges. Rob can usually tell you what is wrong from those three."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about a door"
+    related={[
+      { name: 'Door hanging', href: '/services/doors' },
+      { name: 'Internal door fitting', href: '/services/internal-door-fitting' },
+      { name: 'External door fitting', href: '/services/external-door-fitting' },
+      { name: 'Standard door sizes', href: '/guides/standard-door-sizes' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

@@ -14,7 +14,7 @@ First fix is the carpentry that happens before the plasterer — floor joists, s
 
 ## What second fix carpentry covers
 
-- Hanging internal doors and fitting the ironmongery — handles, hinges, latches
+- Hanging internal doors and fitting the ironmongery — handles, hinges, latches (our guide to the [parts of a door](/guides/parts-of-a-door) shows what each one is called)
 - Skirting boards and architraves
 - Window boards
 - Staircase finishing — handrails, spindles, newel posts ([see an oak staircase in Wakefield](/case-studies/snow-hill-oak-staircase-wakefield))
