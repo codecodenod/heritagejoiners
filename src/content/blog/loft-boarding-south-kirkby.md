@@ -52,7 +52,7 @@ Running the new timber **across** the old rather than alongside it does two thin
   <figcaption>The new floor joists in and levelled across the full span.</figcaption>
 </figure>
 
-Noggins went in between the new joists. They stop the timber twisting as it dries out and they stiffen the whole deck, so the finished floor feels solid underfoot instead of springy. It is a small amount of extra work that you feel every time you walk on it.
+[Noggins](/guides/parts-of-a-wooden-floor#joists-noggins-and-wall-plates) went in between the new joists. They stop the timber twisting as it dries out and they stiffen the whole deck, so the finished floor feels solid underfoot instead of springy. It is a small amount of extra work that you feel every time you walk on it.
 
 <figure>
   <img src="/images/blog/loft-boarding-south-kirkby/noggins-fitted-between-loft-floor-joists.webp" alt="Timber noggins fitted between new loft floor joists to stiffen the deck" width="1920" height="1080" loading="lazy" />

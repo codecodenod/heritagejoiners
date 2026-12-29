@@ -31,7 +31,7 @@ This one, in a house in Pontefract, was fitted in grey oak herringbone laminate.
 
 This is the step people skip, and it is the one that decides whether the floor is still tight in three years.
 
-Laminate is a floating floor. It is not fixed down, so it sits on whatever is underneath and follows it. A high spot means the boards rock over it every time somebody walks across, and that working back and forth is what eventually opens the joints. Underlay will absorb a little, but it is there to take up small irregularities, not to bridge a hollow.
+Laminate is a floating floor. It is not fixed down, so it sits on whatever is underneath and follows it. A high spot means the boards rock over it every time somebody walks across, and that working back and forth is what eventually opens the joints. Underlay will absorb a little, but it is there to take up small irregularities, not to bridge a hollow. Our guide to the [parts of a wooden floor](/guides/parts-of-a-wooden-floor) shows what each layer is for.
 
 So the subfloor was checked and levelled before anything else was brought in. That is the part of a [flooring](/services/flooring) job nobody photographs and everybody feels later.
 

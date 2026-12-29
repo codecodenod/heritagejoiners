@@ -63,7 +63,7 @@ A solid ground floor is never dry in the way timber is. Moisture moves up throug
   <figcaption>The black membrane down first, with the fibreboard starting to go over it.</figcaption>
 </figure>
 
-So the damp proof membrane went down over the levelled floor, run into the corners and turned up at the perimeter so the floor sits inside a sealed tray rather than on top of a damp one. The laps are taped. It is a cheap material and a quick stage, and it is the one that decides whether the floor is still sound in ten years.
+So the damp proof membrane went down over the levelled floor, run into the corners and turned up at the perimeter so the floor sits inside a sealed tray rather than on top of a damp one. The laps are taped. The order of the layers is drawn out in our guide to the [parts of a wooden floor](/guides/parts-of-a-wooden-floor#timber-floor-or-concrete-floor). It is a cheap material and a quick stage, and it is the one that decides whether the floor is still sound in ten years.
 
 This is the part that gets skipped. You cannot see it once the floor is on, nobody asks about it, and the floor looks exactly the same on the day either way. It just does not last.
 

@@ -1,0 +1,471 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs. The six diagrams were drawn for this page.
+const { url } = siteConfig;
+const title = "Parts of a Wooden Floor Explained";
+const description = "The parts of a wooden floor explained by a joiner, with labelled drawings: joists, noggins, deck and underlay, and why floors squeak, bounce, dip or rot.";
+const canonicalUrl = `${url}/guides/parts-of-a-wooden-floor`;
+const heroImage = '/images/blog/floor-joists-engineered-oak-wakefield/engineered-oak-flooring-being-laid-wakefield.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the parts of a wooden floor called?", answer: "The main parts of a wooden floor are the joists, which carry it; the noggins, which go between the joists; and the deck, which is the boards or chipboard on top. Above that there may be an underlay and the finished floor. A timber ground floor also has wall plates, sleeper walls, a damp-proof course and air bricks underneath." },
+  { question: "What is the wood under floorboards called?", answer: "The timbers under the floorboards are joists. The short pieces fixed between them are noggins. On a ground floor, the flat timber that the joists sit on is the wall plate." },
+  { question: "What is a subfloor?", answer: "It is the layer under the finished floor. In a timber floor it is the floorboards, chipboard or plywood fixed to the joists. In a solid floor it is the concrete. It has to be flat, dry and firm before a new floor goes on top." },
+  { question: "How do I know if my floor is concrete or timber?", answer: "Stamp on it. A timber floor sounds hollow and gives slightly, and a concrete floor does not. Air bricks low down on the outside walls are another sign of a timber ground floor. Upstairs floors in houses are nearly always timber." },
+  { question: "Which way do floor joists run?", answer: "Joists run across the floorboards, at right angles to them. They usually span the shorter way across the room. If you can see rows of nails in the boards, each row is sitting on a joist." },
+  { question: "Why is my floor bouncy?", answer: "The joists are bending too much, or something that holds them up has moved. They may be too small, notched for pipes, rotten at the ends, or resting on a wall that has dropped. A new floor on top will not cure it. The joists can often be made stiffer with new timber fixed alongside." },
+  { question: "Can you repair a wood floor without replacing it?", answer: "Usually, yes. Loose boards can be screwed down, bad ones can be swapped, and a joist that is mostly sound can have new timber fixed next to it. If the whole floor bounces or the deck has been soaked, it is often better to take it up." },
+  { question: "Can you lay a wood floor over floorboards?", answer: "Often, if the boards are flat, dry and fixed down tight. Uneven boards are covered with plywood first. It is a chance to deal with squeaks and check the joists, because you will not want to lift the new floor to do it later." },
+  { question: "Is engineered wood real wood?", answer: "Yes. The top layer is real wood, glued to layers underneath that keep it stable. Laminate is the one with a printed picture on top." },
+];
+
+const contents = [
+  { id: "floor-parts-at-a-glance", text: "Floor parts at a glance" },
+  { id: "timber-floor-or-concrete-floor", text: "Have you got a timber floor or a concrete floor?" },
+  { id: "joists-noggins-and-wall-plates", text: "Joists, noggins and wall plates" },
+  { id: "floorboards-chipboard-and-plywood", text: "The deck: floorboards, chipboard or plywood" },
+  { id: "underlay-and-damp-proof-membrane", text: "Underlay and damp proof membrane" },
+  { id: "solid-engineered-or-laminate", text: "Solid wood, engineered or laminate?" },
+  { id: "expansion-gap-skirting-and-doorways", text: "The edges: expansion gap, skirting and doorways" },
+  { id: "why-floors-squeak-bounce-or-dip", text: "Why floors squeak, bounce or dip" },
+  { id: "how-to-fix-a-bouncy-floor", text: "How a bouncy floor is fixed" },
+  { id: "notching-and-drilling-joists", text: "Where you can notch or drill a joist" },
+  { id: "air-bricks-damp-and-rot", text: "Air bricks, damp and rot under the floor" },
+  { id: "wood-floor-repair-or-replace", text: "Wood floor repair: when to mend it and when to lift it" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "wood-floor-repair-west-yorkshire", text: "Wood floor repair in Wakefield, Pontefract and West Yorkshire" },
+];
+
+const partRows = [
+  { part: "Joist", job: "The main timber that carries the floor. Joists run from one side of the room to the other." },
+  { part: "Noggin", job: "A short piece fixed between two joists. It stops them twisting and stiffens the floor." },
+  { part: "Wall plate", job: "A timber laid flat along a wall for the joists to sit on." },
+  { part: "Sleeper wall", job: "A low wall under a ground floor that holds the joists up part way across." },
+  { part: "Damp-proof course", job: "A waterproof layer that stops damp rising from the brick into the timber." },
+  { part: "Air brick", job: "A brick with holes in it. It lets air under the floor so the timber stays dry." },
+  { part: "Concrete", job: "The layer over the ground under the floor, also called the oversite. It keeps back damp and stops plants growing." },
+  { part: "Floor deck", job: "The boards or sheets fixed on top of the joists. Also called the subfloor." },
+  { part: "Floorboards", job: "Long boards nailed across the joists. In old houses they are the deck and the finished floor in one." },
+  { part: "Underlay", job: "A thin layer under a floor that is not fixed down. It takes up small bumps and deadens the sound." },
+  { part: "Damp proof membrane", job: "A plastic sheet laid over concrete to stop moisture getting into the floor above." },
+  { part: "Finished floor", job: "The part you walk on, such as oak, laminate or carpet." },
+  { part: "Tongue and groove", job: "The joint along the edge of a board. A ridge on one board fits into a slot in the next." },
+  { part: "Expansion gap", job: "The space left round the edge so the floor can swell and shrink." },
+  { part: "Skirting", job: "The board along the bottom of the wall. It covers the expansion gap." },
+  { part: "Threshold strip", job: "The strip in a doorway that covers the join between two floors." },
+  { part: "Joist hanger", job: "A metal bracket that holds the end of a joist against a wall or another timber." },
+  { part: "Trimmer", job: "A heavier joist round an opening, such as a stairwell or a hearth. It carries the joists that had to be cut short." },
+];
+
+const deckRows = [
+  { type: "Square edged boards", know: "The oldest type. They have gaps between them, so they let draughts up. Easy to lift one at a time." },
+  { type: "Tongue and groove boards", know: "Fit together along the edges, so there are fewer draughts. Harder to lift without breaking a tongue." },
+  { type: "Chipboard", know: "Large sheets with a tongue and groove edge. Quick and flat. Once it has been soaked it swells and does not go back." },
+  { type: "Plywood", know: "Stronger and holds screws better. Often used over old boards to make a flat base, or under tiles." },
+];
+
+const typeRows = [
+  { check: "What is on top", solid: "Real wood", eng: "Real wood", lam: "A printed picture" },
+  { check: "What is under it", solid: "The same piece of wood", eng: "Layers glued crossways", lam: "Fibreboard" },
+  { check: "Can you sand it?", solid: "Yes, several times", eng: "Yes, if the top layer is thick enough", lam: "No" },
+  { check: "How much it moves", solid: "The most", eng: "Less", lam: "Some, so it still needs a gap" },
+  { check: "How it is laid", solid: "Nailed, screwed or glued down", eng: "Fixed down, or left loose over underlay", lam: "Left loose over underlay" },
+  { check: "If it gets wet", solid: "Swells, but can often be dried and saved", eng: "Can often be saved if it is caught early", lam: "Swells at the joints and stays swollen" },
+];
+
+const faultRows = [
+  { sign: "One spot squeaks", cause: "A loose nail, or two boards rubbing.", action: "Screw the board down to the joist. Check for pipes and cables first." },
+  { sign: "The whole floor creaks", cause: "Chipboard laid without glue, or too few fixings.", action: "Screw it down along every joist. If it still moves, it may need to come up and be laid again." },
+  { sign: "It bounces when you walk", cause: "Joists that are too small, cut about or have lost their support.", action: "Find out which before you spend money on a new floor." },
+  { sign: "It bounces near one wall", cause: "The joist ends may have rotted where they go into the wall.", action: "Lift a board and test the timber with a screwdriver." },
+  { sign: "It dips in the middle", cause: "Joists that have sagged, or a support that has gone.", action: "Check whether it is still moving. Old dips have often been the same for years." },
+  { sign: "Gaps open up in winter", cause: "The heating dries the wood and it shrinks.", action: "Usually normal. They close again when the air is damper." },
+  { sign: "It has lifted or humped", cause: "The floor has swollen and has no gap at the edge, or it has got wet.", action: "Look for a leak, then check the gap behind the skirting." },
+  { sign: "Boards feel soft or spongy", cause: "Rot, or chipboard that has been soaked.", action: "Find the water first. Keep off it if it feels unsafe." },
+  { sign: "Cold air comes up through it", cause: "Gaps between old boards. The air underneath is meant to be there.", action: "Fill the gaps or insulate between the joists. Do not block the air bricks." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-29"
+  />
+
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Engineered oak floor being laid over taped underlay in a Wakefield house', width: 1080, height: 1920 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about a wooden floor"
+  >
+    <p>The main parts of a wooden floor are the joists, which carry the weight; the noggins, which go between them and stop them twisting; the deck, which is the boards or chipboard on top; and the finished floor you walk on. This guide shows what is under your feet, what each part does, and what is going on when a floor squeaks, bounces or dips.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="floor-parts-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Floor parts at a glance</h2>
+<p class="text-ink/70 mb-6">This is a timber ground floor with the layers peeled back. The diagram shows where each part sits and the table says what it does.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/parts-of-a-wooden-floor/parts-of-a-wooden-floor-labelled-diagram.svg" alt="Labelled diagram of the parts of a wooden floor: outside wall, air brick, concrete, sleeper wall, damp-proof course, wall plate, joist, noggin, floor deck, underlay, finished floor, expansion gap and skirting" width="1800" height="1760" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A timber ground floor, cut away. An upstairs floor has the same joists, noggins and deck, but no sleeper walls or air bricks.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Floor parts and what they do">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {partRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="timber-floor-or-concrete-floor" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Have you got a timber floor or a concrete floor?</h2>
+<p class="text-ink/70 mb-4">This comes first, because the two behave in different ways and need different things underneath the finished floor.</p>
+<p class="text-ink/70 mb-4">A <strong>timber floor</strong>, also called a suspended floor, is held up on joists with an air space below. A <strong>concrete floor</strong>, also called a solid floor, sits on the ground. Upstairs floors in houses are nearly always timber. Downstairs it can be either, and plenty of older houses have both, with timber in the front rooms and concrete in the kitchen.</p>
+<p class="text-ink/70 mb-2">To find out which you have:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Stamp on it. Timber sounds hollow and gives a little. Concrete is dead.</li>
+  <li>Look outside, low down on the walls. Air bricks near the ground usually mean a timber floor.</li>
+  <li>Lift a corner of the carpet by a wall. Boards or sheets of chipboard are easy to spot.</li>
+  <li>Look for rows of nails. They run along the joists, so they show you where the joists are.</li>
+</ul>
+<p class="text-ink/70">Take care with old hard floor tiles and the black glue under them. Both can contain asbestos. Do not sand or scrape them until they have been tested.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-wooden-floor/timber-floor-and-concrete-floor-layers-diagram.svg" alt="Diagram comparing a timber floor with a concrete floor. The timber floor has a finished floor, underlay, deck, joists, wall plate, damp-proof course, sleeper wall and concrete. The concrete floor has a finished floor, underlay, membrane, levelling layer, concrete and hardcore" width="1800" height="1790" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same finished floor on two different bases. Not every floor has every layer.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="joists-noggins-and-wall-plates" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joists, noggins and wall plates</h2>
+<p class="text-ink/70 mb-4">The <strong>joists</strong> do the work. They are the big timbers that run from one side of the room to the other and carry everything above. How deep they are matters far more than how thick they are. A joist laid flat would sag like a plank.</p>
+<p class="text-ink/70 mb-4"><strong>Noggins</strong> are short pieces fixed tight between the joists. They stop the joists twisting, and they make the floor act as one piece instead of a row of separate timbers.</p>
+<p class="text-ink/70 mb-4">On a ground floor the joists rest on a <strong>wall plate</strong>, which is a length of timber laid flat along the top of a wall. In the middle of the room that wall is often a <strong>sleeper wall</strong>. It is a low wall with gaps left in the brickwork so the air can get through. A <strong>damp-proof course</strong> goes between the brick and the timber to keep the wet out.</p>
+<p class="text-ink/70 mb-4">In a lot of older houses the ends of the joists are built straight into the outside wall. If that wall gets damp, the joist ends get damp, and that is where they rot first.</p>
+<p class="text-ink/70">Floorboards run <strong>across</strong> the joists. So if your boards run from the window to the door, the joists run from side to side.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/floor-joists-engineered-oak-wakefield/strengthened-floor-joists-living-room-wakefield.webp" alt="Floor joists and noggins open across a living room in Wakefield before the deck goes down" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Joists and noggins in a <a href="/blog/engineered-oak-floor-joist-repair-wakefield" class="text-oak underline">Wakefield living room</a>, before the deck went down. The short pieces in between are the noggins.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="floorboards-chipboard-and-plywood" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">The deck: floorboards, chipboard or plywood</h2>
+<p class="text-ink/70 mb-4">The <strong>deck</strong>, or subfloor, is the layer fixed on top of the joists. In an old house it is the floorboards. In a newer one it is usually sheets of chipboard.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Types of floor deck">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Deck</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to know</th></tr></thead>
+    <tbody>
+      {deckRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.type}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.know}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6 mb-4">Thickness goes with the joists. The usual rule for flooring chipboard is 18mm where the joists are up to 450mm apart, and 22mm where they are up to 600mm apart. Check the maker&rsquo;s sheet for the board you are buying.</p>
+<p class="text-ink/70">Glue matters as much as the screws. In the photo, every tongue and groove joint was glued as it went down. The boards then act as one sheet, and they cannot rub against each other and squeak.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/floor-joists-engineered-oak-wakefield/glued-chipboard-floor-going-down-wakefield.webp" alt="Tongue and groove chipboard being glued and laid over floor joists in Wakefield" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Tongue and groove chipboard going down over the joists, with every joint glued.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="underlay-and-damp-proof-membrane" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Underlay and damp proof membrane</h2>
+<p class="text-ink/70 mb-4">These two get mixed up. One is for comfort and the other is for keeping water out.</p>
+<p class="text-ink/70 mb-4"><strong>Underlay</strong> goes under a floor that is not fixed down. It takes up small bumps, cuts the hollow sound and stops the boards clicking on the deck. It will not make an uneven floor level. That has to be done first.</p>
+<p class="text-ink/70 mb-2">A <strong>damp proof membrane</strong> is a plastic sheet that stops moisture coming up out of concrete. Concrete on the ground is never truly dry, and wood laid straight on it will swell. So on a concrete floor the order is:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>level the concrete, and let it dry properly</li>
+  <li>lay the membrane, tape the joints and turn it up at the edges</li>
+  <li>lay the underlay</li>
+  <li>lay the floor</li>
+</ul>
+<p class="text-ink/70 mb-4">On an upstairs timber floor you would not normally want a plastic membrane. On a timber ground floor, sheet plastic across the top can trap damp in the wood below. Go by what the maker of your floor says.</p>
+<p class="text-ink/70">The photo is from a <a href="/blog/herringbone-kitchen-floor-wakefield" class="text-oak underline">kitchen in Wakefield</a>. The black sheet is the membrane and the green boards are the fibreboard underlay.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/herringbone-kitchen-floor-wakefield/dpm-membrane-and-fibreboard-underlay-kitchen-floor-wakefield.webp" alt="Black damp proof membrane and green fibreboard underlay being laid over a concrete kitchen floor in Wakefield" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Membrane first, then fibreboard on top.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="solid-engineered-or-laminate" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Solid wood, engineered or laminate?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">They can look the same from above. The end of a board tells you straight away, so look at an offcut, or lift a threshold strip in a doorway.</p>
+<p class="text-ink/70 mb-4"><strong>Solid wood</strong> is one piece all the way through. It moves the most as the air gets damper and drier, so it is normally fixed down.</p>
+<p class="text-ink/70 mb-4"><strong>Engineered wood</strong> has a real wood top on layers glued crossways. The crossed layers hold each other still, so it stays flatter. It is still a real wood floor. The oak in the photo at the top of this page is engineered.</p>
+<p class="text-ink/70"><strong>Laminate</strong> has no real wood on top. It is a printed picture under a clear hard layer, on a fibreboard core. It wears well, but you cannot sand it.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-wooden-floor/solid-engineered-laminate-flooring-diagram.svg" alt="Diagram of the ends of three flooring boards. Solid wood is one piece, engineered wood has a real wood top on glued layers, and laminate has a clear hard layer, a printed picture, a fibreboard core and a backing" width="1800" height="1500" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The ends of three boards, drawn much bigger than real life.</figcaption>
+</figure>
+</div>
+</div>
+<div class="mt-12">
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Solid wood, engineered wood and laminate compared">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to check</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Solid wood</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Engineered</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Laminate</th></tr></thead>
+    <tbody>
+      {typeRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.check}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.solid}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.eng}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.lam}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+<p class="text-ink/70 mt-6"><strong>Herringbone</strong> and <strong>parquet</strong> are patterns, not materials. You can get herringbone in all three. Every short block meets several others, so it shows up a bad base faster than long boards do.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="expansion-gap-skirting-and-doorways" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">The edges: expansion gap, skirting and doorways</h2>
+<p class="text-ink/70 mb-4">Wood swells in damp weather and shrinks in dry weather. A floor needs a gap all the way round so it has somewhere to go. Leave the gap out and the floor pushes against the walls and lifts in the middle. The maker of the floor will tell you how big the gap should be.</p>
+<p class="text-ink/70 mb-4">There are two ways to hide it. You can pin a strip of beading to the old skirting, which is quicker and always looks like beading. Or you can take the skirting off, run the floor to the wall with its gap, and fit the <a href="/services/skirting-architrave" class="text-oak underline">skirting</a> back on top. The second way is more work and it looks far better.</p>
+<p class="text-ink/70 mb-8">Doorways are done the same way. Do not try to cut the floor round the shape of the <a href="/guides/parts-of-a-door" class="text-oak underline">door lining and architrave</a>. Cut the bottom off the lining instead, and slide the floor underneath. To get the height right, sit an offcut of the floor on a piece of the underlay and run the saw flat along the top.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<figure>
+  <img src="/images/blog/herringbone-laminate-flooring-hallway/cutting-under-door-lining-for-laminate-flooring.webp" alt="Handsaw resting flat on an offcut of flooring and underlay to cut the bottom off a door lining" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">An offcut of the floor on its underlay sets the height of the cut.</figcaption>
+</figure>
+<figure>
+  <img src="/images/blog/herringbone-laminate-flooring-hallway/undercut-door-lining-ready-for-laminate-floor.webp" alt="Door lining with the bottom cut off, leaving a gap for the new floor to slide under" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The bottom of the lining cut away, ready for the floor to go under. From a <a href="/blog/herringbone-laminate-flooring-hallway" class="text-oak underline">hallway in Pontefract</a>.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="why-floors-squeak-bounce-or-dip" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Why floors squeak, bounce or dip</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">A <strong>squeak</strong> is two things rubbing. Usually a nail has worked loose. The board lifts, you step on it, and it slides down the nail or rubs on the board next to it. It is annoying, but it is not dangerous.</p>
+<p class="text-ink/70 mb-4">The cure is to stop the movement. Put a screw through the board into the joist, next to the old nail, and it pulls the board back down.</p>
+<p class="text-ink/70 mb-4"><strong>Before you put a screw in any floor, find out what is under it.</strong> Pipes and cables often run just below the boards, and in older houses they can be let into the top of the joists. Lift a board and look, or use a detector. Do not guess.</p>
+<p class="text-ink/70">A <strong>bounce</strong> or a <strong>dip</strong> is different. That is the joists, or whatever holds them up, and a new floor on top will not fix it. If a floor has dropped suddenly or feels unsafe, keep off it and get it looked at.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-wooden-floor/why-floorboards-squeak-diagram.svg" alt="Diagram showing why a floorboard squeaks. On the left a loose nail leaves a gap between the board and the joist and the boards rub. On the right a screw holds the board tight" width="1800" height="1120" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Left: the nail has worked loose, so the board moves. Right: a screw holds it down.</figcaption>
+</figure>
+</div>
+</div>
+<div class="mt-12">
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Common floor problems">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you notice</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Likely cause</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-to-fix-a-bouncy-floor" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How a bouncy floor is fixed</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Find out why it bounces first. The joists may be too small for the room. They may have been cut about for old pipes. The ends may have rotted. Or something underneath may have moved.</p>
+<p class="text-ink/70 mb-4">If the joists are sound, they can be made stiffer. New timber is fixed alongside each one, which is called <strong>doubling up</strong>, and noggins go in between. The new timber should run the full length and sit on the support at both ends. A short piece bolted over the weak spot in the middle does much less.</p>
+<p class="text-ink/70 mb-4">That is what happened on this floor in <a href="/blog/engineered-oak-floor-joist-repair-wakefield" class="text-oak underline">Wakefield</a>. Subsidence had disturbed the low walls under the house, so the joists were no longer held up properly and the whole floor gave as you walked on it. We took all of it up, doubled the joists, put noggins in and laid a new glued deck before the oak went anywhere near it.</p>
+<p class="text-ink/70">If the ground or the walls have moved, the cause needs looking at as well as the timber. New joists, and big changes to old ones, may need building control or an engineer.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/floor-joists-engineered-oak-wakefield/doubled-up-floor-joists-being-fitted-wakefield.webp" alt="New timber being fixed alongside old floor joists to double them up in a Wakefield house" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Doubling up the joists in Wakefield, with the whole floor up.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-wooden-floor/doubled-up-floor-joists-diagram.svg" alt="Diagram of old floor joists doubled up with new timber fixed alongside, with noggins between them and both timbers sitting on the wall plate" width="1800" height="1330" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Doubled-up joists. The new timber sits on the support at each end, the same as the old one.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="notching-and-drilling-joists" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Where you can notch or drill a joist</h2>
+<p class="text-ink/70 mb-2">Pipes and cables have to cross the joists somewhere. A joist is weakest where you take wood away, so where you cut matters as much as how much you cut. <a href="https://www.labc.co.uk/news/how-get-it-right-notches-holes-solid-timber-joists" class="text-oak underline">LABC, the building control body</a>, gives these limits for ordinary solid timber joists:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Notches:</strong> no deeper than one eighth of the joist, and between 7% and 25% of the span from the support.</li>
+  <li><strong>Holes:</strong> on the centre line, no wider than one quarter of the joist depth, and between 25% and 40% of the span from the support.</li>
+  <li><strong>More than one hole:</strong> keep them at least three hole widths apart, measured centre to centre.</li>
+  <li><strong>Never both sides:</strong> notch the top or the bottom, not both.</li>
+</ul>
+<figure class="my-10 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-wooden-floor/where-to-notch-and-drill-floor-joists-diagram.svg" alt="Diagram of a floor joist from the side showing the safe zones. Notches go between 7 and 25 percent of the span from each support and holes go between 25 and 40 percent, with the middle left alone" width="1800" height="1180" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Measure from each end. The middle of the joist and the last bit at each end are left alone.</figcaption>
+</figure>
+<p class="text-ink/70 mb-4">Here is what that means in numbers. Take a joist 200mm deep that spans 4 metres. A notch can be up to 25mm deep, between 280mm and 1 metre from the support. A hole can be up to 50mm across, between 1 metre and 1.6 metres from the support.</p>
+<p class="text-ink/70">These limits are for solid joists that are the right size to begin with. Some modern houses have <strong>I-joists</strong>, which look like a capital I from the end, or joists with metal webs. Those have their own rules from the maker. The timbers in a loft are different again, so see our guide to the <a href="/guides/parts-of-a-roof#roof-timbers-you-must-never-cut" class="text-oak underline">parts of a roof</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="air-bricks-damp-and-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Air bricks, damp and rot under the floor</h2>
+<p class="text-ink/70 mb-4">The space under a timber ground floor has to breathe. Air comes in through the <strong>air bricks</strong> on one side of the house, passes through the gaps in the sleeper walls, and goes out on the other side. That moving air is what keeps the joists dry.</p>
+<p class="text-ink/70 mb-2">Block it and the damp stays put. These are the usual ways it happens:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>soil, gravel or a new patio built up over the air bricks</li>
+  <li>air bricks covered from the inside to stop a draught</li>
+  <li>an extension built with a solid floor, so the air has no way out</li>
+  <li>rubble left under the floor, or insulation pushed in the wrong place</li>
+</ul>
+<p class="text-ink/70 mb-4">For new floors, <a href="https://assets.publishing.service.gov.uk/media/5a8192a0e5274a2e8ab54b5f/BR_PDF_AD_C_2013.pdf" class="text-oak underline">Approved Document C</a> asks for at least 150mm of clear space under the floor, and 75mm under the wall plates. It also asks for openings in two walls opposite each other. Older houses were often built with less.</p>
+<p class="text-ink/70">Never block an air brick to keep a room warm. Insulate between the joists instead, and leave the air space below it clear.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What damp does to the timber</h3>
+<p class="text-ink/70 mb-4">Joist ends in an outside wall go first, because they sit in the wettest place. You may notice a bounce near one wall, a gap opening under the skirting, or a musty smell.</p>
+<p class="text-ink/70 mb-4">Push a screwdriver into the timber. Sound wood stops it. Rotten wood lets it in. Our guide to <a href="/guides/wet-rot-vs-dry-rot#rotten-floor-joists-and-floorboards" class="text-oak underline">wet rot and dry rot</a> shows you how to tell which you have, and how a rotten joist end is repaired.</p>
+<p class="text-ink/70 mb-4">Small round holes are woodworm. A lot of old floors have some, and it has often been dead for years. Fresh, pale dust on the boards or under them is the thing to look for. See <a href="/services/woodworm-treatment" class="text-oak underline">woodworm treatment</a> before you buy anything to put on it.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2 mt-8">Kitchens and bathrooms</h3>
+<p class="text-ink/70">Water from above does as much harm as damp from below. A slow leak behind a washing machine or under a bath can soak a chipboard deck until it goes soft and swells. Approved Document C says boards used in kitchens, utility rooms and bathrooms should be a moisture resistant grade. If the floor beside a bath or toilet feels spongy, find the leak first.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="wood-floor-repair-or-replace" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wood floor repair: when to mend it and when to lift it</h2>
+<p class="text-ink/70 mb-4">Most old floors are worth keeping. The boards were good timber to start with, and a floor is made of separate pieces, so you can change the bad ones and leave the rest.</p>
+<p class="text-ink/70 mb-2"><strong>Usually worth repairing:</strong></p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>loose or squeaking boards</li>
+  <li>a few split, worn or badly cut boards</li>
+  <li>gaps between old boards</li>
+  <li>a rotten joist end, where the rest of the joist is sound</li>
+  <li>a floor that is scratched or dull but solid underneath</li>
+</ul>
+<p class="text-ink/70 mb-2"><strong>Usually time to lift it:</strong></p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>the whole floor bounces, not just one spot</li>
+  <li>chipboard that has been soaked and swollen</li>
+  <li>laminate that has blown at the joints</li>
+  <li>a wood floor that has been sanded so often the tongues are showing</li>
+</ul>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Matching new boards to old</h3>
+<p class="text-ink/70 mb-4">Old boards are often a different width and thickness from anything on the rack today. A new board that is a few millimetres thinner will leave a step. Reclaimed boards of the right size are one answer. Packing the joist under a thinner board is another.</p>
+<p class="text-ink/70 mb-4">If you only need one or two, take them from somewhere that will not show, such as under a fitted cupboard, and put the new ones there.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2 mt-8">Sanding a wooden floor</h3>
+<p class="text-ink/70 mb-4">Solid boards can be sanded several times over their life. Engineered boards can be sanded if the real wood on top is thick enough. Laminate cannot be sanded at all. Do the repairs first. Loose boards and nail heads that stand up will tear the paper, and a loose board stays loose under a new finish.</p>
+<p class="text-ink/70">We take on floor sanding, board repairs and new floors. The <a href="/services/flooring" class="text-oak underline">flooring</a> page covers all of that, and <a href="/services/first-fix-carpentry" class="text-oak underline">first fix carpentry</a> covers the joists underneath.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wood-floor-repair-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wood floor repair in Wakefield, Pontefract and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. He is also a Pergo Certified Installer. He works on the whole floor, from the joists up to the skirting, so one person answers for all of it.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. See <a href="/services/flooring" class="text-oak underline">flooring</a> for wood floor repairs, sanding and new floors.</p>
+<p class="text-ink/70">The photos and drawings in this guide are our own. The points on air space and moisture were checked against <a href="https://assets.publishing.service.gov.uk/media/5a8192a0e5274a2e8ab54b5f/BR_PDF_AD_C_2013.pdf" class="text-oak underline">Approved Document C</a>, and the notching and drilling limits against <a href="https://www.labc.co.uk/news/how-get-it-right-notches-holes-solid-timber-joists" class="text-oak underline">LABC guidance</a>. The drawings show how the parts fit together and are not to scale. New joists should be sized for the room they are going in.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Got a floor that squeaks, bounces or dips?"
+    text="Send a photo of the room, a close-up of the worst spot, and one of any air bricks outside. Say whether it is upstairs or down, and Rob will give you an honest first view."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about a wooden floor"
+    related={[
+      { name: 'Flooring', href: '/services/flooring' },
+      { name: 'First fix carpentry', href: '/services/first-fix-carpentry' },
+      { name: 'Wakefield joist repair', href: '/blog/engineered-oak-floor-joist-repair-wakefield' },
+      { name: 'Wet rot vs dry rot', href: '/guides/wet-rot-vs-dry-rot' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

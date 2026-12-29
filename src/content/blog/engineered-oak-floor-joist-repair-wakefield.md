@@ -27,7 +27,7 @@ Here is the job from taking the old floor up to the finished oak, and why the pa
 
 ## Why the floor had gone bouncy
 
-The floor was a suspended timber floor: joists carrying the floor, held up by low supporting walls underneath. Subsidence under the floor had disturbed those supporting walls, so the joists were no longer being carried the way they should be. The result was a floor that flexed every time someone walked across it.
+The floor was a suspended timber floor: joists carrying the floor, held up by low supporting walls underneath. Subsidence under the floor had disturbed those supporting walls, so the joists were no longer being carried the way they should be. The result was a floor that flexed every time someone walked across it. There is a labelled drawing of how all of this fits together in our guide to the [parts of a wooden floor](/guides/parts-of-a-wooden-floor).
 
 You can lay any floor you like over joists that move, and it will still move. A new floor finish over that kind of structure would have creaked, opened up at the joints and felt no better underfoot. The structure had to be put right first.
 
