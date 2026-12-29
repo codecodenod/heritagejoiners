@@ -9,67 +9,94 @@ const { phone, url } = siteConfig;
 
 const breadcrumbs = [{ name: 'Cladding & Panelling', url: `${url}/services/cladding-panelling` }];
 const schemaProps = {
-  description: 'Wall panelling, tongue and groove panelling, and external timber cladding across Pontefract, Wakefield, and West Yorkshire.',
+  description: 'Wall panelling, tongue and groove panelling, hallway and stair wall panelling, wood feature walls, period panelling repair and external timber cladding across Pontefract, Wakefield and West Yorkshire.',
   url: `${url}/services/cladding-panelling`,
   priceRange: '££',
 };
 
 const faqItems = [
   {
-    question: 'What affects period panelling repair cost?',
+    question: 'How much does wall panelling cost?',
     answer:
-      'Period panelling repair, fluted panel feature wall cost, and wood accent wall cost all change with wall condition, room proportions, profile choice, and how much of the work is decorative versus remedial.',
+      'It depends on the size of the wall, the style and what it is made of. Boards on a flat wall are quicker than framed panels up a staircase, and oak costs more than softwood or MDF. Sockets, radiators and crooked walls all add time. Send photos and rough sizes and Rob will give you an honest first view.',
   },
   {
-    question: 'What photos help with a timber panelling or cladding job?',
+    question: 'What affects the cost of a wood feature wall?',
     answer:
-      'Photos of the room plus a rough idea of the look you want are usually enough for Rob to give a first steer.',
+      'Mostly the boards you choose and the wall behind them. A plain, flat wall with nothing on it is the simplest. Fluted panels need careful setting out so the grooves finish evenly in the corners, and wide oak boards take longer to pick, cut and fix than narrow softwood.',
+  },
+  {
+    question: 'Can you panel a wall that is not straight?',
+    answer:
+      'Yes. Battens go on first and are packed out until they are all in line, then the panelling is fixed to those. The panelling ends up straight even though the wall is not. It does bring the face of the wall forward, so sockets and door frames need thinking about first.',
+  },
+  {
+    question: 'Can you repair old panelling instead of replacing it?',
+    answer:
+      'Often, yes. A split panel, a loose rail or a rotten bottom edge can usually be mended without touching the rest. If a piece is missing, a new one can be made to match. If the building is listed, check with the council before anything is altered.',
+  },
+  {
+    question: 'Can you fit wood panelling in a bathroom?',
+    answer:
+      'Yes, on walls that stay dry. Keep timber and MDF away from the shower and the bath, and have a fan that works. Where water runs down the wall, waterproof panels or tiles are the right choice, and we fit those panels too.',
+  },
+  {
+    question: 'Do I need planning permission for timber cladding?',
+    answer:
+      'It depends on the house. In England you can usually clad a house without it if the new material looks similar to what the house is built from, so ask the council first if you want timber on a brick house. In a conservation area you need permission before you put timber cladding on, and a listed building needs its own consent.',
+  },
+  {
+    question: 'Do you take on small panelling jobs?',
+    answer:
+      'Yes. One wall, one loose board or a missing length of capping is worth a message. We have been out to a house in Castleford to change a single board.',
   },
 ];
 
 const panellingServices = [
-  'Wall panelling and internal decorative panelling',
-  'Tongue and groove panelling and fitted wall cladding',
-  'Hallway panelling, stair panelling, and feature walls',
-  'Shaker and decorative wall details',
-  'Wood wall cladding and external timber cladding',
-  'Heritage and period panelling repair',
-  'Panelling around stairs, landings, and entrances',
-  'Timber-led repairs and profile matching for older interiors',
+  { title: 'Tongue and groove panelling', text: 'Boards that slot together, half height or right up to the ceiling.' },
+  { title: 'Framed and shaker panelling', text: 'Rails, uprights and panels, set out to suit the wall and whatever is on it.' },
+  { title: 'Hallway panelling', text: 'Panelling that stands up to coats, bags and bikes, and meets the skirting and door frames properly.' },
+  { title: 'Stair wall panelling', text: 'Sloping rails that follow the stairs and match up in the hall and on the landing.' },
+  { title: 'Wood feature walls', text: 'One wall in wide boards, oak or fluted panels, behind a bed, a fireplace or a pair of basins.' },
+  { title: 'Period panelling repair', text: 'Loose, split or rotten panelling mended, with new pieces made to match the old.' },
+  { title: 'External timber cladding', text: 'Boards over treated battens on garages, garden rooms and house walls.' },
+  { title: 'Boards and trims', text: 'Single boards, cappings and mouldings replaced or matched, including mock Tudor boards.' },
 ];
+
+const heroImage = '/images/services/cladding-panelling/timber-board-wall-panelling-counting-house-pontefract.webp';
 ---
 
 <ServiceLayout
   title="Wall Panelling in Pontefract & Wakefield"
-  description="Wall panelling, tongue and groove panelling, stair wall panelling, and external timber cladding across Pontefract, Wakefield and West Yorkshire."
+  description="Wall panelling fitted in Pontefract, Wakefield and West Yorkshire: tongue and groove, hallway and stair panelling, feature walls, repairs and timber cladding."
   serviceName="Cladding & Panelling"
   breadcrumbs={breadcrumbs}
   schemaProps={schemaProps}
-  ogImage="/images/services/cladding-panelling/wall-panelling-fitted-doncaster.webp"
+  ogImage={heroImage}
 >
   <FAQPageSchema slot="schema" faqs={faqItems} />
 
   <!-- Hero: same pattern as the doors page. -->
   <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
-      src="/images/services/cladding-panelling/wall-panelling-fitted-doncaster.webp"
-      alt="Interlocking wall panelling fitted around a doorway"
+      src={heroImage}
+      alt="Wide timber boards across a washroom wall at The Counting House in Pontefract, behind two black basins"
       width="1600"
-      height="900"
+      height="643"
       fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
+      class="absolute inset-0 w-full h-full object-cover object-[85%_50%] sm:object-center"
     />
     <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
     <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Timber cladding and panelling</p>
+          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Panelling and timber cladding</p>
           <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Wall Panelling in Pontefract, Wakefield &amp; West Yorkshire</h1>
           <p class="text-lg text-bone/85 leading-relaxed mb-8">
-            Rob fits wall panelling, tongue and groove panelling, and timber cladding across West Yorkshire, covering modern decorative work as well as heritage and period panelling repair where older interiors need a more careful approach.
+            We fit wall panelling in hallways, up staircases and on feature walls. We also repair old panelling and put timber cladding on outside walls. The work is done by a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience.
           </p>
           <div class="flex flex-wrap gap-4">
-            <WhatsAppCTA />
+            <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss some wall panelling or cladding" />
             <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
           </div>
       </div>
@@ -81,7 +108,10 @@ const panellingServices = [
       <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Wall panelling and timber cladding</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {panellingServices.map((item) => (
-          <div class="p-4 bg-paper rounded-lg border border-ink/10 text-ink/80">{item}</div>
+          <div class="p-4 bg-paper rounded-lg border border-ink/10">
+            <h3 class="font-display text-lg text-ink mb-1">{item.title}</h3>
+            <p class="text-ink/70">{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -90,30 +120,231 @@ const panellingServices = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Fitting tongue and groove panelling with clean timber detail</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Tongue and groove and half-height panelling</h2>
         <p class="text-ink/70 mb-3">
-          Hallway panelling, stair wall panelling, tongue and groove panelling, and a wood feature wall all depend on setting out. Rails, stiles, margins, board widths, and returns need to be planned so the finished wall does not feel random, and the same timber eye carries across to <a href="/services/outdoor-carpentry" class="text-oak underline">garden screening and fencing</a> when the brief moves outside.
+          Half-height panelling goes where a wall gets knocked. Behind a bench, along a hall, beside the back door. The boards take the scuffs and the wall above stays clean.
+        </p>
+        <p class="text-ink/70 mb-3">
+          This is The Counting House in Pontefract. Upright boards run along behind the bench, with a capping on top that finishes just under the window. That line matters. If the capping had hit the window halfway up, you would notice it every time you sat down.
+        </p>
+        <p class="text-ink/70 mb-3">
+          With tongue and groove, each board slots into the next. Timber shrinks a little when the heating is on, and the tongue means you see wood in the gap and not the wall behind.
         </p>
         <p class="text-ink/70">
-          Rob stays on the timber side of the category and treats panelling as joinery, not just decoration stuck to a wall. Not sure what style you want? Our guide to the <a href="/guides/types-of-wall-panelling" class="text-oak underline">types of wall panelling</a> has drawings of each one.
+          Not sure what style you want? Our guide to the <a href="/guides/types-of-wall-panelling" class="text-oak underline">types of wall panelling</a> has drawings of each one.
         </p>
       </div>
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Period panelling repair stays part of the service</h2>
-        <p class="text-ink/70 mb-3">
-          Tudor, Georgian, Victorian, and Edwardian timber panelling still needs a proper repair route when the timber is worth keeping. The same care also helps contemporary interiors, because proportion and preparation matter in both.
-        </p>
-        <p class="text-ink/70">
-          Where panelling needs matching rather than simple installation, Rob can advise on profile matching, finish blending, and local repair.
-         Recent jobs written up in full: <a href="/blog/external-timber-cladding-castleford" class="text-oak underline">external timber cladding in Castleford</a>, <a href="/blog/mock-tudor-boarding-repair-castleford" class="text-oak underline">a mock Tudor board replacement</a>, and <a href="/blog/bathroom-wall-panels-doncaster" class="text-oak underline">bathroom wall panels in a Doncaster ensuite</a>.
-        </p>
+        <figure>
+          <img
+            src="/images/guides/types-of-wall-panelling/half-height-timber-panelling-bench-counting-house-pontefract.webp"
+            alt="Upright timber boards with a capping along the top, behind a long bench under the windows at The Counting House in Pontefract"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">Half-height boards behind the bench at The Counting House.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
   <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Hallway and stair wall panelling</h2>
+        <p class="text-ink/70 mb-3">
+          Stairs are the hardest wall in the house to panel. The rails slope and the uprights do not, so there is hardly a square corner in it.
+        </p>
+        <p class="text-ink/70 mb-3">
+          What your eye checks is the height. It should be the same in the hall, up the stairs and along the landing, with no step where the slope begins. So the whole run is marked out on the wall before anything is cut.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Rob also looks at how wide the stairs are, where the handrail is fixed, and how the panelling will finish against the sloping board at the side of the steps.
+        </p>
+        <p class="text-ink/70">
+          If the stairs need work as well, do that first. See <a href="/services/staircases" class="text-oak underline">staircase renovation</a>. New <a href="/services/skirting-architrave" class="text-oak underline">skirting and architrave</a> can go on at the same time as the panelling.
+        </p>
+      </div>
+      <div>
+        <figure>
+          <img
+            src="/images/guides/types-of-wall-panelling/staircase-wall-panelling-diagram.svg"
+            alt="Diagram of panelling up a staircase wall showing the capping, sloping top rail, upright stiles, slanted panels, wall string and skirting, with the same height marked in the hall, on the stairs and on the landing"
+            width="1800"
+            height="1640"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">Our drawing of how stair panelling is set out. The height stays the same all the way up.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Wood feature walls</h2>
+        <p class="text-ink/70 mb-3">
+          A feature wall is only as good as the boards you pick and the order you put them in. Lay them out on the floor first, move them about, and you can stop all the dark knots ending up in one corner.
+        </p>
+        <p class="text-ink/70 mb-3">
+          This washroom wall at The Counting House is wide timber boards over battens. The old wall behind is rough. The battens gave a flat face to work from, and room behind for the pipes to the taps.
+        </p>
+        <p class="text-ink/70">
+          The guide shows <a href="/guides/types-of-wall-panelling#how-wall-panelling-is-fixed" class="text-oak underline">how panelling is fixed to a wall</a>, both over battens and straight on.
+        </p>
+        <figure class="mt-8">
+          <img
+            src="/images/guides/types-of-wall-panelling/timber-boards-fixed-over-battens-counting-house-pontefract.webp"
+            alt="Wide timber boards being fixed over battens on an old washroom wall at The Counting House in Pontefract, with the pipes left ready for the taps"
+            width="1200"
+            height="901"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">Going up, with the pipes left ready for the taps.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/guides/types-of-wall-panelling/horizontal-timber-boards-behind-basins-counting-house-pontefract.webp"
+            alt="The finished washroom wall at The Counting House in Pontefract, with wide timber boards behind two black basins and a lit mirror"
+            width="1080"
+            height="1440"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Period panelling repair</h2>
+        <p class="text-ink/70 mb-3">
+          Do not rip old panelling out because the paint looks bad. There is often good, tight-grained timber underneath, and it is hard to buy timber like that now.
+        </p>
+        <p class="text-ink/70 mb-3">
+          The bar at The Counting House was under old red paint. Stripped back, the rails, uprights and panels were all worth keeping.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Damp and rot usually start at the bottom edge and at the back, so that is where Rob looks first. Soft timber is cut out and new timber is let in. Missing mouldings can be made to match.
+        </p>
+        <p class="text-ink/70 mb-3">
+          If the building is listed, ask before you touch it. <a href="https://www.wakefield.gov.uk/media/rl0bxyk5/what-works-require-listed-building-consent.pdf" class="text-oak underline">Wakefield Council</a> lists panelling among the inside features that need listed building consent to remove or alter.
+        </p>
+        <p class="text-ink/70">
+          Read more about <a href="/case-studies/counting-house" class="text-oak underline">The Counting House</a> or our <a href="/services/timber-repair" class="text-oak underline">timber repair</a> work.
+        </p>
+      </div>
+      <div>
+        <figure>
+          <img
+            src="/images/guides/types-of-wall-panelling/old-painted-panelled-bar-front-pontefract.webp"
+            alt="Old panelled bar at The Counting House in Pontefract under worn red paint"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">Before, under the old red paint.</figcaption>
+        </figure>
+        <figure class="mt-8">
+          <img
+            src="/images/guides/types-of-wall-panelling/stripped-timber-panelled-bar-front-pontefract.webp"
+            alt="The same panelled bar at The Counting House in Pontefract, stripped back to bare timber"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">The same bar, stripped back to the timber.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">External timber cladding</h2>
+        <p class="text-ink/70 mb-3">
+          Outside, rain will get behind the boards sooner or later. So they go on battens, with a way for the water to run out and the air to get in.
+        </p>
+        <p class="text-ink/70 mb-3">
+          On this garage in Castleford we fixed treated battens to the wall, then screwed rough-sawn boards to them one at a time. If a board gets damaged, it can come off without disturbing the rest. See <a href="/blog/external-timber-cladding-castleford" class="text-oak underline">the Castleford garage wall</a> from start to finish.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Mock Tudor boards can often be changed one at a time when one bows or comes away, like <a href="/blog/mock-tudor-boarding-repair-castleford" class="text-oak underline">this single board in Castleford</a>. We have also re-panelled the outside of a garden bar, and that customer&rsquo;s review is on the <a href="/reviews" class="text-oak underline">reviews page</a>.
+        </p>
+        <p class="text-ink/70">
+          Cladding a house can need planning permission, depending on where it is and what it is built from. The <a href="https://www.planningportal.co.uk/permission/common-projects/external-walls/planning-permission/" class="text-oak underline">Planning Portal</a> explains the rules for England. For fences and garden screens, see <a href="/services/outdoor-carpentry" class="text-oak underline">outdoor carpentry</a>.
+        </p>
+      </div>
+      <div>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/blog/timber-cladding/finished-garage-wall-cladding.webp"
+            alt="Garage wall in Castleford clad with upright treated timber boards"
+            width="1080"
+            height="1440"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">What we check before panelling goes up</h2>
+        <p class="text-ink/70 mb-3">
+          Panelling hides whatever is behind it, so look first:
+        </p>
+        <ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+          <li>damp, which has to be found and stopped before the wall is covered</li>
+          <li>loose plaster and old wallpaper, because neither will hold a fixing</li>
+          <li>cables and pipes, so nobody puts a screw through one</li>
+          <li>sockets and switches, which an electrician has to bring forward</li>
+          <li>radiators, which should come off so the panelling can run behind</li>
+        </ul>
+        <p class="text-ink/70 mb-3">
+          There is more on each of these in the guide, under <a href="/guides/types-of-wall-panelling#before-you-panel-a-wall" class="text-oak underline">checks before you panel a wall</a>.
+        </p>
+        <p class="text-ink/70">
+          Showers are different. For walls that get wet, we fit waterproof panels, as we did in <a href="/blog/bathroom-wall-panels-doncaster" class="text-oak underline">this Doncaster ensuite</a>.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">What to send for a first look</h2>
+        <p class="text-ink/70 mb-3">
+          Your phone is fine for this. Send:
+        </p>
+        <ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+          <li>one photo of the whole wall, from as far back as you can get</li>
+          <li>a close-up of any damp, damage or old panelling</li>
+          <li>the rough width and height</li>
+          <li>a picture of the style you like, if you have one</li>
+          <li>whether you want it painted or left as timber</li>
+        </ul>
+        <p class="text-ink/70">
+          For stairs, take one photo from the bottom and one from the top. For outside, stand back far enough to get the whole wall in.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Wall cladding and panelling questions</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Wall panelling and cladding questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
@@ -125,9 +356,9 @@ const panellingServices = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Panelling and cladding across West Yorkshire</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Wall panelling across West Yorkshire</h2>
       <p class="text-ink/70">
-        Panelling and cladding work is available across <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
+        We fit panelling and cladding in <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. If the wall itself still needs building, see <a href="/services/first-fix-carpentry" class="text-oak underline">first fix carpentry</a>.
       </p>
     </div>
   </section>
@@ -135,9 +366,9 @@ const panellingServices = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="font-display text-3xl text-ink mb-4">Need wall panelling fitted near you?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send room photos or external elevations and a rough idea of the style or repair issue.</p>
+      <p class="text-ink/70 mb-8 mx-auto">Send a photo of the wall, rough sizes and the style you like. Rob will give you an honest first view.</p>
       <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
+        <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss some wall panelling or cladding" />
         <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
       </div>
     </div>
