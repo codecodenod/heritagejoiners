@@ -1,0 +1,466 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs. The six diagrams were drawn for this page.
+const { url } = siteConfig;
+const title = "Types of Wall Panelling Explained";
+const description = "Types of wall panelling explained by a joiner, with labelled drawings of shaker, raised panels and tongue and groove, how it is fixed, and setting out stairs.";
+const canonicalUrl = `${url}/guides/types-of-wall-panelling`;
+const heroImage = '/images/guides/types-of-wall-panelling/timber-board-wall-panelling-washroom-pontefract.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the main types of wall panelling?", answer: "The main types are shaker, raised panels, panel mouldings, board and batten, tongue and groove, and horizontal boards. Shaker and raised panels are a frame with panels in it. Panel mouldings are strips fixed on to a flat wall. The other three are boards." },
+  { question: "What is the difference between wall panelling and cladding?", answer: "They both mean covering a wall with something else. In a house, people mostly say panelling for the inside and cladding for the outside. The outside needs more care, because rain has to be able to drain and dry behind the boards." },
+  { question: "What is wainscoting?", answer: "Wainscot is an old word for lining a wall with timber. Today, most people who say wainscoting mean panelling on the lower part of the wall." },
+  { question: "Is MDF or timber better for wall panelling?", answer: "For painted panelling in a dry room, MDF does a good job. It is flat and it has no knots. Timber is better where the wall will take knocks, where you want to see the grain, or where you are matching old work." },
+  { question: "Can you have wall panelling in a bathroom?", answer: "Yes, away from the shower and the bath. Use painted timber or moisture-resistant MDF, seal every cut edge, and have a fan that works. Where water hits the wall, use tiles or waterproof panels instead." },
+  { question: "Do you take the skirting board off before panelling?", answer: "Usually, yes. The panelling is often thicker than the top of the old skirting, so it looks better to take it off and fit new skirting in front. If the old skirting is worth keeping and thick enough, the panelling can sometimes sit on top of it." },
+  { question: "Can you panel over wallpaper?", answer: "No. Anything stuck to wallpaper is only as strong as the paper. Strip it first. If the panelling is screwed to battens, loose plaster still needs sorting out before it is covered." },
+  { question: "What affects the cost of wall panelling?", answer: "The size of the wall, the style, and what it is made of. Sockets, windows, radiators and stairs all add time, and so does a wall that is out of true. Raised panels in oak are a lot more work than painted boards. Send photos and a rough width and height, and Rob will give you an honest first view." },
+];
+
+const contents = [
+  { id: "wall-panelling-parts-at-a-glance", text: "Wall panelling parts at a glance" },
+  { id: "six-styles-of-wall-panelling", text: "Six styles of wall panelling" },
+  { id: "tongue-and-groove-shiplap-and-shadow-gap", text: "Tongue and groove, shiplap and shadow gap" },
+  { id: "half-height-or-full-height", text: "Half height or full height?" },
+  { id: "how-wall-panelling-is-fixed", text: "How wall panelling is fixed to a wall" },
+  { id: "setting-out-wall-panelling", text: "Setting out wall panelling" },
+  { id: "staircase-wall-panelling", text: "Panelling a staircase wall" },
+  { id: "timber-mdf-or-pvc-panelling", text: "Timber, MDF or PVC?" },
+  { id: "old-wall-panelling-and-listed-buildings", text: "Old panelling and listed buildings" },
+  { id: "before-you-panel-a-wall", text: "Check these before you panel a wall" },
+  { id: "panelling-an-outside-wall", text: "Panelling an outside wall" },
+  { id: "common-wall-panelling-problems", text: "Common wall panelling problems" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "wall-panelling-joiner-west-yorkshire", text: "Joiner for wall panelling in Pontefract, Wakefield and West Yorkshire" },
+];
+
+const partRows = [
+  { part: "Capping", job: "The shaped strip along the top edge. It hides the ends of the panelling and gives it a finished line." },
+  { part: "Top rail", job: "The level piece across the top of the frame." },
+  { part: "Bottom rail", job: "The level piece across the bottom. It is often deeper than the top one, and the skirting sits in front of it." },
+  { part: "Stile", job: "The upright at each end of a run of panelling." },
+  { part: "Muntin", job: "An upright between two panels. Most people call these stiles as well." },
+  { part: "Raised panel", job: "The board that fills the space in the frame. A raised panel is thicker in the middle and slopes away at the edges." },
+  { part: "Panel in a groove", job: "The edge of the panel sits loose in a groove cut in the frame, so it can move." },
+  { part: "Skirting board", job: "Covers the joint between the panelling and the floor." },
+  { part: "Batten", job: "A strip of timber fixed to the wall. The panelling is fixed to this." },
+  { part: "Packer", job: "A thin piece behind a batten where the wall dips, so every batten ends up in line." },
+  { part: "Plaster", job: "Has to be sound and dry. Loose plaster will not hold panelling." },
+  { part: "Brick wall", job: "What the main fixings go into on a solid wall. On a stud wall, they go into the studs." },
+  { part: "Socket", job: "Has to come forward to the new face of the wall." },
+];
+
+const styleRows = [
+  { name: "Shaker", how: "A flat frame with flat panels and square edges. No mouldings.", use: "Halls, bedrooms and plain modern rooms. Usually painted." },
+  { name: "Raised panels", how: "A proper frame with thick panels that slope at the edges. Also called raised and fielded.", use: "Older houses, studies and pubs. Suits oak." },
+  { name: "Panel mouldings", how: "Frames of thin moulding fixed on to a flat wall. The wall itself is the panel.", use: "Tall rooms, and rooms where every inch counts." },
+  { name: "Board and batten", how: "Flat boards or sheets, with narrow strips over the joints.", use: "Halls and boot rooms. A peg rail fits along the top." },
+  { name: "Tongue and groove", how: "Narrow upright boards. Each one slots into the next.", use: "Bathrooms, kitchens, porches and cottages." },
+  { name: "Horizontal boards", how: "Wide boards running across the wall.", use: "Feature walls, and washrooms like the one at the top of this page." },
+];
+
+const matRows = [
+  { name: "Softwood", use: "Tongue and groove, and painted frames.", know: "It takes knocks well. It moves across its width, and the knots need sealing before paint." },
+  { name: "Oak", use: "Old buildings, and panelling you want to see as timber.", know: "Heavy and hard wearing. Plain steel fixings can stain it black if it gets damp." },
+  { name: "MDF", use: "Painted shaker panelling and mouldings in dry rooms.", know: "Flat, with no knots. It swells if it gets wet, and the cut edges need sealing before paint." },
+  { name: "Moisture-resistant MDF", use: "Painted panelling in a bathroom or kitchen, away from splashes.", know: "Often dyed green. It copes with damp air, but it is not waterproof." },
+  { name: "PVC panels", use: "Showers and round the bath.", know: "Wipes clean, and water does not harm it. It looks like tile or stone, not joinery." },
+];
+
+const faultRows = [
+  { sign: "Gaps between the boards in winter", cause: "The heating has dried the timber out and it has shrunk.", action: "Normal in small amounts. Boards that slot together hide it better than square edges." },
+  { sign: "A pale line down each joint", cause: "The boards were painted after they went up, and bare tongue is now showing.", action: "Touch it in while the gap is open. On a new job, paint the tongues first." },
+  { sign: "A split down the middle of a panel", cause: "The panel was glued or pinned solid, so it could not shrink.", action: "Free the edges before you fill it, or it will split again." },
+  { sign: "Boards pushing off the wall", cause: "They were fitted tight from wall to wall, or they have got damp.", action: "Look for damp first. Then take a little off the end board." },
+  { sign: "Lines showing at the joints in painted MDF", cause: "The cut edges were not sealed, or a joint has moved.", action: "Sand, seal and fill, then paint again." },
+  { sign: "Panelling coming loose", cause: "It was stuck to old paint, wallpaper or loose plaster.", action: "Take it off and fix it to something solid." },
+  { sign: "Dark stains or a musty smell low down", cause: "There is damp behind it.", action: "Take a piece off and look. Do not paint over it." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-29"
+  />
+
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title={title}
+    image={{ src: '/images/guides/types-of-wall-panelling/horizontal-timber-boards-behind-basins-counting-house-pontefract.webp', alt: 'Wide timber boards across a washroom wall at The Counting House in Pontefract, behind two black basins and a lit mirror', width: 1080, height: 1440 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about wall panelling"
+  >
+    <p>Most wall panelling is one of six types: shaker, raised panels, panel mouldings, board and batten, tongue and groove, or horizontal boards. The first two are a frame with panels in it, the third is moulding on a flat wall, and the rest are boards. This guide shows how each one is made, how it is fixed to the wall, and how to set it out so the panels come out even, including up the stairs.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wall-panelling-parts-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wall panelling parts at a glance</h2>
+<p class="text-ink/70 mb-6">This is framed panelling on a brick wall, cut back in steps so you can see what is behind it. Simpler styles leave some of these parts out, but the names stay the same.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/types-of-wall-panelling/parts-of-wall-panelling-labelled-diagram.svg" alt="Labelled diagram of the parts of wall panelling: brick wall, plaster, packer, batten, panel in a groove, capping, top rail, muntin, stile, raised panel, bottom rail, skirting board and socket" width="1800" height="1560" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Framed panelling with the layers cut back.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Wall panelling parts and what they do">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {partRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+<p class="text-ink/70 mt-8">If the names sound like a door, that is because a panelled door is made the same way. See <a href="/guides/parts-of-a-door" class="text-oak underline">parts of a door</a>. For the shapes used on cappings, dado rails and skirting, see our guide to <a href="/guides/skirting-architrave-timber-moulding-profiles" class="text-oak underline">skirting, architrave and moulding profiles</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="six-styles-of-wall-panelling" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Six styles of wall panelling</h2>
+<p class="text-ink/70 mb-4">There are a lot of names for wall panelling, but most of it is one of these six. The first two are a frame with panels in it. The third is moulding fixed to a flat wall. The last three are boards.</p>
+<figure class="mt-8 mb-12 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wall-panelling/types-of-wall-panelling-styles-diagram.svg" alt="Drawings of six styles of wall panelling: shaker, raised panels, panel mouldings, board and batten, tongue and groove, and horizontal boards" width="1800" height="1520" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The six styles you will see most often.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Styles of wall panelling">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Style</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">How it is made</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good for</th></tr></thead>
+    <tbody>
+      {styleRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.name}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.how}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.use}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-8">A lot of new shaker panelling is not a frame at all. It is flat strips fixed on to a sheet, or straight on to the wall. Once it is painted it is hard to tell. A real frame costs more to make, and it is worth it in timber, because the panels can move without splitting.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="tongue-and-groove-shiplap-and-shadow-gap" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Tongue and groove, shiplap and shadow gap</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Timber gets narrower as it dries out and wider when the air is damp. On a wall of boards, that movement shows at every joint. The shape of the edge decides whether you notice it.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Square edge.</strong> The boards just touch. When they shrink, you see the wall behind.</li>
+  <li><strong>Tongue and groove.</strong> The tongue on one board slides into the next one. A small gap opens and you still see timber. The nails can be hidden in the tongue.</li>
+  <li><strong>V joint.</strong> Tongue and groove with the corners taken off, so there is a V on purpose.</li>
+  <li><strong>Beaded.</strong> Tongue and groove with a small round bead beside the joint. Common in older houses.</li>
+  <li><strong>Shiplap.</strong> Each board laps over the edge of the next.</li>
+  <li><strong>Shadow gap.</strong> A gap left on purpose, the same width all the way across.</li>
+</ul>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Before the boards go up</h3>
+<p class="text-ink/70 mb-4">Bring them into the room they are going in and let them sit for a while. If they come straight from a cold store into a heated room, they will shrink after they are fixed.</p>
+<p class="text-ink/70 mb-4">Paint or oil the tongues before you fit them. If you paint the wall afterwards, the first dry winter leaves a thin bare line down every joint.</p>
+<p class="text-ink/70">Leave a small gap at each end of the wall as well. The skirting, the capping or the next wall will cover it.</p>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wall-panelling/how-panelling-boards-fit-together-diagram.svg" alt="Diagram of six ways panelling boards meet, seen from the end: square edge, tongue and groove with a hidden nail, V joint, beaded, shiplap and shadow gap" width="1800" height="1390" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Two boards meeting, seen from the end. The strip underneath is the batten.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="half-height-or-full-height" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Half height or full height?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Half-height panelling takes the knocks from chairs, bags and coats, and leaves the top of the wall to paint. Full height changes the whole room, so it wants a wall that can carry it.</p>
+<p class="text-ink/70 mb-2">There is no fixed height. About a third of the way up the wall is a common place to start. Then look for something to line it up with:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>the bottom of the window</li>
+  <li>the handrail or the newel post, in a hall</li>
+  <li>the back of a bench or the top of a bath</li>
+  <li>the old line of a dado rail, if you can still see it on the plaster</li>
+</ul>
+<p class="text-ink/70 mb-4">Avoid stopping exactly halfway. It cuts the room in two.</p>
+<p class="text-ink/70">In a narrow hall, think about the thickness too. A frame on battens takes a slice off the width on every wall you panel. Panel mouldings take almost nothing.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-wall-panelling/half-height-timber-panelling-bench-counting-house-pontefract.webp" alt="Half-height upright timber boarding with a capping rail behind a long bench under a window at The Counting House in Pontefract" width="1200" height="900" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Upright boards with a capping along the top, behind a bench at <a href="/case-studies/counting-house" class="text-oak underline">The Counting House in Pontefract</a>. The capping lines up just under the window.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-wall-panelling-is-fixed" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How wall panelling is fixed to a wall</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">There are two ways to do it: straight on to the wall, or over battens. The wall decides.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Straight on the wall</h3>
+<p class="text-ink/70 mb-4">This is quicker and thinner. It works for light panelling on a wall that is flat, dry and sound. The panelling follows whatever is behind it, so if the wall has a hollow in it, the panelling will too.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Over battens</h3>
+<p class="text-ink/70 mb-4">Strips of timber are screwed to the wall first and packed out until they are all in line. The panelling is fixed to those. It is more work, but it gives a straight face on a crooked wall, and room behind for pipes and cables.</p>
+<p class="text-ink/70 mb-4">Battens run across the panelling, not with it. Upright boards need level battens. Boards that run across the wall need upright ones, like the wall in the photo.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">On a stud wall</h3>
+<p class="text-ink/70">Fix through the plasterboard into the studs. Mark where they are before you start, because the panelling will cover all your clues. Our guide to the <a href="/guides/parts-of-a-stud-wall" class="text-oak underline">parts of a stud wall</a> shows how to find them.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-wall-panelling/timber-boards-fixed-over-battens-counting-house-pontefract.webp" alt="Wide timber boards being fixed over upright battens on a washroom wall at The Counting House in Pontefract, with pipes and cables behind" width="1200" height="901" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Going up at The Counting House. You can see the battens at the top and bottom, and the pipes and cables behind. The finished wall is at the top of this page.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wall-panelling/how-wall-panelling-is-fixed-diagram.svg" alt="Two walls cut through from the side. Panelling glued straight on follows a hollow in the wall. Panelling screwed to battens with packers behind stays straight and leaves room for pipes" width="1800" height="1375" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same wall, with the same hollow in it, panelled both ways.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="setting-out-wall-panelling" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Setting out wall panelling</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">This is the part that makes panelling look right or wrong, and it is done with a pencil before anything is cut. Start at one end with a panel size you like, and you finish up with a thin strip in the far corner.</p>
+<p class="text-ink/70 mb-2">Work it out the other way round. Pick how many panels you want, then find the width:</p>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li>Measure the wall.</li>
+  <li>Decide the width of the uprights. There is always one more upright than there are panels.</li>
+  <li>Take the uprights off the length of the wall.</li>
+  <li>Divide what is left by the number of panels.</li>
+</ol>
+<p class="text-ink/70">Say the wall is 3600mm long and you want five panels with uprights 100mm wide. That is six uprights, so 600mm comes off. The 3000mm left over, divided by five, gives you panels 600mm wide.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Then check what is on the wall</h3>
+<p class="text-ink/70 mb-4">Draw it on the wall in pencil and look at where the sockets, switches, windows and radiators land. A socket should sit inside a panel, not half on an upright. If one is in the wrong place, try one panel more or one panel less.</p>
+<p class="text-ink/70 mb-4">Uprights look best when they line up with something, such as the sides of a window or a door frame.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Different walls in the same room</h3>
+<p class="text-ink/70">The panels do not have to be exactly the same width on every wall. They do need to be close, and the uprights and rails should match all the way round. Most people never spot a panel that is 20mm wider. Everybody spots a thin one in the corner.</p>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wall-panelling/setting-out-wall-panelling-diagram.svg" alt="The same wall panelled twice. Started from one end, it finishes with a thin strip and two sockets land on the uprights. Set out first, the panels are even, the sockets sit inside a panel and the uprights line up with the window" width="1800" height="1690" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same wall, before and after somebody does the sums.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="staircase-wall-panelling" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Panelling a staircase wall</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Stairs are the hardest place to panel, because the rails slope and the uprights do not. Every panel is a slanted shape with no square corners.</p>
+<p class="text-ink/70 mb-4">What makes it look right is the height. Measured straight up from the edge of each step, it should be the same all the way, and it should match the level panelling in the hall and on the landing.</p>
+<p class="text-ink/70">Look at where the slope starts in the drawing. The top rail turns a little before the first step, not above it. Get that point wrong and the two heights never meet.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Things to look at before you start</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>The wall string.</strong> This is the sloping board fixed to the wall beside the steps. If the panelling is thicker than the string, the edge needs covering.</li>
+  <li><strong>The handrail.</strong> A rail on that wall needs something solid behind it. Put the timber in before the panelling hides the wall.</li>
+  <li><strong>The width of the stairs.</strong> Panelling takes a bit off it. On a narrow staircase, keep it thin.</li>
+  <li><strong>The angle.</strong> Take it from the stairs themselves. Old staircases are rarely the same angle all the way up.</li>
+</ul>
+<p class="text-ink/70">Our guide to the <a href="/guides/parts-of-a-staircase" class="text-oak underline">parts of a staircase</a> shows where the strings and newels are. If the stairs need work too, do that first. See <a href="/services/staircases" class="text-oak underline">staircase renovation</a>.</p>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wall-panelling/staircase-wall-panelling-diagram.svg" alt="Diagram of panelling up a staircase wall showing the capping, sloping top rail, upright stiles, slanted panels, wall string and skirting, with the same height marked in the hall, on the stairs and on the landing" width="1800" height="1640" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The rails follow the stairs, the uprights stay upright, and the height stays the same.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="timber-mdf-or-pvc-panelling" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Timber, MDF or PVC?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">If it is going to be painted and the room is dry, MDF is a sensible choice. If you want to see the grain, or you are matching an old house, use timber.</p>
+<p class="text-ink/70 mb-4">Bathrooms are where people get caught out. The <a href="https://wpif.org.uk/Uploads/PanelGuide/PanelGuide_2014_Annex2E.pdf" class="text-oak underline">Wood Panel Industries Federation</a> says that even the moisture-resistant kind of MDF is not waterproof, and that no MDF should be allowed to get wet. Damp air is one thing. A shower is another.</p>
+<p class="text-ink/70">Where water runs down the wall, use tiles or PVC panels. They are a different job from timber panelling, and they are what we fitted in a <a href="/blog/bathroom-wall-panels-doncaster" class="text-oak underline">Doncaster ensuite</a>.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/bathroom-wall-panels/completed-bathroom-wall-cladding-doncaster.webp" alt="Marble-effect PVC wall panels fitted round a bath and window in a Doncaster ensuite" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">PVC panels in a <a href="/blog/bathroom-wall-panels-doncaster" class="text-oak underline">Doncaster ensuite</a>. Right for a wet wall, and nothing to do with timber.</figcaption>
+</figure>
+</div>
+</div>
+<div class="mt-12">
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Materials for wall panelling">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Material</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good for</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good to know</th></tr></thead>
+    <tbody>
+      {matRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.name}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.use}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.know}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="old-wall-panelling-and-listed-buildings" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Old panelling and listed buildings</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">People were lining walls with timber long before radiators. The <a href="https://collections.vam.ac.uk/item/O129090/panel-unknown/" class="text-oak underline">V&amp;A museum</a> has a carved oak panel from the 1400s, made to look like folded cloth. The word for that kind of panelling was wainscot.</p>
+<p class="text-ink/70 mb-4">Old panelling often looks worse than it is. Under the paint there may be good, tight-grained timber that is hard to buy now. Look at the back and the bottom edge before you decide. That is where damp and rot get in.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Check whether the building is listed</h3>
+<p class="text-ink/70 mb-4">Listing covers the inside as well as the outside. <a href="https://www.wakefield.gov.uk/media/rl0bxyk5/what-works-require-listed-building-consent.pdf" class="text-oak underline">Wakefield Council</a> names panelling on its list of work that needs listed building consent, whether you are taking it out or altering it. <a href="https://www.bradford.gov.uk/planning-and-building-control/advice-and-guidance/do-i-need-listed-building-consent/" class="text-oak underline">Bradford Council</a> says to contact its conservation team first, and points out that altering one without the consent it needs is a criminal offence.</p>
+<p class="text-ink/70 mb-4">So ask before you strip it, move it or cover it up. Repairs may need consent too.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Old paint</h3>
+<p class="text-ink/70">Paint on old joinery may have lead in it. Do not dry sand it or burn it off. Test it first.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-12">
+<figure>
+  <img src="/images/guides/types-of-wall-panelling/old-painted-panelled-bar-front-pontefract.webp" alt="Old panelled bar front at The Counting House in Pontefract with worn red paint, showing the rails, uprights and raised panels" width="1200" height="900" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3"><strong>Before.</strong> The panelled bar at The Counting House, under old red paint. It is made like the first drawing on this page: rails, uprights and raised panels.</figcaption>
+</figure>
+<figure>
+  <img src="/images/guides/types-of-wall-panelling/stripped-timber-panelled-bar-front-pontefract.webp" alt="The same panelled bar front at The Counting House in Pontefract stripped back to bare timber" width="1200" height="900" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3"><strong>After.</strong> The same bar stripped back to the timber. It would have been a shame to skip it.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="before-you-panel-a-wall" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Check these before you panel a wall</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Damp</h3>
+<p class="text-ink/70 mb-4">Never panel over a damp wall to hide it. The panelling traps the wet, and the timber rots from the back where you cannot see it. Find the cause and let the wall dry first. Our guide to <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot and dry rot</a> shows what happens if you do not.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Cables and pipes</h3>
+<p class="text-ink/70 mb-4">Before you screw battens to a wall, work out where the cables run. Expect one straight up, down or across from every socket and switch. There is a drawing of this in our <a href="/guides/parts-of-a-stud-wall" class="text-oak underline">stud wall guide</a>.</p>
+<p class="text-ink/70 mb-4">Sockets and switches have to come forward to the new face. That is a job for an electrician, and it is easier to do before the panelling goes on than after.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Radiators</h3>
+<p class="text-ink/70 mb-4">Take the radiator off and panel behind it, or stop the panelling at each side. Cutting round one that is still on the wall never looks right.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Fire</h3>
+<p class="text-ink/70 mb-4">In England, <a href="https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf" class="text-oak underline">Approved Document B</a> gives a fire class for wall linings in a house. In a room bigger than 4 square metres, and in a hall or on the stairs, it is class C-s3, d2. Bare timber does not usually reach that. The <a href="https://www.tdca.org.uk/faqs/timber-cladding-questions/can-9mm-thick-untreated-timber-be-used-instead-of-fire-rated-euroclass-c-s3-d2-for-external-wall-surfaces/" class="text-oak underline">Timber Decking and Cladding Association</a> gives untreated timber cladding as D-s2, d0, which is a lower class.</p>
+<p class="text-ink/70">The same document allows smaller areas of a lower class in a room. If the panelling is part of work that building control is looking at, such as a loft conversion, a flat or a business, ask them before you order the timber.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="panelling-an-outside-wall" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Panelling an outside wall</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Outside, it is usually called cladding, and the rules change. Rain will get behind the boards sooner or later, so there has to be a way for it to get out.</p>
+<p class="text-ink/70 mb-4">The <a href="https://www.tdca.org.uk/timber-cladding/cladding-checklist/" class="text-oak underline">Timber Decking and Cladding Association</a> says the boards should go over a gap that is open at the top and bottom, so water can drain and air can move. The gap should be at least 25mm deep, and is typically 38mm or more.</p>
+<p class="text-ink/70 mb-4">Upright boards need extra thought. Level battens on their own would block the gap, so the association says to use two layers of battens, one across the other. That matters most on a house, where the wall behind has to stay dry for the rooms inside. The garage in the photo has one layer of treated battens. The wall behind is pebbledashed, so the battens only touch the high spots and water can still run down behind them.</p>
+<p class="text-ink/70">The timber and the fixings have to be right for outside as well. We have written up a <a href="/blog/external-timber-cladding-castleford" class="text-oak underline">garage wall in Castleford</a>, from bare wall to finished boards.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/timber-cladding/finished-garage-wall-cladding.webp" alt="Finished upright timber cladding on a garage wall in Castleford" width="1080" height="1440" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Timber cladding on a <a href="/blog/external-timber-cladding-castleford" class="text-oak underline">garage wall in Castleford</a>.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="common-wall-panelling-problems" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common wall panelling problems</h2>
+<p class="text-ink/70 mb-6">Most of these start with timber that could not move, or a wall that was not ready.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Wall panelling problems">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you notice</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Likely cause</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wall-panelling-joiner-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joiner for wall panelling in Pontefract, Wakefield and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. He fits new panelling, and repairs old panelling that is worth keeping.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. See our <a href="/services/cladding-panelling" class="text-oak underline">wall panelling and cladding</a> page for what we do.</p>
+<p class="text-ink/70">The photos and drawings in this guide are our own. The points on listed buildings were checked against <a href="https://www.wakefield.gov.uk/media/rl0bxyk5/what-works-require-listed-building-consent.pdf" class="text-oak underline">Wakefield Council</a> and <a href="https://www.bradford.gov.uk/planning-and-building-control/advice-and-guidance/do-i-need-listed-building-consent/" class="text-oak underline">Bradford Council</a>, MDF against the <a href="https://wpif.org.uk/Uploads/PanelGuide/PanelGuide_2014_Annex2E.pdf" class="text-oak underline">Wood Panel Industries Federation</a>, fire against <a href="https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf" class="text-oak underline">Approved Document B</a>, and outside walls against the <a href="https://www.tdca.org.uk/timber-cladding/cladding-checklist/" class="text-oak underline">Timber Decking and Cladding Association</a>. They are general guidance, and the specification for your own wall should be confirmed before work starts. The drawings show how the parts fit together and are not to scale.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Thinking about panelling a wall?"
+    text="Send a photo of the whole wall, a rough width and height, and a picture of a style you like. If it is old panelling that needs repairing, send a close-up of the damage as well."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about wall panelling"
+    related={[
+      { name: 'Wall panelling and cladding', href: '/services/cladding-panelling' },
+      { name: 'Bathroom wall panels', href: '/blog/bathroom-wall-panels-doncaster' },
+      { name: 'Timber cladding in Castleford', href: '/blog/external-timber-cladding-castleford' },
+      { name: 'Parts of a staircase', href: '/guides/parts-of-a-staircase' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

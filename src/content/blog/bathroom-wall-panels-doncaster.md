@@ -121,6 +121,6 @@ With the panelling finished, the [architrave](/services/skirting-architrave) cou
 
 ## Bathroom wall panels in Doncaster and across Yorkshire
 
-This ensuite was in Doncaster. Heritage Joiners fits bathroom wall panels, [wall panelling](/services/cladding-panelling) and internal timber cladding across Doncaster, Pontefract, Wakefield and the wider Yorkshire area, alongside [second fix carpentry](/services/second-fix-carpentry) and general [carpentry repairs](/services/maintenance-repairs).
+This ensuite was in Doncaster. Heritage Joiners fits bathroom wall panels, [wall panelling](/services/cladding-panelling) and internal timber cladding across Doncaster, Pontefract, Wakefield and the wider Yorkshire area, alongside [second fix carpentry](/services/second-fix-carpentry) and general [carpentry repairs](/services/maintenance-repairs). For the dry rooms in the house, our guide to the [types of wall panelling](/guides/types-of-wall-panelling) shows the timber and MDF styles.
 
 If you are thinking about panelling a bathroom or an ensuite, [send Rob some photos](/contact) — the room, the window, and the area around the bath — and he will give you an honest first view on what the job involves.

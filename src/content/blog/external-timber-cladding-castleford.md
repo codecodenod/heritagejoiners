@@ -87,7 +87,7 @@ It is practical outdoor carpentry rather than fine joinery, but it still comes d
 
 This wall was in Castleford. Heritage Joiners fits [external timber cladding](/services/cladding-panelling), garden screening, fencing, gates and other [outdoor carpentry](/services/outdoor-carpentry) across Castleford, Pontefract, Wakefield and the wider West Yorkshire area, as a [joiner in Castleford](/areas/castleford) and across the surrounding towns.
 
-Treated timber outdoors is the same material question either way — another example is this [bespoke ledged and braced garden gate](/blog/bespoke-ledged-and-braced-garden-gate), built from 4x1 tanalised timber with an arched top to suit an existing opening.
+Treated timber outdoors is the same material question either way — another example is this [bespoke ledged and braced garden gate](/blog/bespoke-ledged-and-braced-garden-gate), built from 4x1 tanalised timber with an arched top to suit an existing opening. For boards on an inside wall, see our guide to the [types of wall panelling](/guides/types-of-wall-panelling).
 
 The work is done by a fully qualified apprentice trained bench hand joiner, time served, with over 35 years' workshop and site experience.
 
