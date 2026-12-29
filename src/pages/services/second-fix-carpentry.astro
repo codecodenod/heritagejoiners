@@ -9,68 +9,93 @@ const { phone, url } = siteConfig;
 
 const breadcrumbs = [{ name: 'Second Fix Carpentry', url: `${url}/services/second-fix-carpentry` }];
 const schemaProps = {
-  description: 'Second fix carpenter services across Pontefract, Wakefield, and West Yorkshire, including door hanging, skirting, architrave, and finishing joinery.',
+  description: 'Second fix joinery and carpentry across Pontefract, Wakefield and West Yorkshire, including door hanging, skirting, architrave, window boards, stair parts and boxing in pipes.',
   url: `${url}/services/second-fix-carpentry`,
   priceRange: '££',
 };
 
 const faqItems = [
   {
-    question: 'What counts as second-fix carpentry?',
+    question: 'What is included in second fix carpentry?',
     answer:
-      'Rob regularly handles second-fix carpentry for refurbishments, late-stage snagging, and isolated finishing jobs. These jobs can look small on a list, but they still need proper setting out, careful preparation, and no shortcut workmanship.',
+      'Hanging the doors and fitting the hinges, latches and handles. Skirting, architrave and window boards. Handrails, spindles and newel posts. Boxing in pipes, and built-in cupboards and wardrobes. Kitchens usually go in at the same stage.',
   },
   {
-    question: 'What should I send before asking for second-fix work?',
+    question: 'How much does second fix carpentry cost?',
     answer:
-      'Send a short list of the items to be finished and a few photos and Rob can usually tell you quickly whether it is the right fit.',
+      'It depends on how many doors there are, how much skirting and architrave is needed, how straight the walls are, and whether the materials are already there. A full list done in one go works out better than the same jobs done one at a time. The door fitting costs page has our fitting prices for doors. For the rest, send photos and a list and Rob will give you an honest first view.',
+  },
+  {
+    question: 'How long after plastering can second fix start?',
+    answer:
+      'When the plaster has dried right through, not after a set number of days. It goes from dark to an even, pale colour as it dries. Fit doors and skirting too soon and the timber takes up the damp and swells, then shrinks back later and leaves gaps.',
+  },
+  {
+    question: 'Does skirting go on before or after the floor?',
+    answer:
+      'After a hard floor such as laminate, engineered oak or tiles, so the skirting covers the gap round the edge. Before carpet, because the carpet is fitted up to it. If you have not chosen the floor yet, tell us, because it also decides how much gap to leave under the doors.',
+  },
+  {
+    question: 'Will you hang doors I have already bought?',
+    answer:
+      'Yes. Plenty of people buy their own doors and want a joiner to hang them. Get them early and let them stand in the house for a few days first. Rob can supply them as well, which usually works out better when a whole house needs to match.',
+  },
+  {
+    question: 'Can you finish a job somebody else started?',
+    answer:
+      'Yes. We take on full refurbishments, snagging lists and single finishing jobs. Send photos of what has been done and a list of what is left. If a wall or a door lining is out of true, we will tell you before we start, because that has to be put right first.',
+  },
+  {
+    question: 'What should I send for second fix work?',
+    answer:
+      'A list of what is left to do, room by room, with a photo of each room and each doorway. Tell us whether the plaster is dry, whether the floors are down, and what you have already bought.',
   },
 ];
 
 const secondFixServices = [
-  'Second fix carpenter and finishing joiner work',
-  'Door hanging and internal door hanging jobs',
-  'Skirting, architrave, and window boards',
-  'Stairs, trims, and finishing details',
-  'Ironmongery, handles, hinges, and latches',
-  'Boxing in pipes, boilers, and soil stacks',
-  'Built-in furniture and final trim packages',
-  '1st and 2nd fix joinery coordination where needed',
+  { title: 'Door hanging', text: 'Internal doors hung on new or existing linings, with the hinges let in flush and the latch and handle fitted.' },
+  { title: 'Skirting and architrave', text: 'Cut and scribed to the walls and floors you have, and matched to the old profile where the house has one worth keeping.' },
+  { title: 'Window boards and trims', text: 'Internal window boards, door stops, loft hatch trims and the small pieces that finish an edge.' },
+  { title: 'Staircase parts', text: 'Handrails, base rails, spindles and newel posts, or sound old newels clad in oak.' },
+  { title: 'Boxing in pipes', text: 'Pipes, soil stacks and awkward corners framed and boxed in, with a way back in for the plumber.' },
+  { title: 'Cupboards and wardrobes', text: 'Built-in cupboards, shelving and ready-made wardrobes, levelled and fitted to the room.' },
 ];
+
+const heroImage = '/images/blog/loft-room-a-frame/loft-room-balustrade-and-louvred-cupboard-doors.webp';
 ---
 
 <ServiceLayout
   title="Second Fix Carpentry in Pontefract & Wakefield"
-  description="Second fix carpenter services across Pontefract, Wakefield and West Yorkshire, including door hanging, skirting, architrave, boxing-in, and finishing joinery."
+  description="Second fix carpenter and joiner in Pontefract, Wakefield and West Yorkshire for door hanging, skirting, architrave, window boards, stairs and boxing in pipes."
   serviceName="Second Fix Carpentry"
   breadcrumbs={breadcrumbs}
   schemaProps={schemaProps}
 
-  ogImage="/images/services/second-fix-carpentry/second-fix-carpentry-door-lining-fitted-yorkshire.webp"
+  ogImage={heroImage}
 >
   <FAQPageSchema slot="schema" faqs={faqItems} />
 
   <!-- Hero: same pattern as the doors page. -->
   <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
-      src="/images/services/second-fix-carpentry/second-fix-carpentry-door-lining-fitted-yorkshire.webp"
-      alt="Timber door lining fitted in a plasterboarded stud partition wall"
-      width="1600"
-      height="900"
+      src={heroImage}
+      alt="Loft room at second fix, with louvred cupboard doors, softwood skirting and architrave, a panelled door and a balustrade with newel posts"
+      width="1536"
+      height="1024"
       fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
+      class="absolute inset-0 w-full h-full object-cover object-[12%_50%]"
     />
     <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
     <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Second fix and finishing joinery</p>
-          <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Second Fix Carpenter in Pontefract, Wakefield &amp; West Yorkshire</h1>
+          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Second fix carpentry</p>
+          <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Second Fix Carpenter &amp; Joiner in Pontefract, Wakefield &amp; West Yorkshire</h1>
           <p class="text-lg text-bone/85 leading-relaxed mb-8">
-            Rob covers second fix carpenter work across West Yorkshire, including door hanging, skirting and architrave, window boards, boxing in pipes, ironmongery, and the finishing joinery that takes a job from built to properly finished.
+            Second fix carpentry is the joinery that goes in after the plasterer: doors, skirting, architrave, window boards, stair parts and boxing in. It is the part you see and touch every day, so every gap shows. It is done by a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience.
           </p>
           <div class="flex flex-wrap gap-4">
-            <WhatsAppCTA />
+            <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a second fix job" />
             <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
           </div>
       </div>
@@ -79,10 +104,13 @@ const secondFixServices = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">2nd fix joinery and finishing work</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">What 2nd fix joinery covers</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {secondFixServices.map((item) => (
-          <div class="p-4 bg-paper rounded-lg border border-ink/10 text-ink/80">{item}</div>
+          <div class="p-4 bg-paper rounded-lg border border-ink/10">
+            <h3 class="font-display text-lg text-ink mb-1">{item.title}</h3>
+            <p class="text-ink/70">{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -91,30 +119,118 @@ const secondFixServices = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Door hanging and finishing detail</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">What is second fix carpentry?</h2>
         <p class="text-ink/70 mb-3">
-          Second fix is where the visible work is won or lost. Door margins, hinge gains, latch positions, architrave returns, clean scribes, and tidy boxing-in all show whether the person fitting it understands the timber and the room.
+          Second fix is everything the joiner does once the plasterer has finished. First fix is the timber that gets covered up. Second fix is the part you can still see at the end.
+        </p>
+        <p class="text-ink/70 mb-3">
+          The drawing shows the same corner of a room at both stages. The studs, noggins and door lining from <a href="/services/first-fix-carpentry" class="text-oak underline">first fix</a> are still there in the second picture. You just cannot see them any more.
+        </p>
+        <p class="text-ink/70 mb-3">
+          The two depend on each other. Skirting sits flat if the wall behind it is flat. A door closes properly if its lining was set plumb. If first fix was rushed, second fix is where you find out.
         </p>
         <p class="text-ink/70">
-          Rob takes the same care on one door as he does on a full finishing package. For the stair side of second fix, see the <a href="/case-studies/snow-hill-oak-staircase-wakefield" class="text-oak underline">oak handrails and metal spindles fitted in Snow Hill, Wakefield</a>.
+          Whether you call it second fix joinery or 2nd fix carpentry, it is the same work. We have a short article on <a href="/blog/what-is-second-fix-carpentry" class="text-oak underline">what second fix carpentry is</a> as well.
         </p>
+      </div>
+      <div>
+        <figure>
+          <img
+            src="/images/guides/second-fix-carpentry/first-fix-and-second-fix-carpentry-diagram.svg"
+            alt="Labelled diagram of the same corner of a room twice. At first fix it has studs, noggins, floor joists, a door lining and bare pipes. At second fix it has a door and handle, architrave, skirting, a window board and the pipes boxed in"
+            width="1800"
+            height="2235"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">The same room before and after the plasterer. The small panel in the boxing in unscrews, so a plumber can get to the pipes.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Boxing in pipes and second-fix joinery</h2>
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Door hanging at second fix</h2>
         <p class="text-ink/70 mb-3">
-          A lot of second-fix work is practical problem-solving: <a href="/services/doors" class="text-oak underline">door hanging</a>, <a href="/services/skirting-architrave" class="text-oak underline">skirting board fitting</a>, or someone to box in awkward pipework cleanly without making the room look patched. <a href="/services/bespoke-joinery" class="text-oak underline">Fitted wardrobes</a> and built-in cupboards usually go in at this stage too.
+          Few openings in a lived-in house are square, so a door is fitted to the opening it is going into, not to the size on the label. We check the lining first, then trim the door, let the hinges in and set the latch.
+        </p>
+        <p class="text-ink/70 mb-3">
+          This oak door is one of a houseful we hung in Normanton, all onto the linings that were already there. The door at the foot of the stairs is the awkward one in most houses, because the architrave and the newel post want the same few inches of wall. It has to be set out so the margin matches the other doors, and any difference goes where it does not show.
         </p>
         <p class="text-ink/70">
-          If you are weighing up the cost to hang a door or interior door installation cost, the frame condition, hinge positions, flooring level, and ironmongery usually make the difference.{' '}
-          <a href="/blog/what-is-second-fix-carpentry" class="text-oak underline">What is second fix carpentry?</a> explains where the line falls, and a recent <a href="/blog/herringbone-laminate-flooring-hallway" class="text-oak underline">hallway flooring job</a> shows the skirting side of it. A door only hangs as well as the opening it sits in, which is set out at first fix &mdash; see how the lining was formed when we <a href="/blog/how-to-build-a-stud-partition-wall" class="text-oak underline">built a stud partition wall</a>, or look at the labelled drawings in our guide to the <a href="/guides/parts-of-a-door" class="text-oak underline">parts of a door</a>.
+          The whole job is written up in <a href="/blog/oak-internal-doors-fitted-normanton" class="text-oak underline">oak internal doors fitted in Normanton</a>. For how we go about it, see <a href="/services/internal-door-fitting" class="text-oak underline">internal door fitting</a>, or the labelled drawings in our guide to the <a href="/guides/parts-of-a-door" class="text-oak underline">parts of a door</a>. Our fitting prices are on the <a href="/services/door-fitting-costs" class="text-oak underline">door fitting costs</a> page.
         </p>
       </div>
       <div>
         <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
           <img
-            src="/images/services/doors/oak-bathroom-door-black-lever-handle-thumbturn-lock.webp"
-            alt="Oak bathroom door with a black lever handle, matching thumbturn and the lock let into the edge of the door"
+            src="/images/blog/oak-doors-normanton/oak-door-fitted-hallway-staircase.webp"
+            alt="Oak internal door hung at the foot of a staircase in Normanton, with white architrave fitted close to the newel post"
             width="1080"
-            height="1440"
+            height="1920"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Skirting and architrave, fitted after the floor</h2>
+        <p class="text-ink/70 mb-3">
+          With a hard floor, the order matters. The floor goes down first and the skirting goes on over it. A floor needs a gap round the edge so it can move, and the skirting covers that gap. Leave the old skirting on and you end up with beading pinned round the room to hide it.
+        </p>
+        <p class="text-ink/70 mb-3">
+          In this Pontefract hallway the skirtings came off, the herringbone floor went down, and the skirtings went back on top. We cut the bottoms of the door linings too, so the floor runs underneath them. There is no beading anywhere.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Corners are the other giveaway. Old walls are rarely square, so an outside corner is cut to the angle the wall really is. An inside corner is scribed, which means one board is cut to the shape of the other so the joint stays tight.
+        </p>
+        <p class="text-ink/70">
+          See the <a href="/blog/herringbone-laminate-flooring-hallway" class="text-oak underline">Pontefract hallway</a> from start to finish, or go to <a href="/services/skirting-architrave" class="text-oak underline">skirting board fitting</a>. If you are matching an old moulding, the <a href="/guides/skirting-architrave-timber-moulding-profiles" class="text-oak underline">guide to skirting and architrave profiles</a> will help you name it.
+        </p>
+      </div>
+      <div>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/blog/herringbone-laminate-flooring-hallway/grey-oak-herringbone-laminate-floor-finished-hallway.webp"
+            alt="Finished hallway in Pontefract with white skirting refitted over a grey oak herringbone floor and no beading"
+            width="1080"
+            height="1920"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Handrails, spindles and newel posts</h2>
+        <p class="text-ink/70 mb-3">
+          The balustrade is second fix as well. On this house in Snow Hill, Wakefield, the stairs were sound, so they stayed. We wrapped the five old newel posts in mitred oak, then fitted oak base rails, square oak handrails and black metal spindles over three floors.
+        </p>
+        <p class="text-ink/70 mb-3">
+          The spacing was worked out for each run before anything was fixed, so the pattern starts and finishes properly at every newel.
+        </p>
+        <p class="text-ink/70">
+          See the <a href="/case-studies/snow-hill-oak-staircase-wakefield" class="text-oak underline">Snow Hill staircase</a> step by step. For your own stairs, start with <a href="/services/banister-replacement" class="text-oak underline">banister replacement</a>, or use the guide to the <a href="/guides/parts-of-a-staircase" class="text-oak underline">parts of a staircase</a> to find out what each piece is called.
+        </p>
+      </div>
+      <div>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/case-studies/snow-hill-staircase/black-metal-spindles-oak-handrail-attic-stairs-wakefield.webp"
+            alt="Oak handrail, base rail and black metal spindles being fitted on the attic stairs of a house in Snow Hill, Wakefield"
+            width="1080"
+            height="1920"
             loading="lazy"
             class="w-full h-full object-cover"
           />
@@ -124,8 +240,76 @@ const secondFixServices = [
   </section>
 
   <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Boxing in pipes and awkward corners</h2>
+        <p class="text-ink/70 mb-3">
+          Good boxing in looks as if it was always part of the room. We fix a light timber frame to the wall and floor, cover it with board, and carry the skirting round it so it ties in with everything else.
+        </p>
+        <p class="text-ink/70 mb-3">
+          The part people forget is getting back in. A stopcock, a valve or a joint in a waste pipe needs a panel that unscrews, not one that has to be broken out.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Speak to your gas engineer before a gas pipe or a boiler is covered up. They can need air around them, and room for somebody to work.
+        </p>
+        <p class="text-ink/70">
+          Boxing in can earn its keep as well. This boxed-in cupboard is at <a href="/case-studies/counting-house/oak-frames-and-joinery" class="text-oak underline">The Counting House in Pontefract</a>, with a salvaged Victorian panel door for its front. In the <a href="/blog/loft-room-a-frame-purlin-supports" class="text-oak underline">loft room</a> at the top of this page, the low space at the eaves became a cupboard behind louvred doors. <a href="/services/bespoke-joinery" class="text-oak underline">Fitted wardrobes</a> go in at this stage too.
+        </p>
+      </div>
+      <div>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/case-studies/counting-house/the-counting-house-salvaged-panel-door-cupboard.webp"
+            alt="Boxed-in cupboard being made at The Counting House, Pontefract, with a salvaged Victorian panelled door set into the front"
+            width="563"
+            height="1000"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">What should be finished before second fix</h2>
+        <p class="text-ink/70 mb-3">
+          Second fix goes quicker, and stays looking right, if these are done first:
+        </p>
+        <ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+          <li>The plaster is dry, an even pale colour with no dark patches</li>
+          <li>The house is dry and warm, because a new door hung in a damp one can swell and stick</li>
+          <li>Hard floors are down, or you know the exact thickness of what is coming</li>
+          <li>Pipes and cables are finished and tested behind anything being boxed in</li>
+        </ul>
+        <p class="text-ink/70">
+          Carpet is the exception. It goes in last, up to the skirting.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">What to have ready on the day</h2>
+        <p class="text-ink/70 mb-3">
+          One missing lock or hinge can hold up a door that is otherwise finished. Before the start date, check you have:
+        </p>
+        <ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+          <li>The doors, stood in the house for a few days to settle</li>
+          <li>Hinges, a latch and a pair of handles for every door</li>
+          <li>Bathroom locks for the doors that need them</li>
+          <li>Skirting and architrave in the same profile, with spare for the cuts</li>
+          <li>Window boards, if the old ones are not staying</li>
+        </ul>
+        <p class="text-ink/70">
+          Not bought anything yet? Send Rob the list before you order. It is easier to change a size on paper than to take a door back.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Second fix carpenter questions</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Second fix carpentry questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
@@ -137,19 +321,19 @@ const secondFixServices = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Second fix joinery across West Yorkshire</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">1st and 2nd fix joinery across West Yorkshire</h2>
       <p class="text-ink/70">
-        Second fix work is available across <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
+        We do first and second fix, together or on their own, for homeowners and for builders. We cover <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. If the kitchen is going in at the same time, see <a href="/services/kitchens" class="text-oak underline">kitchen fitting</a>. If the floor is still to do, see <a href="/services/flooring" class="text-oak underline">flooring</a>.
       </p>
     </div>
   </section>
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Need a second-fix joiner?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send photos of the rooms and a list of the remaining items so Rob can advise on scope and timing.</p>
+      <h2 class="font-display text-3xl text-ink mb-4">Need a second fix joiner?</h2>
+      <p class="text-ink/70 mb-8 mx-auto">Send photos of the rooms and a list of what is left to do. Rob will give you an honest first view.</p>
       <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
+        <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a second fix job" />
         <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
       </div>
     </div>
