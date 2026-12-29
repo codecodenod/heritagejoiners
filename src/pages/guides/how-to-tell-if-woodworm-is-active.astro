@@ -1,0 +1,526 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// The photos are from Rob's own jobs. The hero shows small round holes in old oak, but Rob is not sure they
+// are woodworm (29/12/2026), so never call it woodworm. The other photos do not show woodworm at all. The six diagrams were drawn for this page (scripts/diagrams/how-to-tell-if-woodworm-is-active).
+const { url } = siteConfig;
+const title = "Woodworm: How to Tell If It's Active";
+const description = "Are your woodworm holes old or active? A joiner explains the dust, the paper test, where to look, and when timber needs treating, repairing or leaving alone.";
+const canonicalUrl = `${url}/guides/how-to-tell-if-woodworm-is-active`;
+const heroImage = '/images/guides/how-to-tell-if-woodworm-is-active/old-oak-brace-small-round-holes-counting-house-pontefract.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "How do I know if woodworm is active?", answer: "Look for fresh, pale, gritty dust in small piles under the holes, and holes with sharp edges that are pale inside. Old holes are dark, with worn edges. If you are not sure, clean up all the dust and paste tissue paper over the holes before spring. New holes through the paper by the end of summer mean it is active." },
+  { question: "Do woodworm holes always mean there is a problem?", answer: "No. The holes are made by beetles leaving. A lot of the holes in old houses were made many years ago, and the timber has been dry since. If the wood is firm, the holes are dark and there is no fresh dust, there is usually nothing to do." },
+  { question: "What does woodworm dust look like?", answer: "It is pale, like fresh sawdust, and it feels gritty when you rub it between your fingers. It collects in small piles under the holes. It is often called frass." },
+  { question: "How big are woodworm holes?", answer: "The common furniture beetle leaves round holes 1.5 to 2mm across, about the size of a 2mm drill bit. Deathwatch beetle holes are 2 to 3mm. Anything much bigger is a different beetle, or not a beetle at all." },
+  { question: "Does woodworm spread?", answer: "It can, slowly, if there is damp timber for it to go to. Beetles come out, and lay eggs in cracks and old holes close by. It does not spread through dry, heated rooms in the way people fear." },
+  { question: "Will woodworm go away on its own?", answer: "It dies out if the timber dries out and stays dry, though it can take a year or two for the last beetles to come out. If the wood stays damp, it can carry on for many years." },
+  { question: "What time of year does woodworm come out?", answer: "Spring and summer. That is when you will see fresh holes, fresh dust and the beetles themselves, often on a window sill. They stay inside the timber for the rest of the year, so a check in winter can miss them." },
+  { question: "Is woodworm dangerous?", answer: "Not to you directly. It eats wood, not people. The danger is a floor, a stair or a beam that has lost its strength, and the damp that let the beetles in to begin with." },
+  { question: "Can I treat woodworm myself?", answer: "Small jobs, yes, such as one piece of furniture or a few boards. Use a product made for woodworm on bare, dry wood and follow the label. Get advice for joists, stairs and roof timbers, because knowing whether the wood is still strong matters more than what you put on it. Check for bats before you treat a loft." },
+  { question: "Should I worry about woodworm when buying a house?", answer: "Find out more before you worry. Ask which timbers it was in, whether there was fresh dust, and how damp the wood was. Old, dry woodworm is very common in older houses. Active woodworm in damp joists needs looking at before you agree a price." },
+  { question: "How much does woodworm treatment cost?", answer: "It depends on how much timber is affected, how easy it is to reach, and whether any of it needs replacing. A few boards and a whole floor are very different jobs. Send photos and we will give you an honest first view." },
+];
+
+const contents = [
+  { id: "old-or-active-woodworm-signs", text: "Old or active woodworm: the signs at a glance" },
+  { id: "what-is-woodworm", text: "What is woodworm?" },
+  { id: "how-to-test-for-active-woodworm", text: "How to tell if woodworm is active: the paper test" },
+  { id: "how-damp-does-timber-have-to-be-for-woodworm", text: "How damp does timber have to be for woodworm?" },
+  { id: "types-of-woodworm", text: "Which beetle is it?" },
+  { id: "where-to-look-for-woodworm", text: "Where to look for woodworm in a house" },
+  { id: "is-woodworm-serious", text: "Is woodworm serious?" },
+  { id: "woodworm-in-floorboards-and-joists", text: "Woodworm in floorboards and floor joists" },
+  { id: "woodworm-in-roof-timbers-and-lofts", text: "Woodworm in roof timbers and lofts" },
+  { id: "woodworm-in-furniture-stairs-and-doors", text: "Woodworm in furniture, stairs and doors" },
+  { id: "woodworm-treatment-when-you-need-it", text: "Woodworm treatment: when you need it and when you do not" },
+  { id: "repairing-woodworm-damage", text: "Repairing woodworm damage" },
+  { id: "woodworm-in-a-house-survey", text: "Woodworm in a survey: buying or selling a house" },
+  { id: "how-to-prevent-woodworm", text: "How to prevent woodworm" },
+  { id: "who-to-call-about-woodworm", text: "Joiner, surveyor or treatment firm?" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "woodworm-help-west-yorkshire", text: "Woodworm help in Pontefract, Wakefield and West Yorkshire" },
+];
+
+const signRows = [
+  { check: "The holes", old: "Dark and dirty inside. The edges are worn round.", active: "Pale inside, like freshly cut wood. The edges are sharp." },
+  { check: "Dust", old: "None, or old dull dust that falls out when you knock the wood.", active: "Fresh, pale and gritty, in little piles. It comes back after you clean it up." },
+  { check: "Beetles", old: "None.", active: "Small brown beetles near the wood or on a window sill, in spring or summer." },
+  { check: "Paint and polish", old: "The holes have old paint, polish or dirt in them.", active: "The holes break through paint or polish that was put on later." },
+  { check: "The timber", old: "Dry, and in a room that is heated or well aired.", active: "Damp, or somewhere that gets damp." },
+];
+
+const beetleRows = [
+  { beetle: "Common furniture beetle", wood: "Softwood, and the sapwood of hardwoods. Old plywood and wicker too.", leaves: "Round holes, 1.5 to 2mm. Pale dust that feels gritty.", means: "The usual one. Find out if it is active, and if the wood is damp." },
+  { beetle: "Deathwatch beetle", wood: "Old oak and other hardwoods that have been damp.", leaves: "Round holes, 2 to 3mm. Bigger, round pellets you can see. A tapping noise in spring.", means: "Found mostly further south. It can hollow out a beam, so get advice." },
+  { beetle: "Wood-boring weevil", wood: "Timber that is already damp and rotten.", leaves: "Tunnels in soft, decayed wood. You find it along with rot.", means: "The rot is the real problem. Mend that and the weevil has nothing to eat." },
+  { beetle: "Powderpost beetle", wood: "The sapwood of some hardwoods, usually new or imported.", leaves: "Very fine dust, like talcum powder.", means: "Tends to arrive in new hardwood or furniture. Check it with the supplier." },
+  { beetle: "House longhorn beetle", wood: "Softwood roof timbers.", leaves: "A much larger beetle. Few holes on the surface, with heavy damage behind.", means: "A problem in parts of Surrey and nearby, not in Yorkshire." },
+];
+
+const placeRows = [
+  { place: "Joist ends", why: "They sit in the outside wall, so they get damp first." },
+  { place: "Under baths", why: "Slow leaks nobody sees. The same goes for showers, toilets and sinks." },
+  { place: "Floorboards", why: "Look at the underside and the edges. The top tells you very little." },
+  { place: "Floor joists", why: "Ground floors most of all, if the air bricks are blocked." },
+  { place: "Wall plate", why: "The timber the joists sit on. It is next to the brick, so it picks up the damp." },
+  { place: "Cupboard under the stairs", why: "Bare wood and still air." },
+  { place: "Stairs", why: "The underside of the treads, the wedges and the bottom of the strings." },
+  { place: "Roof timbers", why: "The rafter feet at the eaves, and round the chimney and valleys." },
+  { place: "Purlins", why: "The big timbers that run along under the rafters. Check the ends, where they go into the wall." },
+  { place: "Loft hatch", why: "Warm, damp air from the house leaks up past it." },
+  { place: "Wicker baskets", why: "Beetles are very fond of wicker. So are tea chests and old plywood." },
+  { place: "Old furniture", why: "Backs, drawer bottoms, legs and glued joints." },
+];
+
+const treatRows = [
+  { found: "Old holes, dry timber, no fresh dust", action: "Leave it alone. There is nothing in there to kill." },
+  { found: "You are not sure", action: "Do the paper test. Sort out any damp while you wait." },
+  { found: "Fresh dust and damp timber", action: "Find the damp and stop it. Then treat the timber if it will be slow to dry, or cannot be kept dry." },
+  { found: "Fresh dust in one piece of furniture", action: "Treat that piece, or have it treated. Keep it dry and away from other wood." },
+  { found: "Wood that crumbles, bends or feels soft", action: "Treatment will not help. It needs repairing or replacing." },
+  { found: "Bigger holes or tapping in old oak", action: "Take advice from a surveyor who knows old buildings before you do anything." },
+];
+
+const repairRows = [
+  { fix: "Leave it", when: "The holes are old and the wood is firm. Filling them is only for looks." },
+  { fix: "Swap the board", when: "One or two floorboards, a stair tread or a length of skirting." },
+  { fix: "New timber alongside", when: "A joist or rafter that is mostly sound. The new piece runs the full length and sits on the support at each end." },
+  { fix: "Splice in a new piece", when: "The damage is at one end or in one place, with good wood next to it." },
+  { fix: "Replace it", when: "Tunnels right through, or too little solid wood left to fix to." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-29"
+  />
+
+  <CaseStudyHero
+    eyebrow="Timber Problems guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Old oak brace in the timber frame of The Counting House in Pontefract, with small round holes all down one edge', width: 1080, height: 1350 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I've found some woodworm holes and I'd like your opinion"
+  >
+    <p>Woodworm is active if there is fresh, pale dust under the holes and the holes are clean with sharp edges. Dark holes with worn edges and no new dust are usually old. A lot of the woodworm in older houses died out years ago. This guide shows you how to tell which you have, how to test it, and when the timber needs treating, repairing or leaving alone.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="old-or-active-woodworm-signs" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Old or active woodworm: the signs at a glance</h2>
+<p class="text-ink/70 mb-6">No single sign settles it. Look for two or three that agree with each other.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/how-to-tell-if-woodworm-is-active/old-and-active-woodworm-holes-diagram.svg" alt="Diagram comparing old and active woodworm. The old holes are dark with worn edges and no fresh dust. The active holes are pale with sharp edges and small piles of fresh, pale dust underneath" width="1800" height="1330" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Old holes on the left, active ones on the right. The holes are drawn much bigger than real life.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Signs of old and active woodworm">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to check</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Old</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Active</th></tr></thead>
+    <tbody>
+      {signRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.check}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.old}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.active}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+<p class="text-ink/70 mt-8"><strong>Be careful with dust on its own.</strong> Old dust can shake out of dead holes for years, when a lorry goes past or somebody starts work upstairs. Clean it all up, lay a sheet of dark paper underneath, and see whether any more arrives.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="what-is-woodworm" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is woodworm?</h2>
+<p class="text-ink/70 mb-4">It is not a worm. It is the grub of a small brown beetle, and in most houses that means the <strong>common furniture beetle</strong>. The name is misleading, because it is just as happy in floorboards, joists and roof timbers.</p>
+<p class="text-ink/70 mb-4">The beetle lays its eggs in a crack, in rough end grain or in an old hole. The grubs hatch and tunnel into the wood, and that is where they stay. <a href="https://www.english-heritage.org.uk/siteassets/home/learn/conservation/collections-advice--guidance/furniture_beetle_-_fact_sheet_2.pdf" class="text-oak underline">English Heritage</a> gives two to five years for that stage. You will not see or hear a thing while it is going on.</p>
+<p class="text-ink/70 mb-4">When the grub is fully grown it turns into a beetle just under the surface, bites its way out and flies off to start again. That happens in spring and summer. The round hole it leaves is 1.5 to 2mm across, about the size of a 2mm drill bit.</p>
+<p class="text-ink/70">So <strong>the hole is the last thing to happen, not the first</strong>. The beetle that made it has gone. What you need to know is whether there are any more still in there.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/how-to-tell-if-woodworm-is-active/woodworm-life-cycle-diagram.svg" alt="Diagram of the woodworm life cycle inside a piece of timber: eggs in a crack, a grub at the end of a tunnel packed with dust, a pupa near the surface, and a beetle that has left by an exit hole" width="1800" height="1130" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">One piece of timber, cut open. The grub does the damage. The beetle only makes the hole on its way out. Not to scale.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-to-test-for-active-woodworm" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to tell if woodworm is active: the paper test</h2>
+<p class="text-ink/70 mb-6">This is the test used in old buildings, and it costs next to nothing. The <a href="https://www.spab.org.uk/advice/wood-boring-insects" class="text-oak underline">SPAB</a>, the old buildings charity, recommends it when the signs are not clear.</p>
+<figure class="mb-10 max-w-4xl mx-auto">
+  <img src="/images/guides/how-to-tell-if-woodworm-is-active/woodworm-paper-test-diagram.svg" alt="Diagram of the paper test for woodworm in three steps. One, paste tissue paper over the holes and write the date on it. Two, leave it alone through spring and summer. Three, check for new holes in the paper, which mean the woodworm is active" width="1800" height="1200" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A beetle coming out will go straight through the paper and leave a hole you cannot miss.</figcaption>
+</figure>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li>Brush the holes clean and vacuum up every bit of dust.</li>
+  <li>Paste tissue paper over a patch of holes. Use a glue that washes off with water, such as wallpaper paste.</li>
+  <li>Write the date on the paper and take a photo.</li>
+  <li>Leave it alone until the end of summer.</li>
+  <li>Look for fresh round holes through the paper, and new dust below.</li>
+</ol>
+<p class="text-ink/70">Get the paper up before spring. If you start in July, leave it on for the whole of the next summer as well.</p>
+</div>
+<div>
+<p class="text-ink/70 mb-4"><strong>Finding nothing in winter proves nothing.</strong> The beetles only come out in the warmer months, so a check in January cannot give you the all-clear.</p>
+<p class="text-ink/70 mb-4"><strong>Do not paste paper onto polished furniture or anything valuable.</strong> Stand the legs on a sheet of dark card instead, and look for dust through the summer.</p>
+<p class="text-ink/70"><strong>If you cannot wait a year</strong>, for example because you are buying the house, find out how damp the timber is. That is the next section, and it is the quickest clue there is.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="how-damp-does-timber-have-to-be-for-woodworm" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How damp does timber have to be for woodworm?</h2>
+<p class="text-ink/70 mb-4">Woodworm needs a bit of damp. English Heritage says the eggs and young grubs will not survive in wood that is below 12% moisture. <a href="https://www.buildingconservation.com/articles/woodworm/woodworm.htm" class="text-oak underline">Specialists in old buildings</a> put the danger at roughly 16% and up. The SPAB advises getting timber down to below about 15%.</p>
+<p class="text-ink/70 mb-4">Timber in a heated room is usually well under all of those. That is why holes in a dry living room floor are so often old, and why the same holes under a leaking bath are worth taking seriously.</p>
+<p class="text-ink/70 mb-4">A cheap moisture meter will give you a rough idea. It only reads near the surface, and old treatments and salts can throw it out, so treat the number as a guide.</p>
+<p class="text-ink/70 mb-2">If the timber is damp, look for the reason:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>air bricks blocked by soil, paving or an extension</li>
+  <li>a gutter or downpipe that leaks onto the wall</li>
+  <li>a slow drip under a bath, a shower or a sink</li>
+  <li>a loft or a cupboard where the air never moves</li>
+  <li>timber touching a damp wall</li>
+</ul>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/how-to-tell-if-woodworm-is-active/woodworm-timber-moisture-levels-diagram.svg" alt="Chart of moisture in timber. Below 12 percent is too dry for woodworm, 12 to 16 percent is borderline, and above 16 percent woodworm can live. Rot can start too from about 20 percent" width="1800" height="900" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A guide, not an exact line. Above about 20% you have <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">rot</a> to think about as well.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="types-of-woodworm" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Which beetle is it?</h2>
+<p class="text-ink/70 mb-6">Several beetles get called woodworm. In a Yorkshire house it is nearly always worth starting with the first one in this table. The size of the hole and the feel of the dust tell you most of what you need.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Types of woodworm in UK houses">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Beetle</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it goes for</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it leaves</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it means</th></tr></thead>
+    <tbody>
+      {beetleRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.beetle}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.wood}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.leaves}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.means}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">The figures for the first two come from <a href="https://www.english-heritage.org.uk/siteassets/home/learn/conservation/collections-advice--guidance/furniture_beetle_-_fact_sheet_2.pdf" class="text-oak underline">English Heritage</a> and its <a href="https://www.english-heritage.org.uk/siteassets/home/learn/conservation/collections-advice--guidance/death_watch_beetle_-_fact_sheet_3.pdf" class="text-oak underline">deathwatch beetle sheet</a>. The areas at risk from house longhorn are listed in <a href="https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf" class="text-oak underline">Approved Document A</a>. And check that it is a beetle at all. Drawing pins and old panel pins leave neat round holes too.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="where-to-look-for-woodworm" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Where to look for woodworm in a house</h2>
+<p class="text-ink/70 mb-6">Start with the places that are damp, dark and hardly ever looked at. Take a good torch and hold it low, so the light rakes across the wood.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/how-to-tell-if-woodworm-is-active/where-to-look-for-woodworm-house-diagram.svg" alt="Labelled diagram of a house cut open to show where to look for woodworm: roof timbers, purlins, loft hatch, wicker baskets, joist ends, under baths, stairs, cupboard under the stairs, old furniture, floorboards, floor joists and wall plate" width="1800" height="1660" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The usual places. Damp gets in at the joist ends and under the bath, so check those first.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Where to look for woodworm">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Where</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Why it happens there</th></tr></thead>
+    <tbody>
+      {placeRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.place}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.why}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="is-woodworm-serious" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Is woodworm serious?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Often it is not. The grubs want the <strong>sapwood</strong>, which is the pale outer part of the tree. They mostly leave the <strong>heartwood</strong> in the middle alone. A big old oak beam can have an edge full of holes and still be doing its job.</p>
+<p class="text-ink/70 mb-4">It gets serious in two cases. One is small timber with a lot of sapwood in it, because there is no solid middle to fall back on. The other is timber that has been damp for years, because rot softens the heartwood and then the beetle can eat that too.</p>
+<p class="text-ink/70 mb-4">So do not count the holes. <strong>Test the wood.</strong> Push a bradawl or an old screwdriver into it in several places. Sound timber stops the point. If it sinks in, or the edge crumbles away, find out how deep that goes.</p>
+<p class="text-ink/70">Do not go by the top of a floorboard either. Boards can look almost clean and be full of tunnels just below the surface. Lift one and look at the underside.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/how-to-tell-if-woodworm-is-active/woodworm-sapwood-and-heartwood-joist-diagram.svg" alt="Diagram of two joists cut through. In the first the holes stay in the pale outer sapwood and the heartwood is sound. In the second there are tunnels right through and the edges crumble, so it needs new timber" width="1800" height="1190" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Same beetle, two very different jobs. It is what is left that counts.</figcaption>
+</figure>
+</div>
+</div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-4 mt-12">How urgent is it?</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Keep off it and call someone</h3>
+    <p class="text-ink/70">A floor, stair or beam that has dropped, gives under your foot or crumbles when you push it.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Get it looked at soon</h3>
+    <p class="text-ink/70">Fresh dust in joists, stairs or roof timbers, or holes in timber that is damp.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">Keep an eye on it</h3>
+    <p class="text-ink/70">Dry timber, dark old holes and no new dust. Clean it, take a photo, and look again next summer.</p>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="woodworm-in-floorboards-and-joists" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm in floorboards and floor joists</h2>
+<p class="text-ink/70 mb-4">Floors are where most people find it, usually when a carpet comes up. The top of the boards tells you very little. The damage is more often on the underside, where it is unpainted and closer to the damp.</p>
+<p class="text-ink/70 mb-2">Lift a couple of boards where you can do it without wrecking them. Near an outside wall is best. Then check:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>the underside of the boards, and the tongues</li>
+  <li>the top edges of the joists, where the boards were nailed</li>
+  <li>the ends of the joists, where they go into the wall</li>
+  <li>the wall plates and the ground underneath, for dust and for damp</li>
+</ul>
+<p class="text-ink/70 mb-4">A board or two is an easy swap. A joist with damage along one edge can often stay, with new timber fixed next to it. If the ends have gone soft, it is probably rot as well as beetle, and the wall is where the wet is coming from.</p>
+<p class="text-ink/70"><strong>Look before you cover it up.</strong> If you are about to lay a new floor, this is your one cheap chance to check the joists. Our guide to the <a href="/guides/parts-of-a-wooden-floor" class="text-oak underline">parts of a wooden floor</a> shows what you are looking at.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/floor-joists-engineered-oak-wakefield/floor-up-and-joists-being-strengthened-wakefield.webp" alt="Floor taken up in a Wakefield house with every joist open to view and new timber being fixed alongside" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A <a href="/blog/engineered-oak-floor-joist-repair-wakefield" class="text-oak underline">floor up in Wakefield</a>. This one had a bounce, not woodworm, but it shows how much you can check once the boards are off.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="woodworm-in-roof-timbers-and-lofts" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm in roof timbers and lofts</h2>
+<p class="text-ink/70 mb-4">Lofts are cold, still and out of sight, which suits a beetle very well. Look at the rafter feet by the eaves, the timber round the chimney, the purlins, and anywhere the felt or the slates have let water in. The guide to the <a href="/guides/parts-of-a-roof" class="text-oak underline">parts of a roof</a> has the names of all of it.</p>
+<p class="text-ink/70 mb-4">Check what is stored up there too. An old chair, a wicker basket or a tea chest can bring woodworm into a house that did not have any.</p>
+<p class="text-ink/70 mb-4">If you are having the loft boarded or insulated, look first. Once the boards are down you will not see the joists again.</p>
+<p class="text-ink/70"><strong>Watch for bats before anybody treats a roof.</strong> All bats and the places they roost are protected by law. <a href="https://www.gov.uk/guidance/bat-roosts-use-of-chemical-pest-control-products-and-timber-treatments-in-or-near-them" class="text-oak underline">Natural England</a> says you must search for signs of them before using any timber treatment, and that you cannot use it near a roost while bats are present. Droppings are the usual clue.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/loft-boarding-south-kirkby/loft-before-boarding-south-kirkby.webp" alt="Loft in South Kirkby before boarding, with insulation between the ceiling joists and the roof timbers in view" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A <a href="/blog/loft-boarding-south-kirkby" class="text-oak underline">loft in South Kirkby</a> before it was boarded. This is the time to look, while you can still see the timber.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="woodworm-in-furniture-stairs-and-doors" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm in furniture, stairs and doors</h2>
+<p class="text-ink/70 mb-4"><strong>Furniture.</strong> Look at the backs, the drawer bottoms, inside the legs and round the glued joints. Old plywood backs and wicker are favourites. Keep a suspect piece somewhere dry and away from other wood while you find out. If it is worth something, take it to a furniture restorer before you put anything on it, because a treatment can spoil the finish.</p>
+<p class="text-ink/70"><strong>Stairs.</strong> Go into the cupboard underneath with a torch. The underside of the treads, the wedges and the bottom of the strings are bare wood, and the air in there hardly moves. A stair has to carry you, so test it properly and do not put it off. The guide to the <a href="/guides/parts-of-a-staircase" class="text-oak underline">parts of a staircase</a> shows you which piece is which.</p>
+</div>
+<div>
+<p class="text-ink/70 mb-4"><strong>Doors, skirting and panelling.</strong> Paint and varnish keep beetles from laying eggs, so they tend to get in from the back, where nobody painted it. Skirting on a damp wall can look perfect from the front and be paper thin behind.</p>
+<p class="text-ink/70 mb-4"><strong>Second-hand timber.</strong> Old boards and beams are lovely things to work with. Check them outside, in good light, before you bring them in. Look at the edges and the end grain, and knock them to see what falls out.</p>
+<p class="text-ink/70">Most of this is cheap to check and awkward to put right later. Ten minutes with a torch is well spent.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="woodworm-treatment-when-you-need-it" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm treatment: when you need it and when you do not</h2>
+<p class="text-ink/70 mb-6">Plenty of old, dry timber gets sprayed for nothing. The SPAB says it often happens when a building changes hands. Work out what you have first, then pick from this table.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="When to treat woodworm">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you have found</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {treatRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.found}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What treatment can and cannot do</h3>
+<p class="text-ink/70 mb-4">A brush-on or spray treatment soaks a few millimetres into the wood. It is there to catch beetles on the way out and to stop new eggs. It does not reach every grub in the middle of a thick joist, so you may still see the odd new hole for a year or two afterwards.</p>
+<p class="text-ink/70 mb-4">It has to go onto bare, clean wood. Paint and varnish stop it soaking in. In thick timber a specialist may use a paste, or inject it.</p>
+<p class="text-ink/70 mb-4">Read the label and do what it says about gloves, masks, fresh air and how long to keep people and pets out. In a listed building, ask the council&rsquo;s conservation officer before anybody sprays, drills or scrapes old timber.</p>
+<p class="text-ink/70"><strong>Drying the timber is the real cure.</strong> Treatment on its own, with the damp still there, only buys time. And no treatment puts strength back into wood that has been eaten.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/flat-roof-wakefield/06-treating-retained-roof-timbers-for-wet-rot.webp" alt="Wood preserver being brushed onto bare roof timbers in Wakefield by a joiner in red gloves" width="1350" height="759" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Preserver going onto bare roof timbers in <a href="/blog/flat-roof-repair-wakefield" class="text-oak underline">Wakefield</a>. That job was wet rot, not woodworm. The leaking roof covering came off first. Stopping the water comes before the tin, for beetle or for rot.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="repairing-woodworm-damage" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Repairing woodworm damage</h2>
+<p class="text-ink/70 mb-4">This is the joiner&rsquo;s part. Once the timber is dry and anything live has been dealt with, the question is how much good wood is left.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Ways to repair woodworm damage">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Repair</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">When it suits</th></tr></thead>
+    <tbody>
+      {repairRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.fix}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.when}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">Do not be in a hurry to cut back old beams until they look clean. The rough edge is part of the building, and what is underneath is often sound. There is more on that choice in <a href="/repair-or-replace" class="text-oak underline">repair or replace</a>.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/gallery/splice-repair.webp" alt="New pale timber spliced onto an old dark timber, with the joint cut clean and square" width="934" height="720" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A splice repair. The bad length is cut out, new timber is joined on, and the old wood that was sound stays where it is.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="woodworm-in-a-house-survey" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm in a survey: buying or selling a house</h2>
+<p class="text-ink/70 mb-2">A lot of surveys on older houses mention woodworm. It does not mean the house is falling down. Ask the surveyor four things:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Which timbers was it in?</li>
+  <li>Did you see fresh dust, or just holes?</li>
+  <li>How damp was the timber?</li>
+  <li>Did you test it for strength, or only look?</li>
+</ul>
+<p class="text-ink/70">If nobody lifted a carpet, the honest answer to most of those is that they do not know. Get the floor looked at before you agree a price, not after.</p>
+</div>
+<div>
+<p class="text-ink/70 mb-4"><strong>Get advice from somebody who is not selling the treatment.</strong> The SPAB recommends an independent surveyor, who has nothing to gain either way.</p>
+<p class="text-ink/70 mb-4"><strong>Selling?</strong> Keep the paperwork. Photos of what was found, what caused the damp and what was replaced are worth more to a buyer than a promise. If there is an old guarantee for treatment, dig it out.</p>
+<p class="text-ink/70">Your lender may ask for a report before it will lend. If it does, ask exactly what the report has to cover.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="how-to-prevent-woodworm" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to prevent woodworm</h2>
+<p class="text-ink/70 mb-2">Keep the wood dry and give it air. Everything else comes second.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Keep the air bricks clear, inside and out.</li>
+  <li>Clear the gutters, and mend leaks the week you find them.</li>
+  <li>Leave a gap for air when you insulate a loft.</li>
+  <li>Air the cupboard under the stairs now and then.</li>
+  <li>Check old furniture, baskets and reclaimed timber before they come indoors.</li>
+  <li>Paint, varnish or oil bare wood, including the back if you can get at it.</li>
+  <li>Use treated timber anywhere that is likely to get damp, and treat the cut ends.</li>
+  <li>Look at the loft and under the stairs once a year, in early summer.</li>
+</ul>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-oak-beam-repair-threaded-bar-washer.webp" alt="Old oak posts and beams meeting at a corner inside The Counting House in Pontefract, held with a steel plate" width="563" height="1000" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Old oak at <a href="/case-studies/counting-house" class="text-oak underline">The Counting House</a>, one of the oldest buildings in Pontefract. Kept dry, timber like this lasts for centuries.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="who-to-call-about-woodworm" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joiner, surveyor or treatment firm?</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">A joiner</h3>
+    <p class="text-ink/70">You want to know if the timber is still sound, or it needs mending: floorboards, joists, stairs, skirting, doors and roof timbers. That is our work.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">An independent surveyor</h3>
+    <p class="text-ink/70">You are buying, the building is listed, or a main beam is involved. They have nothing to sell you but the answer.</p>
+  </div>
+  <div class="p-4 bg-white rounded-lg border border-ink/10">
+    <h3 class="font-display text-lg text-ink mb-1">A timber treatment firm</h3>
+    <p class="text-ink/70">Active woodworm has been confirmed over a wide area, or in timber too thick to treat from the outside. Ask for a written report with moisture readings.</p>
+  </div>
+</div>
+<p class="text-ink/70">We will tell you plainly which one you need. If it is old and dry we will say so, and you can put the money towards something else. The <a href="/services/woodworm-treatment" class="text-oak underline">woodworm treatment</a> page explains how we go about it.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="woodworm-help-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm help in Pontefract, Wakefield and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality}. We look at woodworm in floors, stairs, roofs and joinery in <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience, much of it in old buildings. See <a href="/services/woodworm-treatment" class="text-oak underline">woodworm treatment</a> for how we work, and <a href="/services/timber-repair" class="text-oak underline">timber repair</a> if the wood needs mending.</p>
+<p class="text-ink/70">The drawings were made for this guide. The photo at the top is old oak at The Counting House, with small round holes down one edge. We cannot say for certain what made them, which is the point of this guide: holes on their own do not tell you much. The other photos are from our own jobs and show where to look and how timber is repaired, not the woodworm itself. The technical points were checked against published guidance from <a href="https://www.english-heritage.org.uk/siteassets/home/learn/conservation/collections-advice--guidance/furniture_beetle_-_fact_sheet_2.pdf" class="text-oak underline">English Heritage</a>, the <a href="https://www.nhm.ac.uk/take-part/identify-nature/common-insect-pest-species-in-homes/furniture-beetle-anobium-punctatum-identification-guide.html" class="text-oak underline">Natural History Museum</a>, the <a href="https://www.spab.org.uk/advice/wood-boring-insects" class="text-oak underline">SPAB</a>, <a href="https://www.buildingconservation.com/articles/woodworm/woodworm.htm" class="text-oak underline">Building Conservation</a> and <a href="https://www.gov.uk/guidance/bat-roosts-use-of-chemical-pest-control-products-and-timber-treatments-in-or-near-them" class="text-oak underline">Natural England</a>. It is general advice. What your timber needs has to be decided by looking at it.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Found holes and not sure if they are old?"
+    text="Send a close photo of the holes, one of any dust underneath, and one from further back. Say which room it is in, and Rob will give you an honest first view."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I've found some woodworm holes and I'd like your opinion"
+    related={[
+      { name: 'Woodworm treatment', href: '/services/woodworm-treatment' },
+      { name: 'Timber repair', href: '/services/timber-repair' },
+      { name: 'Wet rot vs dry rot', href: '/guides/wet-rot-vs-dry-rot' },
+      { name: 'Parts of a wooden floor', href: '/guides/parts-of-a-wooden-floor' },
+      { name: 'Parts of a roof', href: '/guides/parts-of-a-roof' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

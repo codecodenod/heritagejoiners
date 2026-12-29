@@ -9,38 +9,57 @@ const { phone, url } = siteConfig;
 
 const breadcrumbs = [{ name: 'Woodworm & Treatment', url: `${url}/services/woodworm-treatment` }];
 const schemaProps = {
-  description: 'Woodworm treatment, woodworm repair, timber treatment, and replacement of damaged timber across Pontefract, Wakefield, and West Yorkshire.',
+  description: 'Woodworm inspection, woodworm treatment, timber treatment, and repair of damaged joists, floorboards, stairs and roof timbers across Pontefract, Wakefield and West Yorkshire.',
   url: `${url}/services/woodworm-treatment`,
   priceRange: '££',
 };
 
 const faqItems = [
   {
-    question: 'How much does woodworm treatment cost?',
+    question: 'Do I need woodworm treatment, or is it old?',
     answer:
-      'Woodworm treatment specialists, woodworm treatment companies, and cost of woodworm treatment in roof spaces are all broad starting points. Rob can advise on likely next steps once he has photos and knows where the attack is.',
+      'If the holes are dark, the timber is dry and there is no fresh dust, it is usually old and needs nothing doing to it. Fresh, pale, gritty dust and sharp-edged holes point to active woodworm. Send photos of both and Rob will tell you what he thinks.',
   },
   {
-    question: 'Is it just spraying timber and walking away?',
+    question: 'How much does woodworm treatment cost?',
     answer:
-      'The focus is service-led assessment, treatment, and repair, not simply spraying timber and walking away.',
+      'It depends on how much timber is affected, how easy it is to get at, whether it is still damp, and whether any of it needs replacing. A few floorboards and a whole roof are very different jobs. Send photos and we will give you an honest first view.',
+  },
+  {
+    question: 'Is it just a case of spraying the timber?',
+    answer:
+      'No. Treatment only soaks a few millimetres into the wood, and it does nothing about the damp that let the beetles in. We look for the cause and check the timber is still strong before anything is brushed on or sprayed.',
+  },
+  {
+    question: 'Can you repair joists damaged by woodworm?',
+    answer:
+      'Usually, yes. A joist that is mostly sound can have new timber fixed alongside it. If one end has gone, a new length can be joined on where there is good wood to join to. A joist that has been eaten right through is replaced.',
+  },
+  {
+    question: 'Can you treat woodworm in a loft?',
+    answer:
+      'The timber has to be checked first, and so does the loft. All bats and their roosts are protected by law, so nobody should treat roof timbers until they have looked for signs of bats. If there are any, take advice before going further.',
+  },
+  {
+    question: 'My survey mentions woodworm. What should I do?',
+    answer:
+      'Ask the surveyor which timbers it was in, whether there was fresh dust, and how damp the wood was. If your lender wants a report, ask who it will accept one from. We can look at the timber and tell you what state it is in and what it would take to repair.',
   },
 ];
 
 const treatmentServices = [
-  'Woodworm treatment and woodworm repair',
-  'Timber treatment and timber preservation',
-  'Replacement of woodworm-damaged timber',
-  'Dry rot and woodworm treatment coordination',
-  'Fungal and damp-related timber treatment',
-  'Inspection of woodworm in joists, roof timbers, and floorboards',
-  'Follow-on carpentry repairs once the cause is addressed',
+  { title: 'Woodworm inspection', text: 'We check the holes, the dust and the damp, and test the timber to see how much good wood is left.' },
+  { title: 'Woodworm treatment', text: 'For active woodworm, on the timber that needs it. Old, dry holes are left alone.' },
+  { title: 'Woodworm in joists and floorboards', text: 'Boards lifted, joists checked from above and below, and weak ones strengthened or replaced.' },
+  { title: 'Woodworm in roof timbers', text: 'Rafters, purlins and ceiling joists, along with the leak or the still air that made them damp.' },
+  { title: 'Stairs, doors and skirting', text: 'Treads, wedges and strings from underneath, and joinery that has been eaten from the back.' },
+  { title: 'Timber treatment and preservation', text: 'Preserver on sound timber next to a wet rot repair, and on the cut ends of new timber.' },
 ];
 ---
 
 <ServiceLayout
   title="Woodworm Treatment in Pontefract & Wakefield"
-  description="Woodworm treatment, woodworm repair, timber treatment, and replacement of damaged timber across Pontefract, Wakefield and West Yorkshire."
+  description="Woodworm treatment and repair in Pontefract, Wakefield and West Yorkshire. We check if it is active, find the damp, and repair joists, floors and roof timbers."
   serviceName="Woodworm & Treatment"
   breadcrumbs={breadcrumbs}
   schemaProps={schemaProps}
@@ -62,13 +81,13 @@ const treatmentServices = [
     <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Inspection, treatment, and repair</p>
+          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Inspection, treatment and repair</p>
           <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Woodworm Treatment in Pontefract, Wakefield &amp; West Yorkshire</h1>
           <p class="text-lg text-bone/85 leading-relaxed mb-8">
-            Rob helps clients deal with woodworm treatment, woodworm repair, and wider timber treatment issues across West Yorkshire. That includes inspecting woodworm damage, identifying whether the attack is active, and replacing or repairing timber that has actually lost strength.
+            Found small round holes or fresh dust in your floor, stairs or roof? We check whether the woodworm is still active, whether the timber is still strong, and what made it damp. Then we treat what needs treating and repair what has lost its strength. If it is old and dry, we will tell you to leave it alone.
           </p>
           <div class="flex flex-wrap gap-4">
-            <WhatsAppCTA />
+            <WhatsAppCTA message="Hi Heritage Joiners, I've found some woodworm and I'd like your opinion" />
             <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
           </div>
       </div>
@@ -80,7 +99,10 @@ const treatmentServices = [
       <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Woodworm treatment, repair and timber treatment</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {treatmentServices.map((item) => (
-          <div class="p-4 bg-paper rounded-lg border border-ink/10 text-ink/80">{item}</div>
+          <div class="p-4 bg-paper rounded-lg border border-ink/10">
+            <h3 class="font-display text-lg text-ink mb-1">{item.title}</h3>
+            <p class="text-ink/70">{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -89,22 +111,115 @@ const treatmentServices = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm specialist assessment before treatment</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Is your woodworm old or active?</h2>
         <p class="text-ink/70 mb-3">
-          A proper service starts with condition, not a tin of treatment. Rob wants to know whether the attack is historic or active, what timber has lost strength, and whether damp or ventilation issues are part of the cause.
+          This is the first thing to find out, because a lot of the woodworm in older houses died out years ago. The holes are only the way the beetles left.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Active woodworm leaves small piles of fresh, pale dust that feels gritty between your fingers. The holes are clean inside, with sharp edges. Old holes are dark and worn, with no fresh dust below them.
         </p>
         <p class="text-ink/70">
-          Once that is clear, the treatment and the carpentry repair can be planned together.
+          You can check it yourself. Our guide on <a href="/guides/how-to-tell-if-woodworm-is-active" class="text-oak underline">how to tell if woodworm is active</a> has labelled drawings, a simple test with tissue paper, and a list of the places to look.
         </p>
       </div>
+      <div class="space-y-8">
+        <img
+          src="/images/guides/how-to-tell-if-woodworm-is-active/old-and-active-woodworm-holes-diagram.svg"
+          alt="Diagram comparing old woodworm holes, which are dark with worn edges and no fresh dust, with active ones, which are pale and sharp with fresh dust below"
+          width="1800"
+          height="1330"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm in joists and visible joinery</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">How we deal with woodworm</h2>
+        <p class="text-ink/70 mb-2">
+          The tin of treatment comes near the end, not at the start. This is the order we work in:
+        </p>
+        <ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+          <li>Look at the holes and the dust, and lift a board where we need to.</li>
+          <li>Find out how damp the timber is and where the wet is coming from.</li>
+          <li>Test the wood to see how much of it is still sound.</li>
+          <li>Get the damp stopped, so the timber can dry.</li>
+          <li>Treat what is active or likely to stay at risk.</li>
+          <li>Repair or replace anything that has lost its strength.</li>
+        </ol>
         <p class="text-ink/70 mb-3">
-          Woodworm in joists, woodworm damage in roof spaces, and follow-on repairs to visible joinery all need practical timber judgement after treatment. Damaged joists, floorboards, and roof timbers have to be assessed for strength, not just appearance. The guide to the <a href="/guides/parts-of-a-wooden-floor" class="text-oak underline">parts of a wooden floor</a> shows which timbers carry the load. The same judgement applies to decay from damp rather than beetle &mdash; on a <a href="/blog/flat-roof-repair-wakefield" class="text-oak underline">flat roof repair in Wakefield</a>, retained timbers were treated for wet rot and the joists that had lost their strength were dealt with separately. If the timber is soft rather than full of small holes, see <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">how to tell wet rot from dry rot</a>.
+          Skip the third and fourth steps and you can end up with a treated floor that is still damp and still weak. No treatment puts strength back into timber.
         </p>
         <p class="text-ink/70">
-          If you are researching woodworm treatment cost, the affected area, access, moisture conditions, and the amount of timber replacement needed are the big cost drivers, and follow-on <a href="/services/timber-repair" class="text-oak underline">timber repair</a> is often part of the same conversation.
+          The photo is from a <a href="/blog/flat-roof-repair-wakefield" class="text-oak underline">flat roof in Wakefield</a>. That was wet rot, not woodworm, but the order was the same. The leaking covering came off, the soft wood was scraped back to firm timber, what was left was treated, and the weak joists had new full-length timber fixed alongside.
         </p>
+      </div>
+      <div class="space-y-8">
+        <img
+          src="/images/blog/flat-roof-wakefield/13-rotten-joist-beside-new-timber-repair.webp"
+          alt="Old decayed roof joist in Wakefield with a new full-length timber fixed alongside it"
+          width="1350"
+          height="759"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm in joists, floors and roof timbers</h2>
+        <p class="text-ink/70 mb-3">
+          The grubs mostly eat the pale outer part of the timber, called the sapwood. So a joist can have an edge full of holes and still have plenty of good wood in the middle. Another one, no bigger, can be eaten right through. You only find out by testing it.
+        </p>
+        <p class="text-ink/70 mb-3">
+          A joist that is mostly sound can have new timber fixed alongside. That was how we strengthened a <a href="/blog/engineered-oak-floor-joist-repair-wakefield" class="text-oak underline">bouncy floor in Wakefield</a>. Where one end has gone, new timber is joined on. When there is too little left to fix to, it comes out.
+        </p>
+        <p class="text-ink/70">
+          If the wood is soft rather than full of small holes, it is more likely to be rot. The guide to <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot and dry rot</a> shows you how to tell, and <a href="/services/timber-repair" class="text-oak underline">timber repair</a> covers how it is put right. The guide to the <a href="/guides/parts-of-a-wooden-floor" class="text-oak underline">parts of a wooden floor</a> shows which timbers carry the load.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <img
+          src="/images/guides/how-to-tell-if-woodworm-is-active/woodworm-sapwood-and-heartwood-joist-diagram.svg"
+          alt="Diagram of two joists cut through, one with woodworm holes only in the outer sapwood and one eaten right through that needs new timber"
+          width="1800"
+          height="1190"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Do you need a woodworm specialist?</h2>
+        <p class="text-ink/70 mb-3">
+          For most floors, stairs and joinery, a joiner who knows old timber is the right person to look first. What you need to know is whether the wood is still strong enough, and that is a carpentry question. Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience, a lot of it in old buildings.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Some jobs need somebody else, and we will say so. If you are buying a house, or a main beam in a listed building is involved, an independent surveyor should see it. If active woodworm has got into a lot of thick timber, a treatment firm has the kit to go deeper than a brush can.
+        </p>
+        <p class="text-ink/70">
+          Either way, the damaged timber still has to be repaired afterwards, and that part is our trade.
+        </p>
+      </div>
+      <div class="space-y-8">
+        <img
+          src="/images/blog/floor-joists-engineered-oak-wakefield/floor-up-and-joists-being-strengthened-wakefield.webp"
+          alt="Floor taken up in a Wakefield house so the joists can be checked and strengthened with new timber"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
       </div>
     </div>
   </section>
@@ -123,9 +238,9 @@ const treatmentServices = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Timber treatment across West Yorkshire</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Woodworm treatment across West Yorkshire</h2>
       <p class="text-ink/70">
-        Woodworm and timber treatment work is available across <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
+        We look at woodworm, treat it and repair the timber in <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
       </p>
     </div>
   </section>
@@ -133,7 +248,7 @@ const treatmentServices = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="font-display text-3xl text-ink mb-4">Think you may have woodworm?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send photos of exit holes, affected timbers, and the wider room or roof area so Rob can advise on urgency.</p>
+      <p class="text-ink/70 mb-8 mx-auto">Send a close photo of the holes, one of any dust, and one from further back. Rob will tell you if it looks old or active, and how soon it needs looking at.</p>
       <div class="flex flex-wrap justify-center gap-4">
         <WhatsAppCTA />
         <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
