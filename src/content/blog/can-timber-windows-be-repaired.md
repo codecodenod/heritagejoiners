@@ -34,7 +34,7 @@ A window has to be judged as one thing. The frame, sill, sashes and joints work 
 
 ## Which Parts of a Timber Window Commonly Rot
 
-Rot doesn't appear at random. It goes where water sits and can't dry out, and on most timber windows that's the same handful of places: the external sill, which takes the weather head-on; the bottom rails of the sashes; the lower sections of the frame; the ends of the glazing bars; and the joints, particularly the bottom corners, where end grain meets end grain and moisture gets trapped.
+Rot doesn't appear at random. It goes where water sits and can't dry out, and on most timber windows that's the same handful of places: the external sill, which takes the weather head-on; the bottom rails of the sashes; the lower sections of the frame; the ends of the glazing bars; and the joints, particularly the bottom corners, where end grain meets end grain and moisture gets trapped. Our guide to the [parts of a window](/guides/parts-of-a-window#where-timber-windows-rot) has a drawing that marks each one.
 
 It also follows failure. Where paint has cracked and let water in, where putty has come away from the glass, and — very often — where a previous filler repair has been smeared over soft timber and simply sealed the damp in behind it. Those quick cosmetic fixes are one of the most common reasons a window that could have been repaired properly ends up worse than it started.
 

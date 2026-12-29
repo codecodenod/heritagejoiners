@@ -191,7 +191,7 @@ End grain takes up water far faster than a face does, so any exposed end grain l
 
 ## Sashes, casements and the moving parts
 
-A window that has been repaired but still does not open properly is only half restored.
+A window that has been repaired but still does not open properly is only half restored. If you are not sure what a part is called, our guide to the [parts of a window](/guides/parts-of-a-window) has labelled drawings of both kinds.
 
 ### Sliding sashes
 

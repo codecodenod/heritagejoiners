@@ -31,7 +31,7 @@ This one was on a commercial office building on Micklegate in Pontefract. Eleven
 
 ## Where timber window sills rot first
 
-Look at any weathered timber window and the damage will be in the same places: the top face of the sill, the front edge, and the bottom few inches of the stiles where they land on it. That is where water collects and where it stays longest.
+Look at any weathered timber window and the damage will be in the same places: the top face of the sill, the front edge, and the bottom few inches of the stiles where they land on it. That is where water collects and where it stays longest. Our guide to the [parts of a window](/guides/parts-of-a-window#window-sill-parts) shows how a sill is meant to throw water off.
 
 This is nearly always wet rot, which stays where the damp is ([how to tell it from dry rot](/guides/wet-rot-vs-dry-rot)). The rest of a window can be in reasonable condition while the sill is finished. That is worth knowing, because it is the difference between a local repair and a quote for replacement windows.
 

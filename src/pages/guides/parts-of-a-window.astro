@@ -1,0 +1,442 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs. The seven diagrams were drawn for this page.
+const { url } = siteConfig;
+const title = "Parts of a Window Explained: Sash & Casement";
+const description = "The parts of a window explained by a joiner, with labelled drawings of sash and casement windows: stiles, rails, beads, cords, weights, sills and where rot starts.";
+const canonicalUrl = `${url}/guides/parts-of-a-window`;
+const heroImage = '/images/case-studies/dunster-windows/finished-timber-sash-window-mahogany-finish-pontefract.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the parts of a sash window called?", answer: "Each sliding frame is a sash, made from two stiles, a top rail and a bottom rail, with glazing bars between the panes. The rails that meet in the middle are the meeting rails. The sashes slide in a box frame made from pulley stiles and linings, held in place by the staff bead and the parting bead, and balanced by cords and weights or by springs." },
+  { question: "What are the parts of a casement window called?", answer: "The fixed part is the frame, with a head, two jambs and a sill. An upright that divides it is a mullion and a level bar that divides it is a transom. The hinged part is the casement, which has its own stiles and rails. It is held open by a stay and held shut by a fastener." },
+  { question: "What is the difference between a sash window and a casement window?", answer: "A sash window slides. A casement window opens on hinges, like a door. Most sash windows slide up and down, but a Yorkshire light slides sideways." },
+  { question: "What is the difference between a mullion and a transom?", answer: "A mullion is upright and a transom runs across. Both are fixed parts of the window frame, and they divide it into separate lights. A glazing bar is much thinner and only divides the glass." },
+  { question: "What are the horns on a sash window for?", answer: "The horns are the shaped ends of the stiles that carry on past the meeting rail. They leave more timber round the joint, which made it stronger once window makers began using bigger, heavier panes of glass." },
+  { question: "What is the strip of wood between the two sashes?", answer: "It is the parting bead. It sits in a groove in the pulley stile and keeps the top and bottom sashes apart. The strip on the room side, which stops the bottom sash falling into the room, is the staff bead." },
+  { question: "What is the inside window sill called?", answer: "Joiners call it a window board. The sill is the part outside, or the bottom piece of the window frame itself, and its job is to throw rain clear of the wall." },
+  { question: "Do I need to replace both sash cords if one breaks?", answer: "Not always. Change the one that has broken, and look at the others while the sash is out. If another is frayed or stiff, it makes sense to do that one at the same time." },
+  { question: "Can you replace just one part of a timber window?", answer: "Usually, yes. A timber window is made from separate pieces, so a rotten length of sill or bottom rail can be cut out and new timber let in, as long as there is sound wood to join on to." },
+];
+
+const contents = [
+  { id: "window-parts-at-a-glance", text: "Window parts at a glance" },
+  { id: "frame-sash-casement-or-light", text: "Frame, sash, casement or light?" },
+  { id: "stiles-rails-and-horns", text: "Stiles, rails, glazing bars and horns" },
+  { id: "inside-a-sash-window-box", text: "What is inside a sash window box" },
+  { id: "sash-cords-weights-and-springs", text: "Sash cords, weights and spring balances" },
+  { id: "parts-of-a-casement-window", text: "Parts of a casement window" },
+  { id: "window-sill-parts", text: "Window sill, drip groove and window board" },
+  { id: "where-timber-windows-rot", text: "Where timber windows rot first" },
+  { id: "why-windows-stick-or-rattle", text: "Why windows stick, rattle or let water in" },
+  { id: "repair-or-replace-a-window", text: "Repair the part or replace the window?" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "joiner-for-windows-west-yorkshire", text: "Joiner for windows in Pontefract, Wakefield and West Yorkshire" },
+];
+
+const partRows = [
+  { part: "Sash", job: "One of the two sliding frames that hold the glass." },
+  { part: "Stile", job: "The upright on each side of a sash." },
+  { part: "Top rail", job: "The level piece across the top of the top sash." },
+  { part: "Meeting rail", job: "The rail where the two sashes meet in the middle. There is one on each sash." },
+  { part: "Bottom rail", job: "The level piece along the bottom. Usually the deepest, and the first to rot." },
+  { part: "Glazing bar", job: "The thin bar that holds the panes and divides the glass." },
+  { part: "Glass", job: "Held in a step called a rebate, with putty or beads." },
+  { part: "Pulley stile", job: "The upright side of the frame that the sashes slide against." },
+  { part: "Pulley", job: "The wheel at the top of the pulley stile that the cord runs over." },
+  { part: "Sash cord", job: "Joins the sash to its weight." },
+  { part: "Weight", job: "A heavy bar hidden in the side of the frame. It balances the sash." },
+  { part: "Pocket", job: "A small cover in the pulley stile. Take it out to reach the weights." },
+  { part: "Staff bead", job: "The strip on the room side that stops the bottom sash falling in." },
+  { part: "Parting bead", job: "The strip that keeps the two sashes apart." },
+  { part: "Inner lining", job: "The board on the room side of the weight box." },
+  { part: "Outer lining", job: "The same on the outside. Its edge holds the top sash in." },
+  { part: "Head", job: "The piece across the top of the frame." },
+  { part: "Sill", job: "The sloping piece along the bottom that sheds the rain." },
+  { part: "Window board", job: "The shelf inside the room. Most people call it the window sill." },
+];
+
+const typeRows = [
+  { type: "Sliding sash, double hung", how: "Both sashes slide up and down, each on its own pair of cords or springs.", know: "The one most people mean by a sash window." },
+  { type: "Sliding sash, single hung", how: "Only one sash slides, usually the bottom one.", know: "Common on early sash windows." },
+  { type: "Yorkshire light", how: "One sash slides sideways past a fixed one. No cords and no weights.", know: "Found on cottages and farmhouses. Also called a horizontal sash." },
+  { type: "Side hung casement", how: "Hinged down one side, like a door.", know: "Needs a stay, or it swings in the wind." },
+  { type: "Top hung casement", how: "Hinged along the top, so it pushes out at the bottom.", know: "Sheds rain while it is open. A small one at the top is often called a fanlight." },
+  { type: "Fixed light", how: "Does not open at all.", know: "Often sits beside or below an opening one." },
+  { type: "Bay window", how: "Several windows joined by posts to stand out from the wall.", know: "The posts are parts of their own, and they rot at the foot." },
+];
+
+const casementRows = [
+  { part: "Jamb", job: "The upright on each side of the frame." },
+  { part: "Mullion", job: "An upright in the middle that divides the frame." },
+  { part: "Transom", job: "A level bar that divides the frame, usually with a smaller light above it." },
+  { part: "Casement", job: "The hinged part that opens. It has its own stiles and rails." },
+  { part: "Fanlight", job: "The small opening light at the top. Also called a top light." },
+  { part: "Fixed light", job: "A part that does not open." },
+  { part: "Hinge", job: "Carries the casement. The knuckle is on the side it opens towards." },
+  { part: "Casement stay", job: "The bar along the bottom that holds the window open." },
+  { part: "Peg", job: "The pin on the frame that the stay drops over." },
+  { part: "Fastener", job: "The handle that pulls the casement shut and holds it there." },
+];
+
+const faultRows = [
+  { sign: "A sash will not move at all", cause: "Paint has stuck it to the beads.", action: "Run a sharp knife down the joint between the sash and the bead. Do not lever it from below, or you will split the bottom rail." },
+  { sign: "A sash drops when you let go", cause: "A cord has broken, or a spring balance has worn out.", action: "Prop it, and keep fingers clear. Cords are a repair. A worn balance has to be changed for one that suits the weight of the sash." },
+  { sign: "A sash goes up crooked", cause: "One cord or one spring has gone and the other is doing all the work.", action: "Leave it shut until it is fixed. Forcing it strains the joints." },
+  { sign: "The window rattles in the wind", cause: "The staff bead or parting bead is too far from the sash.", action: "Move the bead in, or change it for one with a seal built in." },
+  { sign: "The meeting rails do not line up", cause: "A sash has dropped, or the joints have opened.", action: "Check the bottom corners first. A loose joint there lets the whole sash sag." },
+  { sign: "A casement rubs at the bottom corner", cause: "It has dropped on its hinges, or a corner joint has opened.", action: "Check the hinge screws before you plane anything." },
+  { sign: "Water on the window board after rain", cause: "Cracked putty, a blocked drip groove or a failed joint round the frame.", action: "Look at the outside, straight above the wet patch." },
+  { sign: "Paint flaking along the bottom rail", cause: "Water has got behind the paint.", action: "Press the wood with a screwdriver. If it goes in, it is rot and not just paint." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-29"
+  />
+
+  <CaseStudyHero
+    eyebrow="Doors & Windows guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Timber sliding sash window in a brick wall in Pontefract, showing the two sashes, the horns, the timber sill and the stone sill below', width: 1080, height: 1920 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about a timber window"
+  >
+    <p>The main parts of a window are the frame, which is fixed to the wall, and the sash or casement, which holds the glass and opens. Both are made from upright stiles and level rails. A sash window slides, so it also has beads to guide it and cords, weights or springs to balance it. A casement swings on hinges, so it has a stay and a fastener. This guide shows where each part goes, what it does and which ones rot first.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="window-parts-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Window parts at a glance</h2>
+<p class="text-ink/70 mb-6">This is a sliding sash window seen from inside the room, with the bottom sash lifted. The right-hand side has been opened up so you can see the weight. Casement windows have their own drawing <a href="#parts-of-a-casement-window" class="text-oak underline">further down</a>.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/parts-of-a-window/parts-of-a-sash-window-labelled-diagram.svg" alt="Labelled diagram of the parts of a sash window seen from inside: head, top rail, stile, glazing bar, meeting rail, glass, bottom rail, inner lining, staff bead, parting bead, pulley stile, pulley, sash cord, weight, pocket, sill and window board" width="1800" height="2250" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The parts of a sliding sash window, from the room side.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Window parts and what they do">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {partRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="frame-sash-casement-or-light" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Frame, sash, casement or light?</h2>
+<p class="text-ink/70 mb-4">These four words get mixed up all the time. The <strong>frame</strong> is fixed to the wall and does not move. A <strong>sash</strong> is a glazed part that slides. A <strong>casement</strong> is a glazed part that swings on hinges. A <strong>light</strong> is any one section of a window, whether it opens or not.</p>
+<p class="text-ink/70 mb-6">So a sash is not the whole window. If somebody tells you that you need a new sash, they mean one of the sliding parts. The frame can stay where it is.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Types of timber window">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Type</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">How it opens</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good to know</th></tr></thead>
+    <tbody>
+      {typeRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.type}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.how}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.know}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">You may still come across a Yorkshire light round here. <a href="https://spab.org.uk/node/549" class="text-oak underline">The Society for the Protection of Ancient Buildings</a> describes it as a sash that moves sideways without weights. With no cords or springs to go wrong, there is not much to them. When one sticks it is usually paint, swelling or a worn track.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="stiles-rails-and-horns" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Stiles, rails, glazing bars and horns</h2>
+<p class="text-ink/70 mb-4">Both kinds of window are made like a panelled door, with glass where the panels would be.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Stiles</strong> are the uprights on each side.</li>
+  <li><strong>Rails</strong> run across. The bottom one is deeper, because it has more weather to deal with.</li>
+  <li><strong>Glazing bars</strong> divide the glass into smaller panes.</li>
+  <li>The <strong>rebate</strong> is the step cut round the inside edge for the glass to sit in.</li>
+  <li><strong>Putty</strong> seals the glass on the outside and slopes, so water runs off. Some windows have timber beads instead.</li>
+</ul>
+<p class="text-ink/70 mb-4">The rails are joined to the stiles with mortice and tenon joints. Those bottom corner joints hold the whole sash square. When one opens up, water gets in, and that is usually where the trouble starts.</p>
+<p class="text-ink/70 mb-4">The <strong>horns</strong> are the shaped ends of the stiles that carry on below the meeting rail. They are not there for show. <a href="https://lancaster.gov.uk/assets/attach/13411/PAN14-Traditional-Sash-Windows.pdf" class="text-oak underline">Lancaster City Council&rsquo;s guide to sash windows</a> explains that they came in when cheaper, stronger plate glass arrived in the 1800s. Bigger panes weighed more, and the joint at each end of the meeting rail needed more timber round it. That is why you rarely see horns on an old window with lots of small panes.</p>
+<p class="text-ink/70">The same drawing shows why there are often two sills. The timber one is part of the window. The stone one is part of the wall.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-window/sash-window-from-outside-labelled-diagram.svg" alt="Labelled diagram of a sash window seen from outside: lintel, outer lining, top rail, stile, glazing bar, horn, meeting rails, glass, putty, bottom rail, timber sill, stone sill, mastic joint and brickwork" width="1800" height="1900" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same kind of window from the street.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="inside-a-sash-window-box" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is inside a sash window box</h2>
+<p class="text-ink/70 mb-4">A traditional sash window has a hollow box down each side. That is where the weights hang, and it is why the frame looks so much wider than a modern one. In a lot of houses the box is tucked behind the brickwork, so you only see a thin strip of it from outside.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>The <strong>pulley stile</strong> is the face the sashes slide against. The cords run over pulleys set into the top of it.</li>
+  <li>The <strong>inner lining</strong> and <strong>outer lining</strong> are the front and back of the box. The <strong>back lining</strong> closes the side against the wall.</li>
+  <li>The <strong>parting bead</strong> sits in a groove in the pulley stile, between the two sashes.</li>
+  <li>The <strong>staff bead</strong> is fixed round the inside edge and keeps the bottom sash in.</li>
+  <li>The <strong>parting slip</strong> is a thin strip hung inside the box. It stops the two weights knocking together.</li>
+</ul>
+<p class="text-ink/70 mb-4">This tells you what order it all comes apart in. The staff bead comes off first and the bottom sash lifts out. Then the parting bead comes out and the top sash follows. The beads are thin and often painted in, so they snap easily. They are cheap to make again, and it is no disaster if one breaks.</p>
+<p class="text-ink/70">Not every sash window has a box. If the frame is slim and you can see a tube or a strip of metal down the side, it is on spring balances.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-window/sash-window-weight-box-section-diagram.svg" alt="Diagram looking down through the side of a sash window, showing the brick, plaster, architrave, back lining, inner lining, outer lining, pulley stile, two weights, parting slip, parting bead, staff bead, upper sash, lower sash, glass and putty" width="1800" height="1700" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Looking down from above, as if the window had been sliced through. The street is at the top.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="sash-cords-weights-and-springs" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Sash cords, weights and spring balances</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">A glazed sash is heavy. Something has to balance it, or it would drop the moment you let go.</p>
+<p class="text-ink/70 mb-4">On an older window that is a <strong>weight</strong> on a <strong>cord</strong>, one on each side of each sash, so there are four in all. They are not all the same. <a href="https://spab.org.uk/node/549" class="text-oak underline">SPAB&rsquo;s sash window advice</a> is that the top sash should be slightly lighter than its weights, so it stays up, and the bottom sash slightly heavier than its weights, so it stays down. That matters if you change the glass. Thicker glass is heavier, and the old weights may no longer balance it.</p>
+<p class="text-ink/70 mb-4">Cords wear where they bend over the pulley. A stiff pulley, or one clogged with paint, wears them out sooner. When one breaks, that is the one to change. If another looks worn while the sash is out, it is worth doing that as well.</p>
+<p class="text-ink/70 mb-4"><strong>Spring balances</strong> do the same job without a box. Each one is a tube with a spring and a twisted rod inside it. <a href="https://www.hull.gov.uk/downloads/file/2419/conservation-and-renewal-of-timber-windows" class="text-oak underline">Hull City Council&rsquo;s window guide</a> dates them to the 1930s, and plenty of newer timber sashes use them. A balance is made for a certain weight of sash, so a new one has to be matched.</p>
+<p class="text-ink/70">The window in the photo is one of eleven we refurbished on <a href="/case-studies/dunster-windows" class="text-oak underline">Micklegate in Pontefract</a>. These sashes run on spring balances. Several of the top sashes had seized, and this is one of them open again. Look at the top right corner of the opening and you can see the pale tube.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/dunster-windows/released-sliding-sash-timber-window-pontefract.webp" alt="Timber sash window on Micklegate, Pontefract, with the top sash slid down and the pale tube of a spring balance showing at the top right" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">The top sash moving again after it had seized. The balance shows at the top right.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-window/sash-cords-weights-and-spring-balances-diagram.svg" alt="Three sashes compared: one hung on cords and weights, one with a broken cord that has dropped and jammed, and one on spring balances with no weight box" width="1800" height="1440" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">How a sash is held up. Red shows the broken cord.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="parts-of-a-casement-window" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Parts of a casement window</h2>
+<p class="text-ink/70 mb-6">A casement window is simpler. There are no weights and no beads to slide against. The opening part hangs on hinges and shuts into a rebate in the frame, much like a door. This one is seen from outside, with the right-hand casement open.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/parts-of-a-window/parts-of-a-casement-window-labelled-diagram.svg" alt="Labelled diagram of a casement window seen from outside: head, jamb, mullion, transom, sill, fanlight, fixed light, casement, stile, bottom rail, glazing bar, hinge, fastener, casement stay and peg" width="1800" height="1880" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A casement window with a fanlight and a fixed light above.</figcaption>
+</figure>
+<div>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Casement window parts and what they do">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {casementRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">The easy way to remember it: a <strong>mullion</strong> stands up and a <strong>transom</strong> goes across. Both are thick, and both are part of the frame. If the bar is thin and only has glass on each side, it is a glazing bar.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">A real one, seen from inside</h3>
+<p class="text-ink/70 mb-4">This is a casement window in a <a href="/blog/listed-casement-window-repair-bradford" class="text-oak underline">Grade II listed cottage in Greengates, Bradford</a>. The part that opens is hinged along the top. Below it is the transom, and below that is a fixed light.</p>
+<p class="text-ink/70 mb-4">You can see how the stay works. One end is screwed to the bottom rail. The bar drops over a peg on the transom, and the hole you choose decides how far the window opens. There is a second peg to hold it when the window is shut.</p>
+<p class="text-ink/70">The bare wood along the bottom rail is our repair before it was painted. The rest of the casement was sound, so only that rail needed new timber, and the leaded glass stayed where it was.</p>
+</div>
+<figure>
+  <img src="/images/blog/listed-casement-window-repair-bradford/repaired-casement-window-refitted-before-decoration.webp" alt="Top hung casement window open on its stay, with two pegs on the transom below and new bare timber let into the bottom rail" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The stay, the two pegs and the transom. The new timber in the bottom rail has not been painted yet.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="window-sill-parts" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Window sill, drip groove and window board</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Every drop of rain that hits the glass ends up at the bottom of the window. The parts down there are shaped to get rid of it.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>The <strong>timber sill</strong> is the bottom piece of the window frame. The top slopes outwards so water runs away from the sash.</li>
+  <li>The <strong>drip groove</strong> is a slot cut along the underside. Water cannot run back across it, so it drops off the front edge.</li>
+  <li>The <strong>stone sill</strong> sits below on many older houses. It slopes as well, and carries the water clear of the wall.</li>
+  <li>The <strong>window board</strong> is the shelf inside. It is joined to the back of the sill, but it has nothing to do with keeping water out.</li>
+</ul>
+<p class="text-ink/70 mb-4">The drip groove is the part people forget. Fill it with paint or mastic and it stops working. The water then creeps back under the sill and sits against the wood and the wall.</p>
+<p class="text-ink/70">The photo shows a corner from the Micklegate job. The new pieces are sapele, a hardwood that suits outside joinery. One is let into the foot of the frame and the other runs along the front of the sill. Our post on <a href="/blog/rotten-timber-window-sill-repair-pontefract" class="text-oak underline">rotten window sill repair</a> goes through how it was done.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/timber-window-sill-repair/sapele-splice-let-into-window-sill-and-stile.webp" alt="New sapele let into the foot of a timber window frame and along the front of the sill, above a stone sill, before finishing" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">New timber let into the foot of the frame and the sill, before it was finished to match.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-window/window-sill-and-bottom-rail-section-diagram.svg" alt="Diagram slicing through the bottom of a sash window, showing the glass, putty, bottom rail, staff bead, window board, timber sill, drip groove, stone sill, plaster and brick, with rain running off the outside" width="1800" height="1640" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The bottom of a sash window seen from the side. The groove makes the water let go.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="where-timber-windows-rot" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Where timber windows rot first</h2>
+<p class="text-ink/70 mb-6">Rot starts at the bottom and works up. <a href="https://www.hull.gov.uk/downloads/file/2419/conservation-and-renewal-of-timber-windows" class="text-oak underline">Hull City Council&rsquo;s guide</a> says much the same, and points out that the lower parts need repair long before the upper ones. So most rotten windows are not rotten all over. They are rotten in the bottom few inches.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>The ends of the sill.</strong> Water sits there and soaks into the end grain.</li>
+  <li><strong>The foot of the frame.</strong> The outer lining or jamb stands on the sill with its end grain down, and drinks from it.</li>
+  <li><strong>The bottom rail joints.</strong> When the paint cracks at the corner, water gets into the joint.</li>
+  <li><strong>The putty line.</strong> Cracked putty lets water in behind it, and it cannot get out again.</li>
+  <li><strong>Under the sill.</strong> Damp gets trapped between the timber and the stone.</li>
+</ul>
+<p class="text-ink/70 mb-4">Check these five places once a year. Press with a screwdriver, not a fingertip, because paint can look perfect over soft wood. It is nearly always <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot</a>, and the cure is to stop the water, cut back to sound timber and let new wood in.</p>
+<p class="text-ink/70">Bay windows have one more weak spot. The posts between the windows rot at the foot in just the same way, even when the windows themselves have been changed for plastic. That was the job on this <a href="/blog/bay-window-frame-repair-wakefield" class="text-oak underline">bay window in Wakefield</a>.</p>
+</div>
+<figure>
+  <img src="/images/blog/timber-window-sill-repair/rotten-window-sill-timber-cut-out.webp" alt="Rotten timber raked out of the foot of a window frame and the end of the sill, lying on the stone sill below" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The foot of the frame and the end of the sill, with the rotten wood raked out. Further up, the timber was sound.</figcaption>
+</figure>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-window/where-timber-windows-rot-diagram.svg" alt="Diagram of the bottom of a timber window from outside with rot marked in red at the ends of the sill, the foot of the lining, the bottom rail joints, the putty line and under the sill" width="1800" height="1560" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The five places to check. Red shows where rot usually begins.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="why-windows-stick-or-rattle" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Why windows stick, rattle or let water in</h2>
+<p class="text-ink/70 mb-6">Once you know the parts, most faults are easy to place. Very few of them mean the window is finished.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Common timber window problems">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you see</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Likely cause</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6 mb-4">Draughts are worth fixing on their own. Seals can be fitted into new staff beads and parting beads, where you cannot see them. <a href="https://lancaster.gov.uk/assets/attach/13411/PAN14-Traditional-Sash-Windows.pdf" class="text-oak underline">Lancaster City Council</a> puts the saving at between 33% and 50% of the air leaking through the window. Repair and ease the sashes first, though. There is no point sealing round a window that does not close properly.</p>
+<p class="text-ink/70">One warning about cords. A sash is heavy, and so is a weight on the end of a cord. If you take a cord off without holding it, the weight drops down the box and takes the cord with it. Tie a knot or clamp the cord first, and have a second pair of hands for the sash.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="repair-or-replace-a-window" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Repair the part or replace the window?</h2>
+<p class="text-ink/70 mb-4">Because a timber window is made from separate pieces, you can usually mend the piece that has failed.</p>
+<p class="text-ink/70 mb-2"><strong>Usually worth repairing:</strong></p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>broken cords, stiff pulleys and worn beads</li>
+  <li>a rotten length of sill, cut out and replaced</li>
+  <li>a soft bottom rail with sound stiles above it</li>
+  <li>loose corner joints</li>
+  <li>cracked putty and failed joints round the frame</li>
+</ul>
+<p class="text-ink/70 mb-2"><strong>Time to talk about a new one:</strong></p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>rot through most of the frame, with little sound timber left to join on to</li>
+  <li>a sash that has been patched with filler again and again</li>
+  <li>a frame that has moved badly out of square with the wall</li>
+</ul>
+<p class="text-ink/70">It is often only the sash that is past it, and a new sash can be made for the old frame. Our page on <a href="/services/windows" class="text-oak underline">timber window repair</a> shows how we go about it, and <a href="/blog/can-timber-windows-be-repaired" class="text-oak underline">can timber windows be repaired?</a> goes through the decision.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">The rules change when you replace</h3>
+<p class="text-ink/70 mb-4">In England, <a href="https://www.gov.uk/government/publications/building-work-replacements-and-repairs-to-your-home/building-work-replacements-and-repairs-to-your-home" class="text-oak underline">GOV.UK guidance</a> says most repairs do not have to be reported to building control. Replacing a whole window unit does, unless the installer belongs to a scheme that can sign off its own work.</p>
+<p class="text-ink/70 mb-4">The <a href="https://www.planningportal.co.uk/permission/common-projects/doors-and-windows/building-regulations" class="text-oak underline">Planning Portal</a> sets out what a replacement window has to deal with:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>how much heat it loses</li>
+  <li>ventilation</li>
+  <li>safety glass low down</li>
+  <li>escape in a fire, where the new opening should give you at least the same chance of getting out as the old one</li>
+</ul>
+<p class="text-ink/70 mb-4">On glass, <a href="https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf" class="text-oak underline">Approved Document K</a> treats a window as a critical location up to 800mm from the floor, and glass in a door or beside one up to 1500mm. New glass there has to break safely, be strong enough not to, be in small panes, or be protected.</p>
+<p class="text-ink/70">Listed buildings and some conservation areas have rules of their own, and they can cover repairs as well. Ask the council before you change anything. Our post on the <a href="/blog/listed-casement-window-repair-bradford" class="text-oak underline">listed cottage in Bradford</a> explains the difference between a repair and an alteration. Get the details for your own window confirmed before work starts.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="joiner-for-windows-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joiner for windows in Pontefract, Wakefield and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. Bench joinery is the part of the trade where windows and doors are made, so he knows how a window goes together before he takes one apart.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. See <a href="/services/windows" class="text-oak underline">timber window repair</a> for the work we do.</p>
+<p class="text-ink/70">The photos and drawings in this guide are our own. The names of the parts and the points on decay were checked against the <a href="https://www.hull.gov.uk/downloads/file/2419/conservation-and-renewal-of-timber-windows" class="text-oak underline">timber windows leaflet published by Hull City Council</a>, <a href="https://spab.org.uk/node/549" class="text-oak underline">SPAB</a> and <a href="https://lancaster.gov.uk/assets/attach/13411/PAN14-Traditional-Sash-Windows.pdf" class="text-oak underline">Lancaster City Council</a>. The rules were checked against <a href="https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf" class="text-oak underline">Approved Document K</a>, the <a href="https://www.planningportal.co.uk/permission/common-projects/doors-and-windows/building-regulations" class="text-oak underline">Planning Portal</a> and <a href="https://www.gov.uk/government/publications/building-work-replacements-and-repairs-to-your-home/building-work-replacements-and-repairs-to-your-home" class="text-oak underline">GOV.UK</a>. The drawings show how the parts fit together and are not to scale.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Got a window that sticks, rattles or feels soft?"
+    text="Send a photo of the whole window, one of the bottom corners, and one of the sill. Rob can usually tell you from those whether it is one part or the whole thing."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about a timber window"
+    related={[
+      { name: 'Timber window repair', href: '/services/windows' },
+      { name: 'Sash window refurbishment, Pontefract', href: '/case-studies/dunster-windows' },
+      { name: 'Timber repair', href: '/services/timber-repair' },
+      { name: 'Parts of a door', href: '/guides/parts-of-a-door' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

@@ -44,7 +44,7 @@ You can see the start of it in the photo below. The paint at the base of the pos
   <figcaption>Before: cracked paint and soft timber where the post sits on the sill.</figcaption>
 </figure>
 
-This is where bay window frames nearly always go first. The bottom of the post is the lowest point of the timber, it sits on a surface that holds water, and it is cut across the grain. Any water that gets past the paint goes straight into the end grain and stays there, which is how [wet rot](/guides/wet-rot-vs-dry-rot) starts.
+This is where bay window frames nearly always go first. The bottom of the post is the lowest point of the timber, it sits on a surface that holds water, and it is cut across the grain. Any water that gets past the paint goes straight into the end grain and stays there, which is how [wet rot](/guides/wet-rot-vs-dry-rot) starts. The windows on each side have weak spots of their own, and our guide to the [parts of a window](/guides/parts-of-a-window) shows where.
 
 ## Why the old splice repairs failed
 

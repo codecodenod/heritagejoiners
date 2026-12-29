@@ -1,0 +1,51 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from svgd import *
+SASH=PAL['oak']; FR=PAL['softwood']; BEAD=PAL['painted']; MET=PAL['metal']; GL='#c3d8de'
+s=Svg(1800,1700,'Looking down through the side of a sash window, showing the weight box, the beads and both sashes')
+k=5.1; X=lambda x:500+x*k; Y=lambda y:1190-y*k      # y=0 is the inside edge of the pulley stile, outside is up
+P=lambda *q:[(X(x),Y(y)) for x,y in q]
+def R(x0,y0,x1,y1,c,n,lw=2.8): s.rect(X(x0),Y(y1),(x1-x0)*k,(y1-y0)*k,c,n,lw)
+# wall: brick outside, plaster inside, architrave over the joint
+R(-90,134,58,202,PAL['brick'],'brick'); R(-90,-6,-7,134,PAL['brick'],'brick'); s.ln((X(-90)+2,Y(134)),(X(-7)-2,Y(134)),5,PAL['brick'])
+for y in (28,64,100,168): s.ln((X(-90),Y(y)),(X(-7 if y<134 else 58),Y(y)),2.4,PAL['mortar'])
+for x,y0,y1 in ((-50,-6,28),(-30,64,100),(-50,28,64),(-50,100,134),(-20,134,168),(10,168,202)): s.ln((X(x),Y(y0)),(X(x),Y(y1)),2.4,PAL['mortar'])
+R(-90,-20,-4,-6,PAL['plaster'],'plaster')
+R(50,128,58,134,'#6d5f4c','mastic',2)
+# the box
+R(0,0,12,108,PAL['old_timber'],'back lining')
+R(0,108,110,128,FR,'outer lining'); R(0,-20,97,0,FR,'inner lining')
+R(72,0,97,108,PAL['new_timber'],'pulley stile')
+for x in (79,86,92): s.ln((X(x),Y(4)),(X(x),Y(104)),1.6,PAL['grain'])
+R(12,0,72,108,'#f3ead8','box',2.4)
+s.circ(X(41),Y(24),19*k,MET,'weight'); s.circ(X(41),Y(82),19*k,MET,'weight 2')
+for y in (24,82): s.circ(X(41),Y(y),4*k,'#fffaf0','weight',2)
+R(18,50,66,54,PAL['deck'],'parting slip',2.4)
+# beads
+s.poly(P((97,-22),(108,-22),(113,-20),(115,-15),(115,-1),(97,-1)),BEAD,'staff bead',2.8)
+R(89,50,110,59,BEAD,'parting bead')
+s.poly(P((-48,-20),(-48,-28),(-42,-34),(-30,-36),(16,-36),(22,-32),(24,-20)),BEAD,'architrave',2.8)
+# sashes, glass set in putty on the outside
+def sash(y,n):
+    s.poly(P((99,y),(139,y),(143,y+3),(144,y+8),(149,y+11),(149,y+25),(141,y+25),(141,y+45),(99,y+45)),SASH,n,2.8)
+    for x in (108,118,128): s.ln((X(x),Y(y+4)),(X(x+1),Y(y+41)),1.6,PAL['grain'])
+    e=X(214); s.poly([(X(142),Y(y+25)),(X(142),Y(y+29)),(e,Y(y+29)),(e-10,Y(y+27)),(e+8,Y(y+26)),(e,Y(y+25))],GL,n+' glass',2.4)
+    s.poly(P((141,y+29),(153,y+29),(141,y+43)),BEAD,n+' putty',2.4)
+    s.circ(X(103),Y(y+23),3.2*k,'#fffaf0',n+' cord',2.4)
+sash(2.5,'lower sash'); sash(61.5,'upper sash')
+s.text('Outside',1770,250,66,'end',PAL['heading']); s.text('Inside',1770,1440,66,'end',PAL['heading'])
+s.label('Brick',40,110,(X(-70),Y(185)),'brick')
+s.label('Back lining',215,110,(X(6),Y(66)),'back lining')
+s.label('Weight',550,110,(X(43),Y(90)),'weight 2')
+s.label('Outer lining',780,110,(X(80),Y(118)),'outer lining')
+s.label('Parting bead',1140,110,(X(104),Y(54.5)),'parting bead')
+s.label('Putty',1240,450,(X(144),Y(95)),'upper sash putty')
+s.label('Upper sash',1470,790,(X(131),Y(76)),'upper sash')
+s.label('Glass',1615,1110,(X(200),Y(29.5)),'lower sash glass')
+s.label('Lower sash',1360,1260,(X(135),Y(12)),'lower sash')
+s.label('Staff bead',1100,1520,(X(108),Y(-11)),'staff bead')
+s.label('Pulley stile',930,1650,(X(84),Y(12)),'pulley stile')
+s.label('Inner lining',400,1520,(X(30),Y(-10)),'inner lining')
+s.label('Parting slip',540,1650,(X(63.5),Y(52)),'parting slip')
+s.label('Architrave',40,1520,(X(-30),Y(-28)),'architrave')
+s.label('Plaster',40,1390,(X(-76),Y(-13)),'plaster')
+s.finish(out(__file__))

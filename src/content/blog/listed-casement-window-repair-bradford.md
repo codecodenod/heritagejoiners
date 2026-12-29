@@ -44,7 +44,7 @@ Worth being straight about one thing: the listing itself records that most of th
 
 ## What was actually wrong: the bottom rail
 
-Casement windows nearly all fail in the same place, and for the same reason.
+Casement windows nearly all fail in the same place, and for the same reason. (For what each part is called, see the labelled drawing in our guide to the [parts of a window](/guides/parts-of-a-window#parts-of-a-casement-window).)
 
 The bottom rail is the horizontal timber along the bottom of the opening casement, running between the two upright stiles. Rain runs down the glass and collects along it. It is the one part of the window that spends its life with water sitting on it.
 
