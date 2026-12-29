@@ -12,7 +12,8 @@ import { siteConfig } from '../../config/site';
 interface Props {
   eyebrow: string;
   title: string;
-  image: { src: string; alt: string; width: number; height: number };
+  /** `position: 'bottom'` crops a split photo from the top only, for a photo with a stray edge along the top */
+  image: { src: string; alt: string; width: number; height: number; position?: 'bottom' };
   layout?: 'cover' | 'split';
   trail?: Array<{ name: string; href: string }>;
   award?: boolean;
@@ -73,10 +74,10 @@ const { phone } = siteConfig;
       {layout === 'split' && (
         <div class="lg:col-span-5">
           <div class="relative max-w-md mx-auto lg:max-w-none">
-            <div class="hidden lg:block absolute -inset-4 border border-brass/30 rounded-2xl translate-x-5 translate-y-5" aria-hidden="true"></div>
+            <div class="hidden lg:block absolute -inset-4 border border-brass/30 rounded-4xl" aria-hidden="true"></div>
             <div class="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl">
               <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high"
-                   class="w-full h-full object-cover" />
+                   class:list={['w-full h-full object-cover', image.position === 'bottom' && 'object-bottom']} />
             </div>
           </div>
         </div>
