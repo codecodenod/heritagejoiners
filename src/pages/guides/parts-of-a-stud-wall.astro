@@ -1,0 +1,463 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs. The six diagrams were drawn for this page.
+const { url } = siteConfig;
+const title = "Parts of a Stud Wall Explained";
+const description = "The parts of a stud wall explained by a joiner, with labelled drawings of studs, noggins and plates, how to find a stud, where cables run and what it will hold.";
+const canonicalUrl = `${url}/guides/parts-of-a-stud-wall`;
+const heroImage = '/images/blog/stud-partition/stud-partition-wall-noggins-and-door-opening-doncaster.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the parts of a stud wall called?", answer: "The timber along the top is the head plate and the one along the floor is the sole plate. The uprights between them are studs, and the short pieces fixed across between the studs are noggins. Plasterboard goes on both sides." },
+  { question: "What is the wood between the studs called?", answer: "It is a noggin, sometimes spelled nogging. In Scotland it is a dwang. Noggins stop the studs twisting, stiffen the wall and give you something solid to fix to." },
+  { question: "How far apart are the studs in a stud wall?", answer: "Usually 400mm or 600mm, measured from the middle of one stud to the middle of the next. Both divide into a 1200mm plasterboard, so the joints land on timber. Older houses can be any spacing." },
+  { question: "What is the difference between a stud wall and a partition wall?", answer: "A partition is any wall that divides one room from another. A stud wall is one way of making it, with a frame and boards. A partition can also be brick or block." },
+  { question: "Can a stud wall be load bearing?", answer: "Yes. Plenty of older houses have timber stud walls that hold up floor joists, a wall above or part of the roof. Sounding hollow does not mean it is safe to take out." },
+  { question: "How do you find a stud without a stud finder?", answer: "Run a small magnet across the wall until it catches a screw or nail head, then look for more in a line above and below. That line is the stud. Measure 400mm or 600mm sideways to find the next one." },
+  { question: "Will a hollow wall fixing hold as much as a stud?", answer: "No. A hollow wall fixing can only be as strong as the plasterboard round it. It is fine for lighter things, if you stay under the weight on the packet. For anything heavy, find the timber." },
+  { question: "Should you put insulation in an internal stud wall?", answer: "It is worth it round a bedroom or a bathroom. Mineral wool cuts the noise and takes away the hollow sound. It has to go in before the second side is boarded, so decide early." },
+];
+
+const contents = [
+  { id: "stud-wall-parts-at-a-glance", text: "Stud wall parts at a glance" },
+  { id: "stud-wall-partition-or-solid-wall", text: "Stud wall, partition or solid wall?" },
+  { id: "stud-spacing-and-timber-sizes", text: "Stud spacing and timber sizes" },
+  { id: "what-noggins-do", text: "What noggins do" },
+  { id: "stud-wall-door-opening", text: "The parts of a stud wall door opening" },
+  { id: "whats-inside-a-stud-wall", text: "What is inside a stud wall: insulation, pipes and cables" },
+  { id: "how-to-find-a-stud", text: "How to find a stud in a wall" },
+  { id: "what-can-you-hang-on-a-stud-wall", text: "What can you hang on a stud wall?" },
+  { id: "is-a-stud-wall-load-bearing", text: "Is a stud wall load bearing?" },
+  { id: "soundproofing-and-building-regulations", text: "Sound and Building Regulations" },
+  { id: "common-stud-wall-problems", text: "Common stud wall problems" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "stud-wall-joiner-west-yorkshire", text: "Joiner for stud walls in Pontefract, Wakefield and West Yorkshire" },
+];
+
+const partRows = [
+  { part: "Head plate", job: "The length of timber along the top. Fixed up into the ceiling joists." },
+  { part: "Sole plate", job: "The length of timber along the floor. The studs stand on it. Also called a base rail or bottom plate." },
+  { part: "Stud", job: "The upright. The plasterboard is screwed to it." },
+  { part: "Noggin", job: "A short piece fixed across between two studs. It stops them twisting." },
+  { part: "Door stud", job: "The upright on each side of a doorway. Usually doubled." },
+  { part: "Door head", job: "The level piece over the doorway, between the door studs." },
+  { part: "Short stud", job: "Fills in between the door head and the head plate." },
+  { part: "Door lining", job: "The finished timber the door hangs on. It is as wide as the finished wall is thick." },
+  { part: "Insulation", job: "Usually mineral wool, fitted between the studs to cut down noise." },
+  { part: "Plasterboard", job: "The flat face of the wall. One or two layers on each side." },
+  { part: "Skim", job: "The thin coat of plaster over the boards." },
+  { part: "Skirting", job: "Covers the joint at the floor. Fixed to the studs and the sole plate." },
+  { part: "Floorboards", job: "What the sole plate is fixed to upstairs." },
+  { part: "Floor joist", job: "Carries the floor, and the weight of the wall on it." },
+  { part: "Ceiling joist", job: "What the head plate is fixed up to." },
+];
+
+const kindRows = [
+  { type: "Timber stud wall", knock: "Hollow, with a solid patch every 400mm to 600mm.", know: "A magnet only finds the screw heads, in lines up the wall." },
+  { type: "Metal stud wall", knock: "Hollow, and a bit tinny.", know: "A magnet pulls all the way up each stud. Common in flats, offices and newer houses." },
+  { type: "Lath and plaster", knock: "Hollow but dull. Often uneven.", know: "Thin strips of wood nailed across the studs, with plaster pushed through them. Found in older houses. The studs are often at odd spacings." },
+  { type: "Boards stuck to brick or block", knock: "Hollow in places, solid in others, with no pattern.", know: "The boards are held on by dabs of adhesive. There are no studs to find." },
+  { type: "Solid brick or block", knock: "Solid all over.", know: "A drill brings out red or grey dust, not white dust and then nothing." },
+];
+
+const hangRows = [
+  { item: "A small picture", fix: "A picture hook or a plasterboard fixing is enough." },
+  { item: "A mirror or a small shelf", fix: "A stud if you can line it up. If not, a hollow wall fixing rated for more than the weight." },
+  { item: "Curtain pole", fix: "The door head or window head often gives you timber. Check before you drill." },
+  { item: "Radiator", fix: "Timber behind the board. It is heavy when full, and people lean on it." },
+  { item: "TV on a bracket", fix: "Screws into the studs. An arm that pulls out is much harder on the fixings than a flat bracket." },
+  { item: "Kitchen wall units", fix: "Studs, noggins or a sheet of ply behind the board, all along the rail." },
+  { item: "Grab rail or banister rail", fix: "Solid timber at every fixing. Somebody will be trusting their weight to it." },
+];
+
+const faultRows = [
+  { sign: "The wall gives when you lean on it", cause: "Studs too thin, too far apart, or no noggins.", action: "It is hard to cure from outside. Taking the boards off one side and adding timber is the proper fix." },
+  { sign: "A straight crack up the wall", cause: "A board joint that is not fixed to a stud, or was never taped.", action: "If the board moves when you press beside the crack, it needs fixing back before it is filled." },
+  { sign: "A crack from the corner of a door", cause: "Movement round the opening, often from the door being slammed.", action: "Check whether the door studs are doubled and the lining is tight. Filler on its own will crack again." },
+  { sign: "Small round bumps or popped screws", cause: "The timber has dried and shrunk back from the board.", action: "Put a new screw beside each one, then fill. Do not just knock it back in." },
+  { sign: "The door has started to stick", cause: "The lining has moved, or the floor under the wall has dropped.", action: "Look at the gap round the door first." },
+  { sign: "You can hear everything through it", cause: "No insulation, thin boards, or gaps round the edge.", action: "Seal the gaps first. After that it means extra board, or opening it up." },
+  { sign: "A damp patch low down", cause: "A leaking pipe in the wall, or water getting in at the floor.", action: "Find the water before you touch the plaster. The sole plate is the first timber to rot." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-29"
+  />
+
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Timber stud wall frame in a Doncaster house with two rows of noggins, a framed doorway on the left and plasterboard on the far side', width: 1920, height: 1080 }}
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about a stud wall"
+  >
+    <p>The main parts of a stud wall are the head plate along the top, the sole plate along the floor, the studs standing between them, and the noggins fixed across between the studs. Plasterboard goes on both sides. This guide shows where each part goes and what it does, how to find a stud, where the cables are likely to be, and how to tell if a wall might be holding something up.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="stud-wall-parts-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Stud wall parts at a glance</h2>
+<p class="text-ink/70 mb-6">This is a timber stud wall with a doorway in it. The left-hand side is the bare frame. Moving right, it is insulated, boarded, skimmed and finished with skirting.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/parts-of-a-stud-wall/parts-of-a-stud-wall-labelled-diagram.svg" alt="Labelled diagram of the parts of a stud wall: ceiling joist, head plate, short stud, door head, insulation, plasterboard, skim, stud, noggin, door stud, sole plate, floor joist, door lining, floorboards and skirting" width="1800" height="1640" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A timber stud wall in layers, from bare frame to finished wall.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Stud wall parts and what they do">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {partRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="stud-wall-partition-or-solid-wall" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Stud wall, partition or solid wall?</h2>
+<p class="text-ink/70 mb-4">People use these words as if they mean the same thing. A <strong>partition</strong> is any wall that divides one room from another. A <strong>stud wall</strong> is one way of making it, with an upright frame and a board on each side. You will also hear the frame on its own called <strong>studwork</strong>.</p>
+<p class="text-ink/70 mb-6">Knock on the wall in a few places and listen. Then try a small magnet.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="How to tell what kind of wall you have">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Type of wall</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What a knock tells you</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good to know</th></tr></thead>
+    <tbody>
+      {kindRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.type}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.knock}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.know}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6 mb-4">An outside wall can fool you. Studwork is often built against the inside of a brick or stone wall to give a flat face for the boards. It sounds like a partition, but there is solid masonry behind it.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
+<figure>
+  <img src="/images/case-studies/counting-house/the-counting-house-kitchen-studwork-first-fix.webp" alt="New timber studwork built in front of old stone and brick walls at The Counting House, Pontefract" width="1100" height="619" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Studwork in front of old stone and brick at <a href="/case-studies/counting-house/beam-repair-and-restoration" class="text-oak underline">The Counting House in Pontefract</a>.</figcaption>
+</figure>
+<figure>
+  <img src="/images/case-studies/counting-house/the-counting-house-kitchen-studwork-plasterboarded.webp" alt="The same room at The Counting House with the studwork plasterboarded round the doorways" width="1100" height="619" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same room once it was boarded. Nothing tells you there is old stone behind it.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="stud-spacing-and-timber-sizes" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Stud spacing and timber sizes</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Studs are set out to <strong>centres</strong>. That means the distance from the middle of one stud to the middle of the next, not the gap between them.</p>
+<p class="text-ink/70 mb-4">The usual spacings are <strong>400mm</strong> and <strong>600mm</strong>. They are not picked at random. A standard sheet of plasterboard is 1200mm wide, and both of them divide into it. So the edge of every board lands on the middle of a stud, with timber behind it to screw into.</p>
+<p class="text-ink/70 mb-2">How far apart they can go depends on the board. The <a href="https://www.labcwarranty.co.uk/hubfs/Technical%20Manual%20V11%20-%20Thumbnails/Technical%20Manual%20V11%20-%20Section%20PDF%20Downloads/Section%207%20Internal%20Walls.pdf" class="text-oak underline">LABC Warranty technical manual</a>, which is written for new homes, sets these limits:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>9.5mm plasterboard: studs no more than 450mm apart</li>
+  <li>12.5mm plasterboard: studs no more than 600mm apart</li>
+  <li>studs at least 63mm x 38mm for a partition up to 2.4m high, if it is not holding anything up</li>
+  <li>studs 89mm deep for a partition up to 3m high</li>
+  <li>studs at least 75mm x 38mm if the wall is load bearing, and a design by an engineer</li>
+</ul>
+<p class="text-ink/70 mb-4">Those are limits, not targets. Closer studs and deeper timber make a stiffer wall. The same manual suggests a stud 44mm wide, because two boards have to share it at every joint and there is not much room for the screws.</p>
+<p class="text-ink/70">The spacing starts from one end and never changes, so the last gap is often a narrow one. That catches people out when they are looking for a stud near a corner.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/stud-partition/400mm-centres-marked-on-stud-wall-base-rail-doncaster.webp" alt="400mm stud centres marked on the sole plate of a stud partition wall in Doncaster" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">400mm centres marked on the sole plate, from <a href="/blog/how-to-build-a-stud-partition-wall" class="text-oak underline">a stud wall we built in Doncaster</a>.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-stud-wall/stud-spacing-and-plasterboard-joints-diagram.svg" alt="Diagram looking down on three stud walls. With studs at 400mm and at 600mm centres the joint between two 1200mm boards lands on a stud. When the frame is set out wrong there is nothing behind the joint" width="1800" height="1560" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Looking down on the wall from above. Red shows a joint with no timber behind it, which will crack.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="what-noggins-do" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What noggins do</h2>
+<p class="text-ink/70 mb-4">A noggin is a short piece of timber fixed tight between two studs. It looks like the least important part of the frame. Leave it out and you can feel the difference.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>It stops the studs twisting and bowing as the timber dries.</li>
+  <li>It ties the frame together, so a knock is shared between several studs.</li>
+  <li>It backs up a board joint that runs across the wall.</li>
+  <li>It gives you solid timber to fix to, at a height you know.</li>
+</ul>
+<p class="text-ink/70 mb-4">A stud wall should not feel weak or springy. The <a href="https://www.labcwarranty.co.uk/hubfs/Technical%20Manual%20V11%20-%20Thumbnails/Technical%20Manual%20V11%20-%20Section%20PDF%20Downloads/Section%207%20Internal%20Walls.pdf" class="text-oak underline">LABC Warranty manual</a> asks for noggins at mid height when full-height boards are used. On the wall in the photo we fitted two rows and kept them in straight lines, so anybody fixing to it later knows where the timber is.</p>
+<p class="text-ink/70 mb-4">If you know where a radiator, a basin or a TV is going, that is the time to put extra noggins in. Ten minutes with the wall open saves a lot of trouble once it is boarded. A photo of the bare frame with a tape measure in it is worth keeping too.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What is under the wall matters as well</h3>
+<p class="text-ink/70">A partition needs something to stand on. Across the joists is no trouble, because the weight is shared between all of them. If the wall runs the same way as the joists, it should sit over a doubled joist, or on noggins fixed between two. Otherwise the floor sags under it and the wall goes with it. The guide to the <a href="/guides/parts-of-a-wooden-floor" class="text-oak underline">parts of a wooden floor</a> shows how joists are doubled. On a concrete ground floor, the sole plate should sit on a strip of damp-proof course.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/stud-partition/stud-partition-wall-frame-with-double-door-studs-doncaster.webp" alt="Timber stud wall frame in Doncaster with two straight rows of noggins, doubled studs beside the doorway and short studs over the door head" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Two rows of noggins, and a doubled stud beside the doorway on the left. You can see the short studs over the door head as well.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="stud-wall-door-opening" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">The parts of a stud wall door opening</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">A doorway is the weakest place in a stud wall. The frame has a hole in it, and the door keeps pulling and banging on what is left. So there is more timber here than anywhere else.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>The <strong>door studs</strong> are the uprights each side of the opening. A <strong>second stud</strong> is fixed to the back of each one.</li>
+  <li>The <strong>door head</strong> goes across the top, between the door studs.</li>
+  <li><strong>Short studs</strong> carry on up from the head to the head plate, so the boards over the door have something to fix to.</li>
+  <li>The <strong>door lining</strong> is not part of the frame. It is packed out inside the opening until it is dead upright, then fixed.</li>
+</ul>
+<p class="text-ink/70 mb-4">The sole plate stops at the doorway. Rob runs the door stud right down to the floor and butts the sole plate into the side of it, instead of standing the stud on top. The second stud sits on the plate. The two are fixed together, so the joint overlaps and the door stud can be fixed straight into the floor.</p>
+<p class="text-ink/70">The opening is made bigger than the door, to leave room for the lining and the packers. Our <a href="/guides/standard-door-sizes" class="text-oak underline">standard door sizes guide</a> covers measuring up, and <a href="/guides/parts-of-a-door" class="text-oak underline">parts of a door</a> shows what is hidden behind the architrave.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/stud-partition/full-length-stud-overlapping-base-rail-doncaster.webp" alt="Close-up of a door stud running down to the floorboards, with a second stud beside it standing on the sole plate" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The real joint. The door stud on the left goes down to the floor. The second one stands on the sole plate.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-stud-wall/stud-wall-door-opening-diagram.svg" alt="Labelled diagram of a doorway in a stud wall, showing the short stud, door head, lining, packer, sole plate and full-height door stud, with a close-up of the door stud, second stud and sole plate at the floor" width="1800" height="1690" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The timbers round a doorway, and how the door stud meets the sole plate.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="whats-inside-a-stud-wall" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is inside a stud wall: insulation, pipes and cables</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">The space between the boards is rarely empty. Before you drill, think about what might be in there.</p>
+<p class="text-ink/70 mb-4"><strong>Insulation</strong> in an inside wall is there for noise. It is usually mineral wool, cut to fit between the studs without big gaps.</p>
+<p class="text-ink/70 mb-4"><strong>Pipes</strong> can run up, down or across, and there is no rule you can rely on to tell you where. Be careful above and below radiators, basins, toilets and showers, and on the other side of a bathroom or kitchen wall.</p>
+<p class="text-ink/70 mb-2"><strong>Cables</strong> are easier to predict. The <a href="https://electrical.theiet.org/media/1445/cables-in-walls.pdf" class="text-oak underline">IET</a>, which publishes the wiring rules, explains that a cable less than 50mm deep in a wall should run in one of these places, unless it has other protection:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>within 150mm of the ceiling</li>
+  <li>within 150mm of a corner where two walls meet</li>
+  <li>straight up, down or across from a socket, switch or other fitting</li>
+</ul>
+<p class="text-ink/70 mb-4">On a wall 100mm thick or less, a fitting on one side can count for the other side too. So look in the next room before you drill. There may be a socket back to back with the place you have picked.</p>
+<p class="text-ink/70">Those are rules for the electrician. They tell you where a cable ought to be, not where somebody put one years ago. Use a detector as well, and if you are not sure, turn the power off first.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/blog/stud-partition/rockwool-insulation-in-stud-partition-wall-doncaster.webp" alt="Mineral wool fitted between the studs of a timber partition wall in Doncaster before the second side is boarded" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Mineral wool between the studs, with one side boarded and the other still open.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-stud-wall/cable-zones-in-a-stud-wall-diagram.svg" alt="Diagram of a wall with a switch and a socket. Shaded bands show where to expect cables: within 150mm of the ceiling, within 150mm of each corner, and straight up, down and across from the switch and the socket" width="1800" height="1500" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Where cables should be. Old or badly done wiring may be anywhere.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="how-to-find-a-stud" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to find a stud in a wall</h2>
+<p class="text-ink/70 mb-4">You can find most studs without buying anything. A cheap detector helps, but check what it tells you, because pipes and foil-backed boards can confuse it.</p>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li><strong>Start at a doorway or a corner.</strong> There is always timber at both.</li>
+  <li><strong>Run a small magnet over the wall.</strong> When it catches, it has found a screw or nail head.</li>
+  <li><strong>Look for a line.</strong> More catches straight above and below mean you are on a stud.</li>
+  <li><strong>Measure sideways.</strong> Try 400mm first, then 600mm, and use the magnet again.</li>
+  <li><strong>Check for cables and pipes</strong> before you make any hole.</li>
+  <li><strong>Prove it.</strong> Push a thin bradawl in where the hole will be hidden. Timber grips it. If it drops through, you are between studs.</li>
+</ol>
+<p class="text-ink/70 mb-4">Then find both edges and mark the middle. A stud is only about 38mm to 45mm wide, and a screw that catches the edge will split it or miss.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Other clues</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Shine a torch along the wall from one side. Filled screw heads often show as faint dimples in a straight line.</li>
+  <li>Skirting is nailed or screwed to the studs. The filled holes along it line up with them.</li>
+  <li>A knock changes from hollow to solid as you cross a stud. It is a rough guide only.</li>
+  <li>Some socket boxes are fixed to the side of a stud. Newer ones often just clip to the board, so do not count on it.</li>
+  <li>In a loft, you can sometimes see the head plate and the tops of the studs from above.</li>
+</ul>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">When there is no pattern</h3>
+<p class="text-ink/70">In an old lath and plaster wall the nails are everywhere, because every strip of lath is nailed to every stud. The studs may be hand sawn and unevenly spaced too. Look for the places where the nails stack up in a column, then test with a bradawl. If the plaster is loose or bulging, leave it alone and get it looked at.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="what-can-you-hang-on-a-stud-wall" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What can you hang on a stud wall?</h2>
+<p class="text-ink/70 mb-6">More than people think, as long as the screws go into timber. Plasterboard on its own is only chalky plaster between two sheets of paper.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/parts-of-a-stud-wall/fixing-to-a-stud-wall-diagram.svg" alt="Three brackets on a stud wall seen from the side: one screwed into the stud for heavy things, one on hollow wall fixings that spread behind the board for light things, and one on plain screws that has pulled out of the board" width="1800" height="1215" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Red shows a plain screw pulling out of the board.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="What to fix to when hanging things on a stud wall">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you are hanging</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to fix it to</th></tr></thead>
+    <tbody>
+      {hangRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.item}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.fix}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+<p class="text-ink/70 mt-8 mb-4">If the studs are in the wrong place, you still have choices. Screw a length of timber or ply across two or more studs and fix to that. Or open the board up, put a noggin in and patch it. On a new wall, do it before the boards go on.</p>
+<p class="text-ink/70">Hollow wall fixings all have a weight on the packet. That figure assumes a sound board of the right thickness and a steady load, so leave plenty in hand.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="is-a-stud-wall-load-bearing" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Is a stud wall load bearing?</h2>
+<p class="text-ink/70 mb-4">Some are and some are not. A lot of people think a wall that sounds hollow must be safe to take out. It is not true, and it is an expensive thing to get wrong.</p>
+<p class="text-ink/70 mb-2">The <a href="https://www.planningportal.co.uk/permission/common-projects/internal-walls/building-regulations-load-bearing-walls/" class="text-oak underline">Planning Portal</a> says a load-bearing wall commonly supports one or more of these:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>the roof, through the ceiling joists</li>
+  <li>a wall above it</li>
+  <li>the floor joists</li>
+</ul>
+<p class="text-ink/70 mb-2">Things that should make you stop and ask:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>there is a wall directly above it upstairs</li>
+  <li>the floorboards above run the same way as the wall, which means the joists cross over it</li>
+  <li>joists stop or overlap on top of it</li>
+  <li>it is near the middle of the house and lines up with a wall on the floor below</li>
+  <li>a loft conversion has gone in above it</li>
+</ul>
+<p class="text-ink/70 mb-4">None of these proves it either way. Houses get altered, and a wall that was built as a divider can end up carrying a floor that has sagged on to it.</p>
+<p class="text-ink/70">A structural engineer or a surveyor can tell you for certain, and an engineer can design the beam if one is needed. Taking out an internal wall normally <a href="https://www.planningportal.co.uk/permission/common-projects/internal-walls/what-building-regulations-apply-to-internal-walls" class="text-oak underline">comes under the Building Regulations</a> too. Do not cut a single stud until you have the answer.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/parts-of-a-stud-wall/is-a-stud-wall-load-bearing-diagram.svg" alt="Two houses cut through. In the first the floor joists meet on top of the stud wall and there is a wall above it, so it is often holding weight. In the second the joists run alongside the wall and there is no wall above, so it is often just a divider" width="1800" height="1330" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Two walls that sound the same when you knock on them.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h2 id="soundproofing-and-building-regulations" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Sound and Building Regulations</h2>
+<p class="text-ink/70 mb-4">The <a href="https://www.planningportal.co.uk/permission/common-projects/internal-walls/what-building-regulations-apply-to-internal-walls" class="text-oak underline">Planning Portal</a> says the Building Regulations will normally apply when you put up a new internal wall, take one out or cut an opening in one. What you have to do depends on the room. It can cover sound, fire, ventilation and electrics.</p>
+<p class="text-ink/70 mb-4">For sound in England, <a href="https://assets.publishing.service.gov.uk/media/5a809c4fe5274a2e87dbacb9/ADE_LOCKED.pdf" class="text-oak underline">Approved Document E</a> asks for at least 40 decibels between a bedroom, or a room with a toilet in it, and the rooms next to it. It does not ask for that where the wall has a door in it, or between an en-suite and its own bedroom.</p>
+<p class="text-ink/70 mb-2">One way it gives of getting there with a timber frame is:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>one layer of plasterboard on each side, weighing at least 10kg per square metre</li>
+  <li>the boards at least 75mm apart</li>
+  <li>at least 25mm of mineral wool in between</li>
+  <li>every joint sealed</li>
+</ul>
+<p class="text-ink/70">Check the weight before you buy. <a href="https://www.lancaster.gov.uk/assets/attach/1349/Leaflet-10-Part-E-Resistance-to-the-passage-of-sound.pdf" class="text-oak underline">Lancaster City Council</a> points out that ordinary 12.5mm board is only about 8.5kg per square metre, so you need a denser board or two layers of the ordinary one.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What makes the most difference to noise</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Gaps.</strong> Sound comes through a gap under the sole plate or round a socket far more easily than through the board.</li>
+  <li><strong>Weight.</strong> Heavier board, or a second layer, stops more.</li>
+  <li><strong>Something soft in the middle.</strong> Wool takes away the drum effect.</li>
+  <li><strong>The door.</strong> A light hollow door undoes a lot of good work in the wall beside it.</li>
+</ul>
+<p class="text-ink/70 mb-4">Better boards and wool will quieten a room. They will not make it silent, and we would not tell you they will.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Fire</h3>
+<p class="text-ink/70">A wall beside a staircase, or round a loft conversion, may have to hold back a fire for a set time. That changes the boards, the fixings and how pipes and sockets go through it. Our guide to <a href="/guides/loft-conversion-building-regulations" class="text-oak underline">loft conversion Building Regulations</a> explains where that comes in. Get the build-up for your own job confirmed with Building Control before the boards go on.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="common-stud-wall-problems" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common stud wall problems</h2>
+<p class="text-ink/70 mb-6">Most of these go back to the frame, so filling and painting only hides them for a while.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Common stud wall problems">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you notice</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Likely cause</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">If the timber at the bottom has gone soft, our guide to <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot and dry rot</a> will help you tell what you are looking at. If a door is the trouble, <a href="/guides/parts-of-a-door" class="text-oak underline">parts of a door</a> shows how to read the gap round it.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="stud-wall-joiner-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joiner for stud walls in Pontefract, Wakefield and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. He builds and alters stud walls for homeowners and for builders, from splitting a room to framing out an old stone wall.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. Stud walls are part of our <a href="/services/first-fix-carpentry" class="text-oak underline">first fix carpentry</a>, and we can come back after the plasterer for the <a href="/services/second-fix-carpentry" class="text-oak underline">second fix</a>. To see one go up from start to finish, read <a href="/blog/how-to-build-a-stud-partition-wall" class="text-oak underline">how to build a stud partition wall</a>.</p>
+<p class="text-ink/70">The photos and drawings in this guide are our own. Stud sizes and spacings were checked against the <a href="https://www.labcwarranty.co.uk/hubfs/Technical%20Manual%20V11%20-%20Thumbnails/Technical%20Manual%20V11%20-%20Section%20PDF%20Downloads/Section%207%20Internal%20Walls.pdf" class="text-oak underline">LABC Warranty technical manual</a>, cable positions against the <a href="https://electrical.theiet.org/media/1445/cables-in-walls.pdf" class="text-oak underline">IET</a>, sound against <a href="https://assets.publishing.service.gov.uk/media/5a809c4fe5274a2e87dbacb9/ADE_LOCKED.pdf" class="text-oak underline">Approved Document E</a> and <a href="https://www.lancaster.gov.uk/assets/attach/1349/Leaflet-10-Part-E-Resistance-to-the-passage-of-sound.pdf" class="text-oak underline">Lancaster City Council</a>, and the rules on walls against the <a href="https://www.planningportal.co.uk/permission/common-projects/internal-walls/what-building-regulations-apply-to-internal-walls" class="text-oak underline">Planning Portal</a>. They are general guidance. The specification for your own wall should be confirmed before work starts. The drawings show how the parts fit together and are not to scale.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Want a stud wall putting up, moving or making stronger?"
+    text="Send a photo of the whole room, one of the ceiling and one of the floor where the wall is or will be. Tell Rob what is above it and what you want to hang on it."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about a stud wall"
+    related={[
+      { name: 'First fix carpentry', href: '/services/first-fix-carpentry' },
+      { name: 'How to build a stud partition wall', href: '/blog/how-to-build-a-stud-partition-wall' },
+      { name: 'Parts of a wooden floor', href: '/guides/parts-of-a-wooden-floor' },
+      { name: 'Parts of a door', href: '/guides/parts-of-a-door' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

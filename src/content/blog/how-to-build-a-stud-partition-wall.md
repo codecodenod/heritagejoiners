@@ -16,7 +16,7 @@ We recently built a new timber stud partition wall at a property in Doncaster, w
 
 A stud wall looks straightforward, and that's exactly why so many get built badly. The truth is the setting out decides how the whole job goes. The wall has to be straight, plumb and square, and every plasterboard joint needs to land on solid timber. Get that right at the start and everything after it falls into place.
 
-Here's the process we use, from marking out the original room through to hanging the finished door.
+Here's the process we use, from marking out the original room through to hanging the finished door. If any of the names are new to you, our guide to the [parts of a stud wall](/guides/parts-of-a-stud-wall) has a labelled drawing of each one.
 
 ## 1. Planning the position of the new wall
 

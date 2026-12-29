@@ -10,7 +10,7 @@ If you've had building work quoted, you've probably seen the job split into "fir
 
 ## First fix vs second fix
 
-First fix is the carpentry that happens before the plasterer — floor joists, stud partitions, door linings, noggins, anything that gets covered up. Second fix is everything that goes on *after* the walls are plastered and decorated: the work that's on show.
+First fix is the carpentry that happens before the plasterer — floor joists, [stud partitions](/guides/parts-of-a-stud-wall), door linings, noggins, anything that gets covered up. Second fix is everything that goes on *after* the walls are plastered and decorated: the work that's on show.
 
 ## What second fix carpentry covers
 
