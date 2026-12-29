@@ -173,8 +173,8 @@ With the insulation in, the second side was boarded and made ready for finishing
 The result: a straight, rigid partition wall and a properly defined en-suite, without unnecessary disruption to the rest of the room.
 
 <figure>
-  <img src="/images/blog/stud-partition/finished-internal-door-in-stud-partition-wall-doncaster.webp" alt="New internal door hung in the finished stud partition wall in Doncaster" width="1920" height="1080" loading="lazy" />
-  <figcaption>The new door hung and finished in the Doncaster partition wall, ready for jointing, skimming and decoration.</figcaption>
+  <img src="/images/blog/stud-partition/finished-internal-door-in-stud-partition-wall-doncaster.webp" alt="Doorway in the plasterboarded partition wall in Doncaster, with the new door hung on the right and standing open into the room beyond" width="1920" height="1080" loading="lazy" />
+  <figcaption>The same wall from the other side. The new door is hung on the right and standing open, so you only see its edge. The boards are ready for jointing and skimming.</figcaption>
 </figure>
 
 ## Key points when building a stud partition wall
