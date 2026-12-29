@@ -9,7 +9,7 @@ const { phone, url } = siteConfig;
 
 const breadcrumbs = [{ name: 'Outdoor & Landscape Carpentry', url: `${url}/services/outdoor-carpentry` }];
 const schemaProps = {
-  description: 'Wooden garden gates, fence installation, decking, pergolas, and outdoor carpentry across Pontefract, Wakefield, and West Yorkshire.',
+  description: 'Wooden garden gates, side gates and driveway gates, fence fitting and repairs, decking, pergolas and outdoor carpentry across Pontefract, Wakefield and West Yorkshire.',
   url: `${url}/services/outdoor-carpentry`,
   priceRange: '££',
 };
@@ -18,63 +18,85 @@ const faqItems = [
   {
     question: 'How much does decking cost?',
     answer:
-      'Wooden garden gates supplied and fitted, fence fitting, and decking installation can range from a simple replacement to a bigger garden timber project.',
+      'It depends on the size, how high the deck sits off the ground, and what is there now. Clearing the ground, steps, handrails and taking away an old deck all add to it, so the boards are only part of the job. Send photos and rough sizes and Rob will give you an honest first view.',
   },
   {
-    question: 'What details help Rob narrow the scope?',
+    question: 'Do you supply wooden garden gates as well as fit them?',
     answer:
-      'Rob can usually narrow the likely scope quickly from a few site photos and approximate sizes.',
+      'Yes. Rob makes the gate to suit the opening, supplies the hinges and the latch or bolt, and hangs it. If a post needs changing, that can be done at the same time.',
   },
   {
-    question: 'When do ground conditions matter?',
+    question: 'Can you replace a rotten gate post or fence post?',
     answer:
-      'For anything structural or load-bearing outside, ground conditions and fixing details are part of the conversation early.',
+      'Yes. The old post and its concrete come out, and the new one goes in upright and is left to set before anything is hung on it. If there are flagstones round it, they can be lifted and put back afterwards.',
+  },
+  {
+    question: 'Can a fence be repaired instead of replaced?',
+    answer:
+      'Often, yes. One rotten post, a broken rail or a few missing boards can be put right without touching the rest. If most of the posts are soft at ground level, you are better off with a new fence than paying to mend it every winter.',
+  },
+  {
+    question: 'Do I need planning permission for a fence or a gate?',
+    answer:
+      'Not usually. In England you can normally go up to 2 metres high, or 1 metre next to a road used by vehicles. Listed buildings are different, and some estates have their own rules, so check with the council if you are not sure.',
+  },
+  {
+    question: 'Does pressure-treated timber still rot?',
+    answer:
+      'In the end, yes, but it takes far longer. Any end that is cut needs treating again, and timber that sits in soil or never dries out will go first. Keep leaves and soil away from the bottom of a gate or fence and it will last a lot longer.',
+  },
+  {
+    question: 'Do you take on small outdoor jobs?',
+    answer:
+      'Yes. A gate that has dropped, a latch that will not catch or a broken fence rail is worth a message. Send a photo of the whole thing and one close up.',
   },
 ];
 
 const outdoorServices = [
-  'Wooden garden gates and wooden gates supplied and fitted',
-  'Fence fitting, fence installation, and fence repairs',
-  'Decking installer and decking repairs',
-  'Pergola builder and garden screening',
-  'Trellis, sheds, and timber outbuildings',
-  'Summer houses, planters, and raised beds',
-  'External timber cladding and timber details',
-  'Timber carports and garden structures',
+  { title: 'Garden and side gates', text: 'Made to the size of your opening, braced the right way and hung on something solid.' },
+  { title: 'Driveway gates', text: 'Timber gates for wider openings, on their own or in pairs, with posts and hinges to suit the weight.' },
+  { title: 'Fencing', text: 'New boarded and panel fences, and repairs to broken posts, rails and boards.' },
+  { title: 'Decking', text: 'New timber decks, and repairs where the boards or the frame underneath have gone.' },
+  { title: 'Pergolas and screening', text: 'Pergolas, trellis and slatted screens, for shade, for privacy or to hide the bins.' },
+  { title: 'Sheds and summerhouses', text: 'Timber outbuildings put up or repaired, including doors, windows and rotten boards.' },
+  { title: 'Timber cladding', text: 'Boards fixed over treated battens on garages, outbuildings and house walls.' },
+  { title: 'Planters and carports', text: 'Raised beds, planters, timber carports and other garden structures.' },
 ];
+
+const heroImage = '/images/services/outdoor-carpentry/arched-wooden-garden-gate-pontefract.webp';
 ---
 
 <ServiceLayout
-  title="Outdoor Carpentry in Pontefract & Wakefield"
-  description="Wooden garden gates, fence installation, decking, pergolas, and outdoor carpentry across Pontefract, Wakefield and West Yorkshire."
+  title="Wooden Garden Gates & Fencing in Pontefract & Wakefield"
+  description="Wooden garden gates made to measure and fitted in Pontefract, Wakefield and West Yorkshire, plus fence fitting and repairs, decking, pergolas and cladding."
   serviceName="Outdoor & Landscape Carpentry"
   breadcrumbs={breadcrumbs}
   schemaProps={schemaProps}
-  ogImage="/images/services/outdoor-carpentry/outdoor-carpentry-and-joinery-yorkshire.webp"
+  ogImage={heroImage}
 >
   <FAQPageSchema slot="schema" faqs={faqItems} />
 
   <!-- Hero: same pattern as the doors page. -->
   <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
-      src="/images/services/outdoor-carpentry/outdoor-carpentry-and-joinery-yorkshire.webp"
-      alt="Timber fencing and screening enclosing a landscaped garden"
+      src={heroImage}
+      alt="Arched wooden garden gate standing open beside a brick house in Pontefract, with the ledges and braces on the back showing"
       width="1600"
-      height="900"
+      height="1067"
       fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
+      class="absolute inset-0 w-full h-full object-cover object-[100%_15%]"
     />
     <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
     <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Outdoor timber work</p>
+          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Gates, fencing and outdoor carpentry</p>
           <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Wooden Garden Gates in Pontefract, Wakefield &amp; West Yorkshire</h1>
           <p class="text-lg text-bone/85 leading-relaxed mb-8">
-            Rob builds and fits wooden garden gates, fencing, decking, pergolas, and other outdoor timber work across West Yorkshire. Outdoor carpentry still needs proper setting out, sound fixing, and weather-aware detailing, especially where gates, posts, decking, or cladding have to take real use.
+            We make wooden garden gates to fit the opening and hang them on posts or walls that will hold them. We also fit and repair fences, decking, pergolas and cladding. The work is done by a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience.
           </p>
           <div class="flex flex-wrap gap-4">
-            <WhatsAppCTA />
+            <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a gate or some outdoor work" />
             <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
           </div>
       </div>
@@ -83,10 +105,13 @@ const outdoorServices = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Wooden garden gates, fencing and decking</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Gates, fencing, decking and garden carpentry</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {outdoorServices.map((item) => (
-          <div class="p-4 bg-paper rounded-lg border border-ink/10 text-ink/80">{item}</div>
+          <div class="p-4 bg-paper rounded-lg border border-ink/10">
+            <h3 class="font-display text-lg text-ink mb-1">{item.title}</h3>
+            <p class="text-ink/70">{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -95,32 +120,267 @@ const outdoorServices = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Wooden gates and timber cladding outdoors</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Wooden garden gates, made to fit</h2>
         <p class="text-ink/70 mb-3">
-          Heritage Joiners stays on the timber side of outdoor work: timber gates, timber screening, timber decking, pergolas, and <a href="/services/cladding-panelling" class="text-oak underline">external timber cladding</a> details. It is the same practical timber skill, just exposed to weather and ground conditions.
+          Gate openings are awkward. The wall leans, the ground rises, and the posts are never quite the same distance apart at the top and the bottom. So we measure the opening first and make the gate to suit it.
         </p>
         <p class="text-ink/70 mb-3">
-          Rob looks at post positions, gate swing, drainage, fixings, access, and how the timber will move outside before deciding the best way to build it.
+          This arched gate in Pontefract is made from 4x1 pressure-treated boards on three ledges, with two braces. The concrete post it shuts against was leaning. Rob planed the back of the timber fixed to it, so the gate closes against a face that is upright.
         </p>
         <p class="text-ink/70">
-          A traditional <a href="/blog/bespoke-ledged-and-braced-garden-gate" class="text-oak underline">ledged and braced garden gate</a> uses horizontal ledges and diagonal bracing to resist sagging. See how a bespoke arched garden gate was built from 4x1 treated timber.
-         A <a href="/blog/made-to-measure-side-gate-knottingley" class="text-oak underline">made-to-measure side gate in Knottingley</a> shows the stronger version, with stiles and a top rail framing the boarding and the boards fixed over the face of the frame. Our guide to the <a href="/guides/parts-of-a-wooden-gate" class="text-oak underline">parts of a wooden gate</a> compares the ways of building one, with drawings.</p>
+          You can see <a href="/blog/bespoke-ledged-and-braced-garden-gate" class="text-oak underline">how the arched garden gate was made</a> from start to finish. If you are still working out what you need, our guide to the <a href="/guides/parts-of-a-wooden-gate" class="text-oak underline">parts of a wooden gate</a> has drawings of the three ways to build one.
+        </p>
       </div>
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Fence fitting and decking installation</h2>
-        <p class="text-ink/70 mb-3">
-          Some projects are straightforward garden gate fitting work. Others grow into decking, pergolas, cladding, or a small timber outbuilding that needs proper set-out and a sensible fixing plan.
-        </p>
-        <p class="text-ink/70">
-          If you are comparing decking cost or deck replacement cost, access, groundwork, support spacing, and existing levels usually matter as much as the timber itself.
-        </p>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/blog/garden-gate/made-to-measure-wooden-garden-gate-fitted.webp"
+            alt="Arched wooden garden gate made to measure and hung beside a brick house in Pontefract, with black T hinges"
+            width="1080"
+            height="1920"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
       </div>
     </div>
   </section>
 
   <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Side gates for narrow passages</h2>
+        <p class="text-ink/70 mb-3">
+          A side gate gets used every day, usually with a bin in the other hand. It has to swing freely, shut first time and stay where it is in the wind.
+        </p>
+        <p class="text-ink/70 mb-3">
+          This one in Knottingley went into an 870mm gap between a house wall and a concrete fence post. There is rarely room to dig a post into a passage like that, so the gate hangs on a timber upright screwed to the wall. The screws go into the centre of the bricks, not the mortar, because they are carrying the whole gate.
+        </p>
+        <p class="text-ink/70 mb-3">
+          It has a frame round the back, so the hinges and the padlock bolt are fixed into solid timber and not into the edge of a board.
+        </p>
+        <p class="text-ink/70">
+          The full job is written up in <a href="/blog/made-to-measure-side-gate-knottingley" class="text-oak underline">made-to-measure side gate in Knottingley</a>.
+        </p>
+      </div>
+      <div>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/blog/made-to-measure-side-gate-knottingley/side-gate-frame-ledges-and-brace-knottingley.webp"
+            alt="Back of a timber side gate in Knottingley with a frame, three ledges, a brace, T hinges and a padlock bolt"
+            width="1080"
+            height="1920"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Timber driveway gates</h2>
+        <p class="text-ink/70 mb-3">
+          A driveway gate is a bigger job than a garden gate. It is wider and heavier, and all of that weight hangs on the posts. Before anything is made, Rob looks at:
+        </p>
+        <ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+          <li>the width, and whether one gate or a pair would suit it</li>
+          <li>the slope of the drive, because the gate has to clear it as it opens</li>
+          <li>which way it opens, because a gate on to a street must not swing out over the pavement</li>
+          <li>what the posts will be fixed into, and how deep they can go</li>
+        </ul>
+        <p class="text-ink/70 mb-3">
+          The photo is the back of the oak-framed gate Rob made for the yard at <a href="/case-studies/counting-house" class="text-oak underline">The Counting House in Pontefract</a>. It is not a driveway gate, but a heavy gate should be built the same way, with a solid frame, proper braces and long strap hinges on a thick post.
+        </p>
+        <p class="text-ink/70">
+          Our gate guide covers <a href="/guides/parts-of-a-wooden-gate#gate-posts" class="text-oak underline">gate posts</a> and <a href="/guides/parts-of-a-wooden-gate#gate-height-and-planning" class="text-oak underline">how high a gate can be</a>.
+        </p>
+      </div>
+      <div>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/case-studies/counting-house/the-counting-house-oak-framed-braced-gate-back.webp"
+            alt="Back of an oak-framed gate with crossed braces and three long black strap hinges at The Counting House, Pontefract"
+            width="563"
+            height="1000"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Fence fitting and fence repairs</h2>
+        <p class="text-ink/70 mb-3">
+          When a fence goes over in the wind, look at the posts. They rot at ground level, where the soil keeps them wet, and then one bad night finishes them off. If the boards or panels are still sound, the posts can often be changed and the rest put back.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Panels are quick to fit, but they come in set widths. A boarded fence is built where it stands, so it can follow a slope and finish tight against a wall. The one in the photo runs down the yard at The Counting House, with the gate set into it.
+        </p>
+        <p class="text-ink/70">
+          In England you can normally put up a fence to 2 metres without planning permission, or 1 metre next to a road used by vehicles. The <a href="https://www.planningportal.co.uk/permission/common-projects/fences-gates-and-garden-walls/planning-permission" class="text-oak underline">Planning Portal</a> explains the exceptions. Listed buildings are the main one.
+        </p>
+      </div>
+      <div>
+        <figure>
+          <img
+            src="/images/services/outdoor-carpentry/oak-framed-gate-and-timber-fence-pontefract.webp"
+            alt="Boarded timber fence with an oak-framed gate set into it, running along sloping ground beside the timber-framed Counting House in Pontefract"
+            width="1600"
+            height="900"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">The boarded fence at The Counting House, with the oak-framed gate set into it.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Timber decking and deck repairs</h2>
+        <p class="text-ink/70 mb-3">
+          Decking goes wrong from underneath. If the frame sits on soil, or the water has nowhere to go, it rots where you cannot see it. So the ground is sorted out first, then the frame, and the boards go on last.
+        </p>
+        <p class="text-ink/70 mb-3">
+          If your deck feels soft, lift a board before you buy new ones. When the frame is sound, new boards may be all it needs. When the frame has gone, new boards on top are money wasted.
+        </p>
+        <p class="text-ink/70">
+          The <a href="https://www.planningportal.co.uk/permission/common-projects/decking/planning-permission/" class="text-oak underline">Planning Portal</a> says a deck in England does not normally need planning permission if it is no more than 30cm off the ground, is not in front of the house, and covers no more than half the garden once sheds and extensions are counted. Flats and listed buildings are different.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Pergolas, screens and summerhouses</h2>
+        <p class="text-ink/70 mb-3">
+          A pergola looks light, but the wind still gets hold of it. The posts need a proper fixing at the bottom, and the corners need bracing so it does not rock.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Slatted screens and trellis are all about setting out. The gaps have to be the same from one end to the other, because your eye goes straight to the one that is not.
+        </p>
+        <p class="text-ink/70">
+          Sheds and summerhouses are often worth repairing. For one customer, Rob took a rotten window frame out of a summerhouse and fitted a new window with safety glass to match the others. You can read that review, and others about our gates, on the <a href="/reviews" class="text-oak underline">reviews page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Oak stairs and landings outside</h2>
+        <p class="text-ink/70 mb-3">
+          Some outdoor jobs are nearer to joinery than fencing. At The Counting House, Rob made the oak stairs and landings at the back of the building, with metal treads so they are not slippery in the wet.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Both photos show the same stairs. In November 2024 they were still going up, and the oak was pale and new. By July 2026 it was well on the way to silver grey.
+        </p>
+        <p class="text-ink/70 mb-3">
+          That is what oak does when it is left bare. It is only the surface changing colour. If you want to keep the new look it needs a finish, and the finish needs keeping up, so decide before the timber goes outside.
+        </p>
+        <p class="text-ink/70">
+          See the rest of <a href="/case-studies/counting-house" class="text-oak underline">The Counting House</a>, or read about <a href="/services/timber-hardwoods" class="text-oak underline">oak and other hardwoods</a>.
+        </p>
+      </div>
+      <div>
+        <figure>
+          <img
+            src="/images/services/outdoor-carpentry/new-external-oak-staircase-counting-house-pontefract.webp"
+            alt="New oak staircase with metal treads being built outside The Counting House in Pontefract"
+            width="1080"
+            height="608"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">November 2024, with the side boards still to go on.</figcaption>
+        </figure>
+        <figure class="mt-8">
+          <img
+            src="/images/case-studies/counting-house/the-counting-house-oak-staircase-courtyard.webp"
+            alt="The same oak staircase at The Counting House in Pontefract, finished and weathered"
+            width="1100"
+            height="619"
+            loading="lazy"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          <figcaption class="text-ink/60 text-sm mt-3">The same stairs in July 2026.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">External timber cladding</h2>
+        <p class="text-ink/70 mb-3">
+          Cladding is a good way to hide a tired garage wall or make an outbuilding look as if it belongs in the garden.
+        </p>
+        <p class="text-ink/70 mb-3">
+          On this garage in Castleford, treated battens went on the wall first, then rough-sawn boards were screwed to them one at a time. The first board was checked with a level, because if that one leans, they all do. Screws also mean a damaged board can come off later without disturbing the rest.
+        </p>
+        <p class="text-ink/70">
+          See <a href="/blog/external-timber-cladding-castleford" class="text-oak underline">the Castleford garage wall</a> step by step, or go to <a href="/services/cladding-panelling" class="text-oak underline">cladding and panelling</a>.
+        </p>
+      </div>
+      <div>
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/blog/timber-cladding/finished-garage-wall-cladding.webp"
+            alt="Garage wall in Castleford clad with upright treated timber boards"
+            width="1080"
+            height="1440"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">What to send for a gate or a fence</h2>
+        <p class="text-ink/70 mb-3">
+          A few photos and rough sizes are enough for a first look:
+        </p>
+        <ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+          <li>the whole opening or the whole run of fence, from both sides if you can</li>
+          <li>what is at each end, such as a wall, a post or a hedge</li>
+          <li>the ground, especially if it slopes</li>
+          <li>the width at the top and the bottom, and the height you want</li>
+          <li>the old gate or fence, if there is one, with a close-up of what has failed</li>
+        </ul>
+        <p class="text-ink/70">
+          If you want to measure it properly, the gate guide shows you <a href="/guides/parts-of-a-wooden-gate#how-to-measure-for-a-wooden-gate" class="text-oak underline">how to measure for a wooden gate</a>.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Which timber for outside?</h2>
+        <p class="text-ink/70 mb-3">
+          For most gates, fences and decks, pressure-treated softwood is the sensible choice. The treatment is forced into the timber, so it protects far better than anything you brush on.
+        </p>
+        <p class="text-ink/70 mb-3">
+          Posts need timber treated for ground contact, which is a higher grade than the boards. It is worth asking about, because the post is the part that fails first.
+        </p>
+        <p class="text-ink/70">
+          Oak costs more and lasts well without treatment. It suits an old building, or a gate people will look at. The guide compares <a href="/guides/parts-of-a-wooden-gate#best-wood-for-a-garden-gate" class="text-oak underline">the best wood for a garden gate</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Garden gate fitting questions</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Gate, fence and decking questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
@@ -134,7 +394,7 @@ const outdoorServices = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Outdoor carpentry across West Yorkshire</h2>
       <p class="text-ink/70">
-        Outdoor carpentry is available across <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
+        We make and fit gates, and take on fencing, decking and other outdoor carpentry, in <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. If a gate or door only needs adjusting, see <a href="/services/maintenance-repairs" class="text-oak underline">maintenance and repairs</a>. If the timber has gone soft, start with <a href="/services/timber-repair" class="text-oak underline">timber repair</a>.
       </p>
     </div>
   </section>
@@ -142,9 +402,9 @@ const outdoorServices = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="font-display text-3xl text-ink mb-4">Need garden gate fitters near you?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send a few site photos, rough sizes, and what you want to build, replace, or repair.</p>
+      <p class="text-ink/70 mb-8 mx-auto">Send a few photos, rough sizes, and what you want to build, replace or repair. Rob will give you an honest first view.</p>
       <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
+        <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a gate or some outdoor work" />
         <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
       </div>
     </div>
