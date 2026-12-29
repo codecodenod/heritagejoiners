@@ -1,0 +1,434 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs. The seven diagrams were drawn for this page.
+const { url } = siteConfig;
+const title = "Parts of a Wooden Gate Explained";
+const description = "The parts of a wooden gate explained by a joiner, with labelled drawings of the stiles, ledges, braces and hinges, how to measure up, and why gates drop.";
+const canonicalUrl = `${url}/guides/parts-of-a-wooden-gate`;
+const heroImage = '/images/blog/made-to-measure-side-gate-knottingley/side-gate-frame-ledges-and-brace-knottingley.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the parts of a wooden gate called?", answer: "The uprights at each side of the gate are stiles, and the level piece across the top is the top rail. The boards are fixed to level pieces called ledges, and a sloping brace stops the gate dropping. The gate hangs on the hanging post and shuts against the closing post." },
+  { question: "What is the difference between a gate post and a gate stile?", answer: "The post is fixed in the ground or to a wall and does not move. The stile is the upright edge of the gate itself, so it swings with the gate. The hinges join one to the other." },
+  { question: "Which side of a wooden gate should face out?", answer: "The boarded side usually faces the street or the path, with the ledges and braces on the inside. It looks neater from the front, and it does not give anybody a set of steps to climb." },
+  { question: "How deep should a gate post go in the ground?", answer: "It depends on the height and weight of the gate and on the ground. As a guide for bigger gates, The Conservation Volunteers handbook uses posts 2.4m long, set at least 1020mm deep, for field gates up to 3m wide. A small garden gate needs less than that." },
+  { question: "What is a hook and band hinge?", answer: "It is a heavy hinge in two parts. The band is a long strap bolted to the gate, with a loop at the end. The loop drops over the hook, which is a pin fixed to the post. It suits heavy gates, and the gate can be lifted off." },
+  { question: "Can one side of a double gate be fixed shut?", answer: "Yes. A drop bolt on the back of one gate slides down into a hole in the ground and holds it still. You use the other gate day to day, and lift the bolt when you want both open." },
+  { question: "Can I hang a new gate on my old posts?", answer: "Yes, if they are solid and near enough upright. Push hard at the top of the post and watch the ground. If it rocks, or the timber is soft at ground level, change the post before you hang a new gate on it." },
+  { question: "Can I replace the boards and keep the frame?", answer: "Often, yes. If the stiles, ledges and brace are sound and the gate is still square, new boards can be fixed to the old frame. It is worth asking before you pay for a whole new gate." },
+];
+
+const contents = [
+  { id: "gate-parts-at-a-glance", text: "Gate parts at a glance" },
+  { id: "three-ways-to-build-a-wooden-gate", text: "Three ways to build a wooden gate" },
+  { id: "which-way-the-brace-goes", text: "Which way the brace goes" },
+  { id: "gate-posts", text: "Gate posts and what a gate hangs on" },
+  { id: "gate-hinges-latches-and-bolts", text: "Gate hinges, latches and bolts" },
+  { id: "how-to-measure-for-a-wooden-gate", text: "How to measure for a wooden gate" },
+  { id: "best-wood-for-a-garden-gate", text: "What wood is best for a garden gate?" },
+  { id: "gate-height-and-planning", text: "Gate height, planning and which way it opens" },
+  { id: "why-a-gate-will-not-shut", text: "Why a gate drops, sticks or will not shut" },
+  { id: "looking-after-a-wooden-gate", text: "How to look after a wooden gate" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "wooden-gate-joiner-west-yorkshire", text: "Joiner for wooden gates in Pontefract, Wakefield and West Yorkshire" },
+];
+
+const partRows = [
+  { part: "Hanging post", job: "The post the hinges are fixed to. It carries the whole weight of the gate." },
+  { part: "Closing post", job: "The post the gate shuts against. Also called the latch post or slam post." },
+  { part: "Hanging stile", job: "The upright of the gate on the hinge side. Also called the heel." },
+  { part: "Closing stile", job: "The upright on the latch side. This is the edge everybody pulls." },
+  { part: "Top rail", job: "The level piece across the top of the frame. It ties the two stiles together." },
+  { part: "Ledge", job: "A level piece across the back. The boards are fixed to it." },
+  { part: "Brace", job: "The sloping piece. It stops the far corner from dropping." },
+  { part: "Foot of brace", job: "The bottom end of the brace, on the hinge side. The weight of the gate comes down to here." },
+  { part: "Boards", job: "The upright pieces that make the face of the gate." },
+  { part: "T hinge", job: "A long strap across the gate, with a plate fixed to the post." },
+  { part: "Bolt", job: "Holds the gate shut. A latch does the same job without needing to be slid across." },
+  { part: "Gap underneath", job: "Lets the gate clear the ground all the way round its swing." },
+  { part: "Concrete", job: "Holds the post still. The top should slope away from the timber." },
+];
+
+const ironRows = [
+  { name: "T hinge", use: "Most garden and side gates.", know: "The longer the strap, the further the weight is spread into the gate." },
+  { name: "Hook and band", use: "Heavy gates and driveway gates.", know: "A thick strap is bolted through the gate and drops over a pin on the post. The gate can be lifted off." },
+  { name: "Ring latch", use: "Gates that need opening from both sides.", know: "Turning the ring lifts a bar on the other side." },
+  { name: "Auto latch", use: "Gates that get left open.", know: "It catches on its own when the gate swings shut." },
+  { name: "Padlock bolt", use: "Side gates you want to lock.", know: "It should slide into something solid, not just a bent plate on a loose post." },
+  { name: "Drop bolt", use: "Double gates.", know: "It drops into a hole in the ground and holds one gate still while the other shuts against it." },
+];
+
+const woodRows = [
+  { wood: "Pressure-treated softwood", use: "Most garden and side gates.", know: "The preservative is forced in under pressure. Any end that is cut afterwards needs treating again." },
+  { wood: "Larch or Douglas fir", use: "Gates where you want to see the timber.", know: "The heartwood lasts well outside without treatment. The pale outer sapwood does not." },
+  { wood: "Oak", use: "Old buildings, and gates that will be looked at.", know: "Heavy and hard wearing. It turns silver grey. It also stains black round plain steel, so the fixings need to be stainless or well coated." },
+  { wood: "Western red cedar", use: "Light gates.", know: "It lasts well and does not move much, but it is soft and marks easily." },
+  { wood: "Untreated softwood", use: "Only if it is kept painted.", know: "It is cheap to buy. Once water gets behind the paint, it rots from the joints and the bottom edge." },
+];
+
+const faultRows = [
+  { sign: "The latch side drags on the ground", cause: "The gate has dropped. The brace may run the wrong way, or the top hinge has worked loose.", action: "Lift the closing edge. If it comes up, look at the top hinge first." },
+  { sign: "It hits the other post at the top", cause: "The hanging post is leaning towards the opening.", action: "Check it with a level. Trimming the gate hides the lean for a while, and then it moves again." },
+  { sign: "It swings open or shut on its own", cause: "The hinges are not in line, or the post is not upright.", action: "Check that the two hinge pins are directly above one another." },
+  { sign: "It is tight all the way down in winter", cause: "The boards have taken up water and swollen.", action: "Wait for a dry spell if you can. Take a little off the edge, and treat or paint the bare wood." },
+  { sign: "The latch does not line up any more", cause: "Something has moved by a few millimetres.", action: "Find out what moved before you move the latch." },
+  { sign: "The post rocks", cause: "It has rotted at ground level, or the concrete is loose.", action: "The post has to be put right first. A new gate on a loose post will soon drop." },
+  { sign: "The boards are soft at the bottom", cause: "Water is soaking up into the cut ends.", action: "If the ledges and brace are sound, new boards may be all it needs." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-29"
+  />
+
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Back of a timber side gate in Knottingley showing the frame, three ledges, a brace, black T hinges and a bolt', width: 1080, height: 1920 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about a wooden gate"
+  >
+    <p>The main parts of a wooden gate are the boards on the face, the level ledges they are fixed to, and the sloping brace that stops it dropping. A framed gate also has an upright stile down each side and a rail across the top. The gate hangs on the hanging post and shuts against the closing post. This guide shows where each part goes, which way the brace should run, how to measure for a new gate, and why old ones drag.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="gate-parts-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Gate parts at a glance</h2>
+<p class="text-ink/70 mb-6">This is the back of a framed garden gate, hung between two timber posts. The ground is cut away so you can see what is holding the posts up.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/parts-of-a-wooden-gate/parts-of-a-wooden-gate-labelled-diagram.svg" alt="Labelled diagram of the parts of a wooden gate: top rail, closing stile, closing post, boards, bolt, concrete, gap underneath, T hinge, hanging post, hanging stile, brace, ledge and foot of brace" width="1800" height="2140" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The back of a framed gate, with the ground cut away.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Wooden gate parts and what they do">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {partRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="three-ways-to-build-a-wooden-gate" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Three ways to build a wooden gate</h2>
+<p class="text-ink/70 mb-4">Most boarded gates are made in one of three ways. From the front two of them look the same, so go round the back to see what you have got. Rob has made all three, and they are in the photos below.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>Ledged and braced.</strong> Boards, ledges and a brace, with no frame round the outside. The simplest of the three.</li>
+  <li><strong>Boards over a frame.</strong> There is a stile down each side and a rail across the top, and the boards are fixed over the face of it. The hinges and the bolt go into solid timber instead of the edge of a board.</li>
+  <li><strong>Framed, ledged and braced.</strong> The boards sit inside the frame, in a groove or a step cut into it. The most work, the strongest and the best looking.</li>
+</ul>
+<figure class="mt-10 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-wooden-gate/three-ways-to-build-a-wooden-gate-diagram.svg" alt="Diagram comparing a ledged and braced gate, a gate with boards over a frame and a gate with boards inside a frame, each shown from the front, from the back and from above" width="1800" height="1640" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same size of gate made three ways, seen from the front, the back and above.</figcaption>
+</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/garden-gate/arched-top-tanalised-timber-garden-gate.webp" alt="Arched ledged and braced garden gate in Pontefract standing open, showing the three ledges and two braces on the back" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3"><strong>Ledged and braced.</strong> An <a href="/blog/bespoke-ledged-and-braced-garden-gate" class="text-oak underline">arched garden gate in Pontefract</a>, with three ledges and two braces.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/made-to-measure-side-gate-knottingley/made-to-measure-side-gate-boarded-face-knottingley.webp" alt="Front of a side gate in Knottingley with upright boards fixed over the face of the frame" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3"><strong>Boards over a frame.</strong> A <a href="/blog/made-to-measure-side-gate-knottingley" class="text-oak underline">side gate in Knottingley</a>. From this side you cannot see the frame at all.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-oak-framed-ledged-braced-gate.webp" alt="Oak-framed, ledged and braced gate at The Counting House in Pontefract with the boards set inside the frame" width="563" height="1000" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3"><strong>Framed, ledged and braced.</strong> The oak-framed gate at <a href="/case-studies/counting-house" class="text-oak underline">The Counting House in Pontefract</a>. The boards sit inside the frame.</figcaption>
+</figure>
+</div>
+<p class="text-ink/70 mt-8">Doors are made the same way. Our guide to the <a href="/guides/parts-of-a-door" class="text-oak underline">parts of a door</a> shows a ledged and braced cottage door next to a panelled one.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="which-way-the-brace-goes" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Which way the brace goes</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">A gate is only held up on one side, so the far corner always wants to drop. The brace is there to stop it, and it only does that if it runs the right way.</p>
+<p class="text-ink/70 mb-4">On a wooden gate, the brace <strong>starts at the bottom on the hinge side and runs up towards the latch side</strong>. The weight of the far corner pushes down the brace and into the hanging post. Timber is good at being pushed.</p>
+<p class="text-ink/70 mb-4">Turn it round and the weight tries to pull the brace away from the gate. Now only the nails or screws are holding it. They work loose, and the gate drops.</p>
+<p class="text-ink/70 mb-4"><a href="https://conservationhandbooks.com/fencing-introduction/gates-and-stiles/gateways-and-gates/" class="text-oak underline">The Conservation Volunteers handbook</a> says every wooden gate should have a brace like this, however narrow it is.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Why metal gates look the wrong way round</h3>
+<p class="text-ink/70 mb-4">The same handbook points out that a single brace on a metal gate usually runs the opposite way. A thin metal bar is better at being pulled than pushed. So do not copy the metal gate next door.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What about crossed braces?</h3>
+<p class="text-ink/70">The oak-framed gate in the photo has two braces that cross. One of them runs up from the hinge side and takes the weight. The other helps to keep the frame square, and it suits the building.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/counting-house/the-counting-house-oak-framed-braced-gate-back.webp" alt="Back of the oak-framed gate at The Counting House in Pontefract with crossed braces and long black strap hinges" width="563" height="1000" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">The back of the oak-framed gate at The Counting House, with crossed braces and long black strap hinges.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-wooden-gate/which-way-does-a-gate-brace-go-diagram.svg" alt="Diagram of two gates. In the right way the brace starts at the bottom hinge and runs up to the latch side, carrying the weight to the post. In the wrong way it starts at the bottom of the latch side, and the gate drops and drags" width="1800" height="1420" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The same gate with the brace put on each way.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="gate-posts" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Gate posts and what a gate hangs on</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">A good gate on a bad post is a bad gate. The post takes the weight of the gate, the wind, and everybody who swings on it.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">A post in the ground</h3>
+<p class="text-ink/70 mb-2">A timber post nearly always rots in the same place, just at ground level, where it is wet and there is air as well. Three things help:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Timber treated for the job. The <a href="https://www.thewpa.org.uk/preservative-treatments" class="text-oak underline">Wood Protection Association</a> puts posts in the ground in <strong>Use Class 4</strong>. Timber that is outside but off the ground is only Use Class 3.</li>
+  <li>Concrete that slopes away from the post, so rain runs off and does not sit in a dish.</li>
+  <li>A sloped or pointed top, or a cap, so water does not soak down into the end.</li>
+</ul>
+<p class="text-ink/70 mb-4">Bigger gates need a lot more post than people expect. For a field gate up to 3m wide, <a href="https://conservationhandbooks.com/fencing-introduction/gates-and-stiles/gateways-and-gates/" class="text-oak underline">The Conservation Volunteers handbook</a> uses a hanging post 150mm square and 2.4m long, set at least 1020mm deep.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">A wall</h3>
+<p class="text-ink/70 mb-4">In a narrow side passage a wall is often better than a post. A timber upright is fixed back to the brick, and the gate hangs on that. The fixings should go deep into the centre of a brick, not into the mortar. Mortar is softer, and a brick can split if you drill too near the edge.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">A concrete post that leans</h3>
+<p class="text-ink/70">Plenty of old concrete posts are not upright. Fix a straight piece of timber to one and the timber leans too. On the <a href="/blog/bespoke-ledged-and-braced-garden-gate" class="text-oak underline">arched gate in Pontefract</a>, Rob planed the back of the timber to follow the lean, so the face the gate shuts against was upright.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/made-to-measure-side-gate-knottingley/side-gate-t-hinges-hung-off-house-wall-knottingley.webp" alt="Side gate in Knottingley standing open on black T hinges, hung on a timber upright fixed to the brick house wall" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">The <a href="/blog/made-to-measure-side-gate-knottingley" class="text-oak underline">side gate in Knottingley</a> hangs on a timber upright fixed to the house wall.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-wooden-gate/what-a-garden-gate-hangs-on-diagram.svg" alt="Three ways to hold a gate, cut through from the side: a timber post set in concrete with the part that rots first marked at ground level, a timber upright fixed deep into a brick wall, and timber planed to fit a leaning concrete post" width="1800" height="1370" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A post in the ground, an upright on a wall, and timber planed to suit a leaning concrete post.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="gate-hinges-latches-and-bolts" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Gate hinges, latches and bolts</h2>
+<p class="text-ink/70 mb-6">The two hinges on a gate do different jobs. The top one is being pulled away from the post, and the bottom one is being pushed into it. That is why the top hinge is the first to work loose, and why the best fixing should go there. On a heavy gate that means a bolt right through the post.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/parts-of-a-wooden-gate/gate-hinges-latches-and-bolts-diagram.svg" alt="Drawings of six kinds of gate ironmongery: T hinge, hook and band hinge, ring latch, auto latch, padlock bolt and drop bolt" width="1800" height="1290" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Six fittings you will see on wooden gates.</figcaption>
+</figure>
+<div>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Gate hinges, latches and bolts">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Fitting</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good for</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good to know</th></tr></thead>
+    <tbody>
+      {ironRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.name}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.use}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.know}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+</div>
+<p class="text-ink/70 mt-8">Hinges should be fixed through a ledge or a rail, not just through the boards. Outside, use black coated, galvanised or stainless fittings, with screws to match. Plain steel screws rust, and they leave streaks down the gate.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-to-measure-for-a-wooden-gate" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to measure for a wooden gate</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Measure the opening first. The gate is made smaller than that. Ordering a gate the same size as the opening is the most common mistake people make.</p>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li>Measure the width at the <strong>top</strong>, the <strong>middle</strong> and the <strong>bottom</strong>. Write all three down and work from the smallest.</li>
+  <li>Hold a level against each side to see if it is upright.</li>
+  <li>Measure the height you want at both sides. The ground is often higher on one of them.</li>
+  <li>Look at the ground where the gate will swing, not just under it. If the path rises, the gate has to clear the highest part.</li>
+  <li>Decide which side the hinges go on, and which way it opens.</li>
+  <li>Take a photo of each side, so whoever makes it can see what it will be fixed to.</li>
+</ol>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">How much smaller should the gate be?</h3>
+<p class="text-ink/70 mb-4">There are three gaps to allow for: one for the hinges, one on the latch side and one underneath. The hinges and the latch decide the first two, so choose those before you cut anything.</p>
+<p class="text-ink/70 mb-4">Leave room for the timber to move. A gate that only just fits in a dry summer will stick in a wet winter.</p>
+<p class="text-ink/70">The gap underneath depends on the ground. For field gates, <a href="https://conservationhandbooks.com/fencing-introduction/gates-and-stiles/gateways-and-gates/" class="text-oak underline">The Conservation Volunteers handbook</a> suggests 50mm. A garden gate on level paving can sit lower than that. Over gravel or a slope, it may need more.</p>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-wooden-gate/how-to-measure-for-a-garden-gate-diagram.svg" alt="Diagram of a gate opening measured at the top, middle and bottom, beside the finished gate, which is smaller to leave a hinge gap, a latch gap and a gap underneath" width="1800" height="1420" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Measure the opening in three places, then make the gate smaller.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="best-wood-for-a-garden-gate" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What wood is best for a garden gate?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">For most garden gates, pressure-treated softwood is the sensible choice. It lasts, it does not cost a fortune, and it is easy to repair. Oak is worth it where the gate is part of the look of the place.</p>
+<p class="text-ink/70 mb-4"><a href="https://conservationhandbooks.com/fencing-introduction/gates-and-stiles/gateways-and-gates/" class="text-oak underline">The Conservation Volunteers handbook</a> says field gates were traditionally made of oak, and that most are now imported hardwood or pressure-treated softwood. It gives untreated larch or Douglas fir heartwood a life of at least 15 years.</p>
+<p class="text-ink/70 mb-4">Treatment you brush on is not the same thing as pressure treatment. The <a href="https://www.thewpa.org.uk/preservative-treatments" class="text-oak underline">Wood Protection Association</a> says brushing, dipping or spraying only gives a degree of protection. It is right for cut ends and for topping up. It will not turn untreated timber into a gate post.</p>
+<p class="text-ink/70">How the gate is made matters as much as the timber. Water has to be able to run off it. The ends of the boards soak up the most, so keep them off the ground.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/garden-gate/made-to-measure-wooden-garden-gate-fitted.webp" alt="Front of an arched garden gate in Pontefract made from pressure-treated softwood boards" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Pressure-treated 4x1 boards on the <a href="/blog/bespoke-ledged-and-braced-garden-gate" class="text-oak underline">arched gate in Pontefract</a>. The timber turns silver grey if it is left bare.</figcaption>
+</figure>
+</div>
+</div>
+<div class="mt-12">
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Timber for wooden gates">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Timber</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good for</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Good to know</th></tr></thead>
+    <tbody>
+      {woodRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.wood}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.use}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.know}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="gate-height-and-planning" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Gate height, planning and which way it opens</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">How high can a gate be?</h3>
+<p class="text-ink/70 mb-2">The <a href="https://www.planningportal.co.uk/permission/common-projects/fences-gates-and-garden-walls/planning-permission" class="text-oak underline">Planning Portal</a> says you do not need planning permission in England for a new gate if it is no more than:</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong>1 metre high</strong> next to a road used by vehicles, or the pavement beside it</li>
+  <li><strong>2 metres high</strong> anywhere else</li>
+</ul>
+<p class="text-ink/70 mb-4">You can also replace a taller gate, as long as the new one is no higher than the old one.</p>
+<p class="text-ink/70">Those limits do not cover everybody. You will need permission if your house is listed, if the gate is in the grounds of a listed building, or if it is on the boundary with a listed building next door. Some estates and conservation areas have had these rights taken away as well. If you are not sure, ring the council before you order anything.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Can a gate open over the pavement?</h3>
+<p class="text-ink/70 mb-4">Normally, no. <a href="https://www.legislation.gov.uk/ukpga/1980/66/section/153" class="text-oak underline">Section 153 of the Highways Act 1980</a> says a gate that opens on to a street must not open outwards. It covers England and Wales. The council can make you change it.</p>
+<p class="text-ink/70 mb-4">So a front gate or a driveway gate opens in, towards the house. If the drive slopes up, the gate has to clear the slope as it swings, which means a bigger gap underneath, a pair of narrower gates or a sliding one. Work that out before the posts go in.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Side gates and garden gates</h3>
+<p class="text-ink/70">Away from the street you can please yourself. Think about bins, steps and which hand you will have free. A gate that opens against a wall also needs something to stop it, or the latch will take a bite out of the brick.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="why-a-gate-will-not-shut" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Why a gate drops, sticks or will not shut</h2>
+<p class="text-ink/70 mb-6">Look at the gaps before you get the plane out. Stand back, shut the gate as far as it will go and see where it touches. That tells you whether the gate, the post or the weather is to blame.</p>
+<figure class="mb-12 max-w-4xl mx-auto">
+  <img src="/images/guides/parts-of-a-wooden-gate/why-a-garden-gate-will-not-shut-diagram.svg" alt="Three gates that will not shut. One has dropped and drags at the far corner, one hits the other post at the top because its post is leaning, and one has swollen and is tight all the way down" width="1800" height="1330" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Three gates that will not shut, for three different reasons.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Wooden gate problems">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you notice</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Likely cause</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="text-ink/70 mt-6">If the timber has gone soft, our guide to <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot and dry rot</a> shows how to check how far it goes. A gate that only needs new hinges, a new brace or a few boards is a small job, and we do those under <a href="/services/maintenance-repairs" class="text-oak underline">maintenance and repairs</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="looking-after-a-wooden-gate" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to look after a wooden gate</h2>
+<p class="text-ink/70 mb-4">Ten minutes once a year is enough for most gates.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Clear soil, leaves and gravel away from the bottom of the gate and the posts.</li>
+  <li>Put a spot of oil on the hinges and the latch.</li>
+  <li>Tighten the hinge screws, starting with the top hinge. If they just spin round, the hole needs plugging or the screw needs to be longer.</li>
+  <li>Push the hanging post. It should not move.</li>
+  <li>Look at the bottom ends of the boards, and treat any bare wood.</li>
+  <li>If the gate is painted, touch in the chips before winter.</li>
+</ul>
+<p class="text-ink/70">New pressure-treated timber is often still wet when it arrives. Let it dry out before you paint or stain it, or the finish will not take. The tin will tell you how dry it needs to be.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wooden-gate-joiner-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joiner for wooden gates in Pontefract, Wakefield and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. He makes gates to fit the opening, hangs them, and repairs old ones that are worth keeping.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. See our <a href="/services/outdoor-carpentry" class="text-oak underline">wooden garden gates and outdoor carpentry</a> page for what we do outside. To see how two of the gates in this guide were made, read about the <a href="/blog/bespoke-ledged-and-braced-garden-gate" class="text-oak underline">arched garden gate</a> and the <a href="/blog/made-to-measure-side-gate-knottingley" class="text-oak underline">side gate in Knottingley</a>.</p>
+<p class="text-ink/70">The photos and drawings in this guide are our own. The points on braces, posts and field gates were checked against <a href="https://conservationhandbooks.com/fencing-introduction/gates-and-stiles/gateways-and-gates/" class="text-oak underline">The Conservation Volunteers handbook</a>, timber treatment against the <a href="https://www.thewpa.org.uk/preservative-treatments" class="text-oak underline">Wood Protection Association</a>, gate heights against the <a href="https://www.planningportal.co.uk/permission/common-projects/fences-gates-and-garden-walls/planning-permission" class="text-oak underline">Planning Portal</a> and gates on to a street against <a href="https://www.legislation.gov.uk/ukpga/1980/66/section/153" class="text-oak underline">the Highways Act 1980</a>. They are general guidance, and the specification for your own gate should be confirmed before work starts. The drawings show how the parts fit together and are not to scale.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Need a gate making, or an old one putting right?"
+    text="Send a photo of the opening from the front, one of each side where the gate will fix, and a rough width. If it is an old gate, send one of the back as well."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about a wooden gate"
+    related={[
+      { name: 'Wooden garden gates', href: '/services/outdoor-carpentry' },
+      { name: 'Arched garden gate', href: '/blog/bespoke-ledged-and-braced-garden-gate' },
+      { name: 'Side gate in Knottingley', href: '/blog/made-to-measure-side-gate-knottingley' },
+      { name: 'Parts of a door', href: '/guides/parts-of-a-door' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

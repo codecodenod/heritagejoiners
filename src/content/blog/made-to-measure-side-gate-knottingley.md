@@ -48,7 +48,7 @@ That is the whole argument for made-to-measure on something like this. An off-th
   <figcaption>The face of the gate from the passage side. Vertical boarding, straight top, cut to the opening.</figcaption>
 </figure>
 
-There are three ways to build a gate like this, and it is worth being precise about which one this is.
+There are three ways to build a gate like this, and it is worth being precise about which one this is. Our guide to the [parts of a wooden gate](/guides/parts-of-a-wooden-gate) has drawings of all three side by side.
 
 A **plain ledged and braced** gate is boarding held together by horizontal ledges with a diagonal brace between them, and nothing at all round the outside. Perfectly sound, and what you will usually find on a field gate or a shed door.
 

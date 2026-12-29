@@ -41,7 +41,7 @@ A ledged and braced gate is built from vertical boards fixed across horizontal l
 
 It's called a ledge and brace gate for a reason — take either part away and it stops working properly. Ledges without a brace will hold the boards together for a while, but the frame has nothing to resist it twisting under its own weight, and a braced garden gate without proper ledges has nothing solid to fix the boards to.
 
-There's a difference between decorative bracing and a brace that's actually doing something. A brace fixed the wrong way round, or one that's more for show than structure, won't do much for the gate once it's hung and taking its own weight day in, day out. Proper ledged and braced gate construction means the brace is sized, positioned and angled to carry load, not just to look right.
+There's a difference between decorative bracing and a brace that's actually doing something. A brace fixed the wrong way round, or one that's more for show than structure, won't do much for the gate once it's hung and taking its own weight day in, day out. Proper ledged and braced gate construction means the brace is sized, positioned and angled to carry load, not just to look right. Our guide to the [parts of a wooden gate](/guides/parts-of-a-wooden-gate) has labelled drawings of each piece and what it does.
 
 ## Why 4x1 Tanalised Sawn Timber Was Used
 
