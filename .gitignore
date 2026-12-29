@@ -9,3 +9,6 @@ temp.html
 
 # Astro build cache
 .astro/
+
+# Python cache from scripts/diagrams
+__pycache__/

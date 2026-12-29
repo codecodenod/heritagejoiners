@@ -234,6 +234,8 @@ Add a section, add its entry to `contents`; rename a heading, update both. A jum
 ```
 Landscape body images use `class="w-full h-auto rounded-xl shadow-lg"`. All body images lazy with explicit `width`/`height`. Images live in `public/images/guides/<guide-slug>/`.
 
+**Drawings** — every guide gets our own labelled SVG drawings, all in one house style (approved by Rob 29/12/2026). **Before drawing or changing one, read `scripts/diagrams/README.md` in full and follow it.** The source for each drawing lives in `scripts/diagrams/<guide-slug>/`, never in a temporary folder, and is built with `python3 scripts/diagrams/build.py <name> --preview`. Never edit an SVG by hand, never invent a second style, never use stock or AI-generated pictures. These SVGs are the one exception to the WebP rule. `ogImage` is still a real photo.
+
 **Tables** — every table wrapped in `<div class="overflow-x-auto">` so it scrolls on a phone instead of breaking the layout. Check at 375px.
 
 **Title** — `title` is used for both the `<h1>` and the `<title>` tag, so it must work as both and stay near 60 characters once `| Heritage Joiners` is appended. Do not write a separate SEO title; there is nowhere to put it.
