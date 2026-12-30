@@ -1,0 +1,512 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// The eight diagrams were drawn for this page. Their sources are in scripts/diagrams/types-of-timber/.
+const { url } = siteConfig;
+const title = "Types of Wood & Timber Explained";
+const description = "Types of wood and timber explained by a time-served joiner: softwood or hardwood, oak, plywood and MDF, why boards warp, and which timber suits which job.";
+const canonicalUrl = `${url}/guides/types-of-timber`;
+const heroImage = '/images/guides/types-of-timber/split-oak-post-ends-growth-rings-counting-house.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the main types of wood?", answer: "There are two natural groups: softwood, from trees with needles and cones, and hardwood, from trees with broad leaves. Then there are sheet materials made from wood, such as plywood, OSB, chipboard and MDF." },
+  { question: "Is oak a hardwood or a softwood?", answer: "Oak is a hardwood. It comes from a tree with broad leaves, and it is dense and heavy as well. Its heartwood stands up to rot and beetle much better than most softwoods." },
+  { question: "What is the difference between wood and timber?", answer: "Wood is the material. Timber is wood that has been sawn up ready to build with. In America they call it lumber." },
+  { question: "What is the best wood for outside?", answer: "Oak heartwood, iroko, western red cedar and Accoya all cope well outside. Treated softwood does too, as long as it was treated for the place it is going and the cut ends are sealed." },
+  { question: "Is C24 timber better than C16?", answer: "C24 is stronger, so it can span further at the same size. That does not make C16 poor timber. For stud walls and plenty of floors it is all you need." },
+  { question: "Is MDF real wood?", answer: "It is made from real wood fibres, pressed together with glue. It has no grain, so it paints up smooth and does not split along its length. It is weaker than timber on its edges and it does not like water." },
+  { question: "Can you straighten a warped board?", answer: "Sometimes. A slight cup or bow will pull flat when it is fixed. A twisted board nearly always wins, so it is better cut up for short pieces." },
+  { question: "Does treated timber still rot?", answer: "It can. The treatment soaks into the outside, and the middle may get very little. Cut the end off and you can expose bare wood, so every fresh cut wants painting with end grain preservative." },
+];
+
+const contents = [
+  { id: "softwood-or-hardwood", text: "Softwood or hardwood?" },
+  { id: "types-of-timber-at-a-glance", text: "Types of timber at a glance" },
+  { id: "inside-a-log", text: "What is inside a log?" },
+  { id: "how-a-log-is-sawn", text: "How a log is sawn into boards" },
+  { id: "why-timber-warps", text: "Why does timber shrink and warp?" },
+  { id: "green-air-dried-and-kiln-dried-oak", text: "Green, air-dried and kiln-dried oak" },
+  { id: "plywood-osb-chipboard-and-mdf", text: "Plywood, OSB, chipboard and MDF" },
+  { id: "timber-grades-and-sizes", text: "What do C16 and C24 mean?" },
+  { id: "treated-timber-outside", text: "Treated timber and where it can go" },
+  { id: "which-timber-for-which-job", text: "Which timber for which job?" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "joiner-west-yorkshire", text: "Joiner in Pontefract, Wakefield and West Yorkshire" },
+];
+
+const timberRows = [
+  { name: "Redwood", kind: "Softwood", look: "Pale yellow-brown to red-brown, with clear knots", outside: "Slightly to moderately durable", use: "Windows, doors, skirting, joists" },
+  { name: "Whitewood (spruce)", kind: "Softwood", look: "White to pale straw", outside: "Slightly durable", use: "Studs, joists, rafters, internal trim" },
+  { name: "Douglas fir", kind: "Softwood", look: "Pinkish brown with strong grain lines", outside: "Slightly to moderately durable", use: "Beams, frames, cladding" },
+  { name: "Larch", kind: "Softwood", look: "Reddish brown, knotty", outside: "Slightly to moderately durable", use: "Cladding, fencing, gates" },
+  { name: "Western red cedar", kind: "Softwood", look: "Red-brown, very light to pick up", outside: "Moderately durable to durable", use: "Cladding, roof shingles" },
+  { name: "Accoya", kind: "Modified softwood", look: "Pale and even, few knots", outside: "Very durable", use: "Windows, doors, cladding" },
+  { name: "European oak", kind: "Hardwood", look: "Light brown, sometimes with silver flecks", outside: "Durable", use: "Frames, doors, stairs, floors" },
+  { name: "Ash", kind: "Hardwood", look: "Very pale with open grain", outside: "Not durable", use: "Stairs, furniture, tool handles" },
+  { name: "Beech", kind: "Hardwood", look: "Pale pinkish brown with small flecks", outside: "Not durable", use: "Furniture, worktops, benches" },
+  { name: "Sapele", kind: "Hardwood", look: "Red-brown with a ribbon stripe", outside: "Moderately durable", use: "Windows, doors, sills" },
+  { name: "Iroko", kind: "Hardwood", look: "Golden brown, darkens with age", outside: "Durable to very durable", use: "Worktops, outside joinery" },
+];
+
+const logRows = [
+  { part: "Bark", what: "The outer skin. It comes off at the sawmill." },
+  { part: "Sapwood", what: "The younger, paler wood that carried water up the tree. It rots quickly, even in oak." },
+  { part: "Heartwood", what: "The older wood in the middle. It is the part you want for outside work." },
+  { part: "Growth ring", what: "One year of growth. A pale band from spring and a darker one from summer." },
+  { part: "Pith", what: "The very centre, and the weakest part. A post with the pith in the middle nearly always splits." },
+  { part: "Ray", what: "A thin line running from the middle towards the bark. In quarter-sawn oak these show up as silver flecks." },
+  { part: "Split", what: "Opens from the outside in as the timber dries. Also called a shake or a check." },
+];
+
+const warpRows = [
+  { name: "Cup", cause: "The rings lie flat across the board, or one side has got wet or been left unsealed.", fix: "Let it dry evenly first. Narrow boards can be screwed down. A wide one may need ripping down and gluing back up." },
+  { name: "Bow", cause: "The board was stacked without enough support, or it dried unevenly.", fix: "Often pulls flat when it is fixed to something solid." },
+  { name: "Spring", cause: "Strain in the timber lets go as it dries, or when it is sawn along its length.", fix: "Plane or saw one edge straight. On a joist, fit it with the high edge up." },
+  { name: "Twist", cause: "The grain spirals round the tree instead of running straight up it.", fix: "Hard to cure. Cut it into short pieces and use it somewhere else." },
+];
+
+const sheetRows = [
+  { name: "Plywood", made: "Thin sheets of wood, each one glued across the last", use: "Floors, boxing in, cabinets, shuttering", damp: "An exterior grade" },
+  { name: "OSB", made: "Flat strands, with the outer ones mostly running one way", use: "Flat roofs, walls, sheds", damp: "OSB/3" },
+  { name: "Chipboard", made: "Small chips and glue, finer at the faces", use: "Floors, lofts, worktop cores", damp: "P5 for floors" },
+  { name: "MDF", made: "Fine wood fibres and glue, the same all through", use: "Skirting, panelling, fitted furniture, anything painted", damp: "MDF.H, sold as moisture resistant" },
+];
+
+const jobRows = [
+  { job: "Stud walls", pick: "CLS or C16 softwood", why: "Straight, light and easy to fix to." },
+  { job: "Floor joists and rafters", pick: "C16 or C24 softwood", why: "It is graded for strength. The size and grade depend on the span." },
+  { job: "Skirting and architrave, painted", pick: "Redwood or MDF", why: "MDF has no knots and stays straight. Redwood takes knocks better." },
+  { job: "Windows and outside doors, painted", pick: "Treated redwood, sapele or Accoya", why: "They hold paint and cope with weather if they are looked after." },
+  { job: "Window sill repairs", pick: "Sapele or another durable hardwood", why: "A sill takes more rain than any other part of the window." },
+  { job: "Beams and outside frames", pick: "Green or air-dried oak", why: "Big sections are easier to work before they dry." },
+  { job: "Inside oak doors and floors", pick: "Kiln-dried or engineered oak", why: "It has to be dry before it goes in a heated house." },
+  { job: "Cladding", pick: "Western red cedar, larch or treated softwood", why: "Sheds rain well when there is a gap behind it." },
+  { job: "Garden gates", pick: "Treated redwood or oak", why: "Light enough to hang, and made for the wet." },
+  { job: "Fence and gate posts", pick: "Softwood treated to Use Class 4, or oak", why: "The part at ground level is always the first to rot." },
+  { job: "Flat roof deck", pick: "OSB/3 or exterior plywood", why: "Stiff over the joists, and it can stand some damp while the roof goes on." },
+  { job: "Loft boarding", pick: "P5 chipboard", why: "Flat, strong and quick to lay on proper joists." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-30"
+  />
+
+  <CaseStudyHero
+    eyebrow="Timber & Sheet Materials guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Ends of two square oak posts showing the growth rings and the splits that open as oak dries', width: 1400, height: 856 }}
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about which timber to use"
+  >
+    <p>There are two main types of wood. Softwood comes from trees with needles, and hardwood comes from trees with broad leaves. Plywood, OSB, chipboard and MDF are sheets made from wood. This guide shows what each one is, why timber warps and splits, and which to use for which job.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="softwood-or-hardwood" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Softwood or hardwood?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<p class="text-ink/70 mb-4">Softwood comes from conifers, the trees with needles and cones. Hardwood comes from trees with broad leaves. The names are about the tree, and they do not tell you how hard the wood is.</p>
+<p class="text-ink/70 mb-4">Balsa is the one that catches people out. It is a hardwood, and it is one of the softest woods there is. The <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/14566/Different_types_of_wood.pdf" class="text-oak underline">government&rsquo;s own list of wood types</a> says the same.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Where each one goes in a house</h3>
+<p class="text-ink/70 mb-4">Most of the timber in a house is softwood. The roof, the joists, the stud walls, the skirting and most painted windows and doors are made from it. It is light, easy to cut and easy to get hold of.</p>
+<p class="text-ink/70">Hardwood goes where it will be seen, walked on or rained on. Oak doors, stair treads, worktops, sills and exposed beams are the usual ones. It costs more and it is slower to work, so there is no sense hiding it behind plasterboard.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-timber/softwood-and-hardwood-trees-diagram.svg" alt="Drawing of a softwood tree with needles and a cone beside a hardwood tree with broad leaves and an acorn, with a board from each" width="1800" height="1450" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The tree decides the name. How hard the wood is has nothing to do with it.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="types-of-timber-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Types of timber at a glance</h2>
+<p class="text-ink/70 mb-6">These are the ones you are most likely to be offered. &ldquo;Outside&rdquo; means how long the bare heartwood lasts in the weather, on the scale the timber trade uses. It runs from not durable to very durable.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Types of timber, what they look like and where they are used">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Timber</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Kind</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it looks like</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Outside, untreated</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Where you find it</th></tr></thead>
+    <tbody>
+      {timberRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.name}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.kind}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.look}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.outside}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.use}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Redwood or whitewood?</h3>
+<p class="text-ink/70 mb-4">Both are softwoods, and both turn up in the same rack. Redwood is the better one for windows, outside doors and anything you want to paint and keep. Whitewood is fine inside and for the parts that get covered up.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What is Accoya?</h3>
+<p class="text-ink/70 mb-4">It is a softwood that has been changed all the way through by a process called acetylation, so it is not just a coating. It hardly swells and it is very slow to rot, which suits windows and doors that catch the weather.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Match the timber on a repair</h3>
+<p class="text-ink/70">A repair has to move with the timber round it, so it pays to match it closely. On these <a href="/case-studies/dunster-windows" class="text-oak underline">windows in Pontefract</a> the rotten parts of the sills and stiles were cut out, and the new pieces were made from sapele.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/case-studies/dunster-windows/sapele-window-splice-repair-pontefract.webp" alt="New red-brown sapele strip fitted along the front of a dark window sill, with offcuts and a scraper on the sill" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">New sapele going into a window sill in Pontefract.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="inside-a-log" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is inside a log?</h2>
+<p class="text-ink/70 mb-6">Nearly everything timber does, good or bad, comes down to which part of the tree it was cut from.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/types-of-timber/inside-a-log-labelled-diagram.svg" alt="Labelled diagram of the end of a log showing the bark, sapwood, heartwood, growth rings, pith, rays and a split" width="1800" height="1330" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The end of a log and what each part is called.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Parts of a log">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it is</th></tr></thead>
+    <tbody>
+      {logRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.what}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+<div class="mt-12">
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Why heartwood matters</h3>
+<p class="text-ink/70">When people say oak lasts for centuries, they mean the heartwood. <a href="https://www.buildingconservation.com/articles/architectural-timber/architectural-timber.htm" class="text-oak underline">Building Conservation</a> says it stands up to rot and beetle far better than the paler sapwood round the outside. The same board can have both. On outside work, look for that pale strip down the edge and cut it off.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-a-log-is-sawn" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How a log is sawn into boards</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Sawn straight through</h3>
+<p class="text-ink/70 mb-4">The log goes through the saw in slices, one after another. It is quick and there is little waste. Most of the boards have rings lying flat across them, which gives the arched grain you see on a lot of doors and table tops. Those are the boards that cup.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Quarter sawn</h3>
+<p class="text-ink/70 mb-4">The log is cut into quarters first, then each quarter is sliced so the rings stand up through the board. It takes longer, wastes more and gives narrower boards, so it costs more. They stay flatter, and in oak you get the silver flecks.</p>
+<p class="text-ink/70">You do not always have to pay extra. When a log is sawn straight through, the boards from the very middle come out close to quarter sawn. Look at the end of the board and you can see which you have got.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-timber/how-a-log-is-sawn-into-boards-diagram.svg" alt="Two logs seen from the end. Sawn straight through gives a board with rings lying flat. Quarter sawn gives a board with rings standing up" width="1800" height="1500" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Look at the end of the board. The rings tell you how it will behave.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="why-timber-warps" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Why does timber shrink and warp?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<p class="text-ink/70 mb-4">Wood takes in water from the air and gives it back. It swells when it is damp and shrinks when it dries, and it never fully stops. Along its length it hardly moves at all. Across its width it moves a lot more.</p>
+<p class="text-ink/70 mb-4">It is also uneven. Timber shrinks about <a href="https://www.wood-database.com/wood-articles/dimensional-shrinkage/" class="text-oak underline">twice as much following the rings</a> as it does cutting across them. That is what pulls a board out of shape.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Which way will a board cup?</h3>
+<p class="text-ink/70 mb-4">The side that faced the bark goes hollow, and the side nearest the heart goes round. Look at the end grain and the rings try to straighten themselves out. <a href="https://ohioline.osu.edu/factsheet/F-72-11" class="text-oak underline">Ohio State University</a> explains why.</p>
+<p class="text-ink/70">You can see it in the board on the bench. The rings curve like a smile, so the bark side is underneath, and that is the side that has gone hollow.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-timber/cupped-softwood-board-end-grain.webp" alt="End of a wide softwood board on a workbench. It has cupped, so the middle is lifted off the bench and both edges are touching it" width="1200" height="904" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A cupped board. The edges touch the bench and the middle does not.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-10 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-timber/why-timber-boards-cup-diagram.svg" alt="Three pieces cut from different places in a log and the shape each one dries to. The edge board goes hollow on the bark side, the quarter-sawn board stays nearly flat and the square post turns to a diamond" width="1800" height="1560" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Where a piece sat in the log decides what shape it dries to.</figcaption>
+</figure>
+<div class="mt-12">
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Cup, bow, spring and twist</h3>
+<p class="text-ink/70 mb-6">There are four ways a board goes, and each one has its own name.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/types-of-timber/cup-bow-spring-twist-boards-diagram.svg" alt="Four warped boards. Cup is hollow across the width, bow is curved along the face, spring is curved along the edge and twist has one end out of line" width="1800" height="1290" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The dashed lines show where a flat board would be.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Ways a board warps and what to do about each">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Name</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Why it happens</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you can do</th></tr></thead>
+    <tbody>
+      {warpRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.name}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.fix}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">How to keep timber straight</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Bring it inside a few days before it is fitted, so it settles to the room.</li>
+  <li>Stack it flat, off the floor, with strips of wood between the boards.</li>
+  <li>Seal or paint the back and the ends as well as the face.</li>
+  <li>Leave wide boards room to move. Never glue one down solid along both edges.</li>
+  <li>Look down the length of every piece before you buy it or cut it.</li>
+</ul>
+<p class="text-ink/70">This is why a <a href="/guides/parts-of-a-wooden-floor#expansion-gap-skirting-and-doorways" class="text-oak underline">wooden floor needs a gap round the edge</a> and why the panels in an old door sit loose in their grooves.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/case-studies/counting-house/the-counting-house-rustic-sawn-oak-boarding.webp" alt="Rustic sawn oak boards fixed side by side at The Counting House in Pontefract, with narrow gaps between some of them" width="1100" height="930" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Sawn oak boards at The Counting House. The boards were put up side by side, and the gaps let them move.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="green-air-dried-and-kiln-dried-oak" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Green, air-dried and kiln-dried oak</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<p class="text-ink/70 mb-4">With oak, how dry it is matters as much as how good it is. There are three sorts.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong class="text-ink">Green oak</strong> is freshly sawn and still full of water. It is softer to cut, and it suits big frames and beams. It shrinks and splits as it dries out.</li>
+  <li><strong class="text-ink">Air-dried oak</strong> has been stacked under cover with air moving through it, often for years. It suits beams, mantels and outside joinery.</li>
+  <li><strong class="text-ink">Kiln-dried oak</strong> has been dried in a heated chamber. It is the one for doors, floors, stairs and furniture in a heated house.</li>
+</ul>
+<p class="text-ink/70 mb-4">Put green oak in a warm room and it will move, open up and pull its joints about. Put kiln-dried oak outside and it takes the water back in.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Are splits in an oak beam a problem?</h3>
+<p class="text-ink/70 mb-4">Usually not. Big pieces dry on the outside first, and they open up along the grain. It looks worse than it is. Get it looked at if a split runs through a joint or right through the beam, or if the beam has started to sag.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Why does oak go black round nails?</h3>
+<p class="text-ink/70">Oak has tannin in it, and tannin reacts with iron and ordinary steel. You get a blue-black stain, and the fixing rusts away as well. Use <a href="https://buildingconservation.com/articles/timber-carving/timber-carving.html" class="text-oak underline">stainless steel or brass</a> instead.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-timber/oak-beams-delivered-counting-house-pontefract.webp" alt="Large oak beams with red paint on the ends stacked on the back of a delivery lorry" width="1400" height="788" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Oak beams arriving for The Counting House in Pontefract.</figcaption>
+</figure>
+<p class="text-ink/70 mt-4">You can see the finished work on the <a href="/case-studies/counting-house/oak-staircases" class="text-oak underline">oak staircases and landings</a> page.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="plywood-osb-chipboard-and-mdf" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Plywood, OSB, chipboard and MDF</h2>
+<p class="text-ink/70 mb-6">These are all made by taking wood apart and gluing it back together. You get a big flat sheet that hardly shrinks, with no knots or twist. The usual size is 2440 x 1220mm, which is the old 8ft x 4ft.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/types-of-timber/plywood-osb-chipboard-mdf-diagram.svg" alt="The corner of four sheet materials: plywood in crossed layers, OSB in flat strands, chipboard in small chips and MDF in fine fibres" width="1800" height="1410" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Look at the edge and you can tell which is which. Drawn thicker than real life.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Sheet materials and which grade to ask for">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Sheet</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it is made of</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it is for</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">If it might get damp, ask for</th></tr></thead>
+    <tbody>
+      {sheetRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.name}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.made}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.use}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.damp}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Is any of it waterproof?</h3>
+<p class="text-ink/70 mb-4">No. &ldquo;Moisture resistant&rdquo; is about the glue. It means the sheet can put up with a damp room, or a bit of rain while the job is going on. Leave any of them wet and the edges swell, and they do not go back. The trade guide to these sheets, <a href="https://wpif.org.uk/PanelGuide.html" class="text-oak underline">PanelGuide</a>, says to keep every grade from getting properly wet.</p>
+<p class="text-ink/70 mb-4">We have seen where that ends. On a <a href="/blog/flat-roof-repair-wakefield" class="text-oak underline">flat roof in Wakefield</a> the old OSB had been wet for so long that it was swept up, not lifted off.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Mind the dust</h3>
+<p class="text-ink/70">Cutting any of these throws out very fine dust, and MDF is one of the worst. The <a href="https://www.hse.gov.uk/woodworking/wooddust.htm" class="text-oak underline">Health and Safety Executive</a> says wood dust can cause asthma, and hardwood dust can cause cancer, mostly of the nose. Cut it outside or with an extractor on the saw, and wear a proper dust mask.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-timber/plywood-and-osb-sheet-materials-stacked-edges.webp" alt="Six offcuts of sheet material stacked in steps so the edges show, including OSB, several sorts of plywood and a thin laminate panel" width="1080" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Plywood, OSB and a thin laminate panel, stacked so the edges show.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">MDF or real wood for skirting?</h3>
+<p class="text-ink/70 mb-4">If it is being painted, MDF gives a smoother finish and does not twist or show knots. Softwood stands up better to knocks, and it can be planed to fit. In a bathroom, use the moisture resistant sort or use timber. There is more on this in the <a href="/guides/skirting-architrave-timber-moulding-profiles" class="text-oak underline">skirting and architrave guide</a> and the <a href="/guides/types-of-wall-panelling#timber-mdf-or-pvc-panelling" class="text-oak underline">wall panelling guide</a>.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">OSB or plywood?</h3>
+<p class="text-ink/70">OSB does most of the same jobs behind the scenes and usually costs less. Plywood has a better face and holds a screw better near the edge, so it is the one for anything you will see. On this roof it was OSB, because it was all getting covered over.</p>
+</div>
+<div>
+<figure class="max-w-md lg:ml-auto">
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/blog/flat-roof-wakefield/12-osb-flat-roof-boarding-over-insulation.webp" alt="OSB sheets being laid over new insulation and joists on a flat roof in Wakefield, with a drill resting on the boards" width="675" height="1200" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">OSB going down over the new joists and insulation on a flat roof in Wakefield.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="timber-grades-and-sizes" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What do C16 and C24 mean?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<p class="text-ink/70 mb-4">They are strength grades. Each piece is checked, by eye or by machine, and stamped. The C is for conifer, so it is softwood. Hardwoods have their own grades that start with a D. The number is how much bending the timber can take, so C24 is stronger than C16.</p>
+<p class="text-ink/70 mb-4">The stamp in the photo also says &ldquo;dry graded&rdquo;. That means the timber was dried before it was checked. <a href="https://blogs.napier.ac.uk/cwst/quick-summary-timber-strength-grading/" class="text-oak underline">Edinburgh Napier University</a> has a good short explanation of how grading works.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Do you need C24?</h3>
+<p class="text-ink/70">Only if the drawing or the span asks for it. C16 is fine for most stud walls and plenty of floors. For a <a href="/blog/loft-boarding-south-kirkby" class="text-oak underline">loft floor in South Kirkby</a> we used 4x2 C16 joists. If it is holding up a floor or a roof, do not guess. The size, grade and spacing have to be worked out together.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-timber/c24-strength-grade-stamp-on-softwood-timber.webp" alt="Black grade stamp on a softwood board reading dry graded and C24, with a CE mark" width="1500" height="1000" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A C24 stamp. If there is no stamp, you do not know what you have got.</figcaption>
+</figure>
+</div>
+</div>
+<div class="mt-12">
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Why is a 4x2 not four inches by two?</h3>
+<p class="text-ink/70 mb-6">Because planing takes some off. A sawn 4x2 is 50 x 100mm. Plane it smooth and it finishes at about 44 x 94mm, depending on who did it. CLS, the sort used for stud walls, is 38 x 89mm with rounded corners. Always check the finished size before you set anything out.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/types-of-timber/sawn-and-planed-timber-sizes-diagram.svg" alt="End views of three pieces of timber: 50 by 100 sawn, 44 by 94 planed and 38 by 89 CLS with rounded corners" width="1800" height="1180" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">All three get called 4x2.</figcaption>
+</figure>
+<figure>
+  <img src="/images/guides/types-of-timber/rough-sawn-and-planed-softwood-boards.webp" alt="Two softwood boards side by side. The left one is rough and splintered on top and the right one is planed smooth" width="1408" height="768" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Rough on the left, planed smooth on the right.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="treated-timber-outside" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Treated timber and where it can go</h2>
+<p class="text-ink/70 mb-6">Treated timber has had preservative forced into it under pressure, and it often comes out looking green. What people miss is that there are different levels, called Use Classes, and it only lasts if you buy the right one.</p>
+<figure class="max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-timber/where-treated-timber-goes-use-classes-diagram.svg" alt="A house, a deck and a fence cut through and coloured by Use Class. Studs are Class 1, rafters, battens, floor joists and the sole plate are Class 2, cladding, fascia, deck boards and fence boards are Class 3, deck joists, deck posts and fence posts are Class 4" width="1800" height="1710" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The colours show which Use Class to ask for. Timber that stays indoors and dry does not always need treating.</figcaption>
+</figure>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Seal every cut end</h3>
+<p class="text-ink/70 mb-4">Look at the round post in the photo. The green has soaked into the outer wood and stopped at the heart. Saw through a treated post and you have opened up that bare middle.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Paint every fresh cut, notch and hole with end grain preservative.</li>
+  <li>Never put the cut end in the ground, even after you have painted it. Put the factory end in.</li>
+  <li>Never use timber that was treated for indoors outside.</li>
+</ul>
+<p class="text-ink/70">That is all from the <a href="https://www.metsagroup.com/globalassets/metsa-wood/attachments/uk-docs/wpa-buyers-guide-to-preservative-treated-timber-6.pdf" class="text-oak underline">Wood Protection Association buyer&rsquo;s guide</a>, and it is where most garden timber goes wrong. The <a href="/guides/parts-of-a-wooden-gate" class="text-oak underline">gate guide</a> shows how to set a post, and the <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">rot guide</a> shows what happens when it stays wet.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-timber/pressure-treated-round-fence-posts-cross-section.webp" alt="Slice through a round treated post, green round the outside and pale in the middle, next to two pointed green posts" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A slice through a treated post. The treatment has not reached the middle.</figcaption>
+</figure>
+<figure class="mt-8">
+  <img src="/images/guides/types-of-timber/pressure-treated-timber-posts-end-grain.webp" alt="Ends of two square treated posts side by side, one much greener round the outside than the other, with small cracks running out from the centre" width="1300" height="709" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Square treated posts. The small cracks are from drying, and they are normal.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="which-timber-for-which-job" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Which timber for which job?</h2>
+<p class="text-ink/70 mb-6">This is the usual choice for each job. There is often more than one right answer, and it depends on the building, the weather it gets and whether it will be painted.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Which timber to use for which job">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Job</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Usual choice</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Why</th></tr></thead>
+    <tbody>
+      {jobRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.job}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.pick}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.why}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<div class="mt-12">
+<p class="text-ink/70">Heritage Joiners is not a timber yard, but choosing the timber is part of every job. The <a href="/services/timber-hardwoods" class="text-oak underline">oak and hardwood joinery page</a> has more on that. For how the pieces are joined together, see the <a href="/guides/types-of-wood-joints" class="text-oak underline">guide to wood joints</a>.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="joiner-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Joiner in Pontefract, Wakefield and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. He has worked with hardwood and softwood at the bench and on site, from painted skirting to the oak at The Counting House.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. If you are not sure what something is made from, or what it should be replaced with, send a photo of the whole thing and one close up of the grain or the end.</p>
+<p class="text-ink/70">The drawings in this guide are our own. How long each timber lasts outside comes from the <a href="https://www.atibt.org/files/upload/technical-publications/publications-bois-tropical/4-TIMBER-DURABILITY-2025_EN_2025.pdf" class="text-oak underline">European durability classes</a>, and the sizes were checked with <a href="https://blogs.napier.ac.uk/cwst/en336-customary-sizes/" class="text-oak underline">Edinburgh Napier University</a>. Treat it as general guidance. The timber, grade and treatment for your own job should be confirmed before work starts. The drawings are not to scale.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Not sure which timber to use?"
+    text="Send a photo of the job and say whether it is inside or out. Rob will tell you what he would use and why."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about which timber to use"
+    related={[
+      { name: 'Oak and hardwood joinery', href: '/services/timber-hardwoods' },
+      { name: 'Timber repair', href: '/services/timber-repair' },
+      { name: 'Types of wood joints', href: '/guides/types-of-wood-joints' },
+      { name: 'Parts of a wooden floor', href: '/guides/parts-of-a-wooden-floor' },
+      { name: 'The Counting House oak front door', href: '/case-studies/counting-house/oak-front-door' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>
