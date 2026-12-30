@@ -1,0 +1,481 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// The seven diagrams were drawn for this page. Their sources are in scripts/diagrams/types-of-wood-finishes/.
+const { url } = siteConfig;
+const title = "Types of Wood Finishes Explained";
+const description = "Types of wood finishes explained by a time-served joiner: oil, hard wax oil, wax, varnish, stain and paint, which to use where, and how to sand wood first.";
+const canonicalUrl = `${url}/guides/types-of-wood-finishes`;
+const heroImage = '/images/guides/types-of-wood-finishes/mahogany-woodstain-front-door-micklegate-pontefract.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the main types of wood finish?", answer: "Oil, hard wax oil, wax, varnish or lacquer, French polish, woodstain and paint. Oil and woodstain soak into the wood. Varnish, lacquer and paint sit on top as a film. Hard wax oil does a bit of both." },
+  { question: "What is the best finish for an oak staircase?", answer: "We used a clear hard wax oil on the oak staircase in Snow Hill, Wakefield. It brings the grain up and gives the oak its warmth, and a worn patch on a handrail can be topped up without stripping the lot." },
+  { question: "Is hard wax oil better than lacquer for a floor?", answer: "It depends how you live. Lacquer takes more wear and needs less looking after, but when it wears through you normally sand the whole floor. Hard wax oil needs topping up more often, and you can do one patch at a time." },
+  { question: "Can you varnish over wax or oil?", answer: "Not over wax. Varnish will not stick to it, so every bit of wax has to come off first. Oil has to be fully dry, and even then try a small patch and check what the varnish tin says." },
+  { question: "Can you paint over varnish?", answer: "Yes, if the varnish is sound. Wash it, sand it until the shine has gone, wipe off the dust and use a primer made for going over old varnish. If it is flaking, it has to come off." },
+  { question: "Does any finish make wood waterproof?", answer: "No. A finish slows water down. Wood that stays wet will still swell, move and rot, so get the leak, the gap or the bad drainage sorted first." },
+  { question: "What sandpaper do you finish with before oiling?", answer: "About 120 grit is right for most jobs. Go much finer and you can polish the wood so smooth that oil or stain will not soak in evenly. The tin will say what it wants." },
+  { question: "How often does outside woodwork need doing?", answer: "There is no set number of years. The side that gets the sun and rain goes first. Splash some water on it once a year. If the water soaks in and the wood goes dark, it is ready for another coat." },
+];
+
+const contents = [
+  { id: "types-of-wood-finish-at-a-glance", text: "Types of wood finish at a glance" },
+  { id: "oil-hard-wax-oil-and-wax", text: "Oil, hard wax oil and wax" },
+  { id: "varnish-lacquer-and-french-polish", text: "Varnish, lacquer and French polish" },
+  { id: "which-wood-finish-for-which-job", text: "Which wood finish for which job?" },
+  { id: "paint-woodstain-or-varnish-outside", text: "Paint, woodstain or varnish outside?" },
+  { id: "how-to-paint-bare-wood", text: "How to paint bare wood" },
+  { id: "how-to-sand-wood", text: "How to sand wood before finishing" },
+  { id: "how-to-sand-a-wooden-floor", text: "How to sand a wooden floor" },
+  { id: "what-finish-is-on-my-wood", text: "What is on it now, and what has gone wrong?" },
+  { id: "oily-rags-old-paint-and-dust", text: "Oily rags, old paint and dust" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "wood-finishing-west-yorkshire", text: "Wood finishing in Pontefract, Wakefield and West Yorkshire" },
+];
+
+const finishRows = [
+  { name: "Oil", does: "Soaks in and leaves hardly anything on top", suits: "Worktops, furniture, inside doors", renew: "Clean it, rub it down lightly and wipe on some more" },
+  { name: "Hard wax oil", does: "Soaks in and leaves a thin skin", suits: "Floors, stairs, handrails, oak doors", renew: "You can usually patch a worn spot" },
+  { name: "Wax", does: "A thin, soft layer, buffed up", suits: "Furniture and old panelling", renew: "Buff it, or add a little more" },
+  { name: "Varnish and lacquer", does: "A clear film on top", suits: "Floors, furniture, inside doors", renew: "Rub down and recoat before it wears through" },
+  { name: "French polish", does: "Many thin coats of shellac", suits: "Old and antique furniture", renew: "It can be repaired by hand" },
+  { name: "Woodstain", does: "Colours the wood and lets the grain show", suits: "Windows, outside doors, gates, fences", renew: "Clean it and brush on another coat" },
+  { name: "Paint", does: "A solid film that hides the grain", suits: "Skirting, doors, windows, cladding", renew: "Sand to a firm edge, prime any bare wood and paint again" },
+];
+
+const jobRows = [
+  { job: "Wooden floor", pick: "Hard wax oil or floor lacquer", why: "Oil can be patched where it wears. Lacquer takes more wear, but once it goes you are usually sanding the whole floor." },
+  { job: "Oak stairs and handrail", pick: "Clear hard wax oil", why: "It feels like wood in your hand and it can be topped up." },
+  { job: "Skirting, architrave and softwood doors", pick: "Paint", why: "It covers knots, filler and joints, and it wipes clean." },
+  { job: "Oak inside doors", pick: "Clear oil, hard wax oil or lacquer", why: "Do every edge before the door is hung, top and bottom as well." },
+  { job: "Wooden worktop", pick: "Worktop oil", why: "Easy to top up. Check the tin says it is safe for food." },
+  { job: "Front door", pick: "Paint or woodstain", why: "Both can be recoated without stripping, as long as you do not leave it too long." },
+  { job: "Timber windows", pick: "Paint or woodstain", why: "The sill and the bottom rail take the most rain, so look at those first." },
+  { job: "Garden gate or fence", pick: "Woodstain", why: "There is no thick film to peel." },
+  { job: "Old furniture", pick: "A little wax", why: "Leave old polish alone if you can. It is part of the piece." },
+];
+
+const faultRows = [
+  { see: "Paint or varnish peeling", cause: "Water has got behind it, or it went over dirt, damp or old gloss that was never sanded.", fix: "Find where the water gets in first. Then scrape off everything loose, sand to a firm edge and start again." },
+  { see: "Blisters", cause: "It was painted in hot sun, or there is damp in the wood.", fix: "Scrape them off, let the wood dry, prime and recoat in the shade." },
+  { see: "Brown stains over knots", cause: "Resin is coming through the paint.", fix: "Sand back, two thin coats of knotting, then prime and paint." },
+  { see: "Wood gone grey outside", cause: "Sun and rain have got to bare wood.", fix: "Sand back to clean wood before anything goes on. A finish will not hold on the grey." },
+  { see: "White ring on a table", cause: "Heat or water has got into the polish.", fix: "If it is only in the surface, it can sometimes be rubbed out gently. Get advice first if the piece is worth anything." },
+  { see: "Black marks in oak", cause: "Iron or steel has been wet against it.", fix: "Find the nail, screw or bit of wire wool that did it and get it out." },
+  { see: "Oil that stays sticky", cause: "It went on too thick.", fix: "Wipe off all you can with the thinner named on the tin, and put the next coat on much thinner." },
+  { see: "Patchy stain", cause: "The wood soaks it up unevenly, or there is glue or old finish left on it.", fix: "Another coat will often even it out. If not, sand it back, and try the stain on an offcut first." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-30"
+  />
+
+  <CaseStudyHero
+    eyebrow="Wood Finishing guide"
+    title={title}
+    image={{ src: heroImage, alt: 'Six panel timber front door in a brick wall in Pontefract, finished in three coats of red-brown woodstain', width: 656, height: 820 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about finishing some wood"
+  >
+    <p>The main wood finishes are oil, hard wax oil, wax, varnish, woodstain and paint. Some soak into the wood and some sit on top. This guide shows what each one does, which to use on floors, stairs, doors and windows, how to sand wood first, and what to do when a finish fails.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="types-of-wood-finish-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Types of wood finish at a glance</h2>
+<p class="text-ink/70 mb-6">Every finish does one of two things. It soaks into the wood, or it sits on top as a film. That decides how it feels, how it wears and what you have to do when it needs doing again.</p>
+<figure class="max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-finishes/how-wood-finishes-soak-in-or-sit-on-top-diagram.svg" alt="Six blocks of wood cut to show the finish. Oil soaks in, hard wax oil soaks in and leaves a skin, wax is a thin soft layer, varnish is a clear film on top, woodstain colours the wood and paint is a solid film" width="1800" height="1500" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Soaks in or sits on top. The layers are drawn much thicker than real life.</figcaption>
+</figure>
+<div class="mt-12">
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Types of wood finish, where each one suits and how to renew it">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Finish</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Where it suits</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">When it wears</th></tr></thead>
+    <tbody>
+      {finishRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.name}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.does}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.suits}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.renew}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="oil-hard-wax-oil-and-wax" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Oil, hard wax oil and wax</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Oil</h3>
+<p class="text-ink/70 mb-4">Oil soaks in and brings the grain up. It leaves the wood feeling like wood. Linseed is the old one. Danish oil and teak oil are names more than recipes. Most are oil mixed with a little varnish, and teak oil does not come from teak trees.</p>
+<p class="text-ink/70 mb-4">Put it on thin, leave it a few minutes and wipe off all that has not soaked in. What you leave behind goes sticky.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Hard wax oil</h3>
+<p class="text-ink/70">This is oil with hard waxes in it. The oil soaks in and the wax leaves a thin skin that takes some wear. It is what we used on the oak at <a href="/case-studies/snow-hill-oak-staircase-wakefield" class="text-oak underline">Snow Hill in Wakefield</a>, in clear. Two thin coats beat one thick one every time.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Wax</h3>
+<p class="text-ink/70 mb-4">Wax gives a soft shine and very little protection. A wet glass or a hot cup will mark it. It is right for furniture and old panelling, and wrong for a floor that people walk in on with wet shoes. Nothing sticks to wax, so once it is on, it has to come off before you can use anything else.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Does wood need feeding?</h3>
+<p class="text-ink/70">No. Wood is not alive and it does not go hungry. The <a href="https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-furniture-finishes.html" class="text-oak underline">Canadian Conservation Institute</a> says the same, and warns that linseed oil goes dark with age and gets very hard to take off. You are topping up the finish, not the wood.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mt-12 max-w-4xl mx-auto">
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/guides/types-of-wood-finishes/bare-oak-landing-balustrade-before-oiling-wakefield.webp" alt="Landing balustrade in new bare oak with black metal spindles, with dust sheets and tools on the floor" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Bare oak at Snow Hill, before any oil.</figcaption>
+</figure>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/case-studies/snow-hill-staircase/oak-landing-balustrade-and-black-string-snow-hill-wakefield.webp" alt="The same landing balustrade finished in clear hard wax oil, with the string above painted black" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">The same landing after clear hard wax oil. The black string above is paint.</figcaption>
+</figure>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="varnish-lacquer-and-french-polish" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Varnish, lacquer and French polish</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Varnish and lacquer</h3>
+<p class="text-ink/70 mb-4">Both dry to a clear film. In the shops the two names get used for much the same thing, so read what the tin says it is for. A floor lacquer is made to be walked on. A furniture varnish is not.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong class="text-ink">Water-based</strong> dries quickly, smells less and keeps its colour. Oak stays closer to how it looks bare.</li>
+  <li><strong class="text-ink">Oil-based</strong> dries slowly and gives a warm, yellow look that deepens with age.</li>
+  <li><strong class="text-ink">Matt, satin or gloss</strong> is only about the shine. Gloss shows every dent and scratch.</li>
+</ul>
+<p class="text-ink/70">The film is the strength and the weakness. It keeps spills out while it is whole. Once it is scratched through, water gets underneath and the edge starts to lift. Rub it down and recoat it before it gets that far.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">French polish</h3>
+<p class="text-ink/70 mb-4">French polish is a way of working, not something you brush on. Shellac is dissolved in alcohol and rubbed on in very thin coats with a cloth pad, over and over, until it shines. Heat, water and spilt drink will all mark it.</p>
+<p class="text-ink/70 mb-4">It never sets for good, which means it can be repaired. <a href="https://buildingconservation.com/articles/shellac/shellac.htm" class="text-oak underline">Building Conservation</a> says white marks can sometimes be rubbed out if they are only in the surface, and that old pieces are better repaired than stripped and polished again.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Stain is not always a finish</h3>
+<p class="text-ink/70">Wood stain and wood dye for inside only change the colour. They need oil, varnish or wax over the top to protect them. Outside woodstain is different. It has the colour and the protection in one tin. Check which one you are buying.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="which-wood-finish-for-which-job" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Which wood finish for which job?</h2>
+<p class="text-ink/70 mb-6">Think about what the wood has to put up with. Feet, wet hands, sun and rain all ask for something different.</p>
+<figure class="max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-finishes/which-wood-finish-goes-where-diagram.svg" alt="A house with one side cut away. Windows and front door in paint or stain, garden gate in woodstain, handrail and stairs in hard wax oil, old table in wax or polish, skirting in paint, worktop in oil and floor in hard wax oil or lacquer" width="1800" height="1440" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The usual finish for each part of a house.</figcaption>
+</figure>
+<div class="mt-12">
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Which wood finish to use for each job">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Job</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Usual choice</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Why</th></tr></thead>
+    <tbody>
+      {jobRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.job}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.pick}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.why}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+<div class="mt-12">
+<p class="text-ink/70">Always try it on an offcut first, or somewhere that will not show. The same stain looks different on oak, on redwood and on sapele. The <a href="/guides/types-of-timber" class="text-oak underline">guide to types of timber</a> shows how to tell them apart.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="paint-woodstain-or-varnish-outside" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Paint, woodstain or varnish outside?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<p class="text-ink/70 mb-4">Outside, wood gets baked, soaked and frozen, and it moves every time. The finish has to move with it.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong class="text-ink">Paint</strong> gives the most protection, because it keeps both the sun and the rain off. If water gets in behind it, it blisters and peels.</li>
+  <li><strong class="text-ink">Woodstain</strong> soaks in and lets the grain show. It wears away instead of peeling, so it is easy to do again.</li>
+  <li><strong class="text-ink">Clear varnish</strong> lets the sun straight through to the wood. The wood breaks down underneath and the varnish lets go.</li>
+</ul>
+<p class="text-ink/70 mb-4">That is not only our view. <a href="https://www.extension.purdue.edu/extmedia/NCR/NCR-135.html" class="text-oak underline">Purdue University</a> found that clear varnish outside cracks and peels however many coats you give it. In a bad spot it can be gone in about a year. It does better on a door that is well sheltered.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What we did on Micklegate</h3>
+<p class="text-ink/70">The finish on this door in Pontefract had given up on the side that gets the weather. We scraped off what was loose, sanded back to a firm edge and brushed on a red-brown woodstain. Sanded wood soaks it up unevenly, so the first coat came out patchy. It took three coats to get the door even, and that is the finish you can see at the top of this page. The eleven windows on the same job needed two. They are in the <a href="/case-studies/dunster-windows" class="text-oak underline">Micklegate case study</a>.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/guides/types-of-wood-finishes/front-door-sanded-back-before-woodstain-pontefract.webp" alt="Six panel timber front door sanded back, with pale bare wood showing through on the panels and frame, and a hammer on the stone step" width="900" height="1600" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">The door sanded back and ready for woodstain.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-12 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-finishes/why-varnish-peels-outside-diagram.svg" alt="Two slices of wood in the rain. On the left clear varnish has cracked, rain has got behind it and the wood is grey and damp. On the right woodstain has soaked in, worn thin and had a new coat brushed over" width="1800" height="1330" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Varnish has to come off before you can start again. Woodstain takes a new coat over the old one.</figcaption>
+</figure>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">When does it need another coat?</h3>
+<p class="text-ink/70 mb-4">Splash some water on it. If it beads up and runs off, leave it alone. If it soaks in and the wood goes dark, it is time. Do it then and it is a wash, a light rub down and a coat of stain. Leave it a few more years and you are sanding back to bare wood, and maybe cutting out rot as well.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Where to look first</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Sills, bottom rails and the bottom edge of a door.</li>
+  <li>End grain. It soaks up water like a bunch of straws, so give it extra coats.</li>
+  <li>Joints and the edge of the glass, where a small gap lets water in.</li>
+  <li>The side that gets the most sun and rain.</li>
+</ul>
+<p class="text-ink/70">No finish will save wood that stays wet. The <a href="/guides/wet-rot-vs-dry-rot#how-to-prevent-timber-rot" class="text-oak underline">rot guide</a> shows how to stop it getting in, and this <a href="/blog/bay-window-frame-repair-wakefield" class="text-oak underline">bay window in Wakefield</a> shows what it costs in timber when it does.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/guides/types-of-wood-finishes/window-frame-half-coated-with-woodstain-pontefract.webp" alt="Close up of a timber window frame against brickwork, bare sanded wood at the top and red-brown woodstain brushed on below" width="900" height="1600" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Halfway through the first coat. The top is sanded wood and the bottom has just been stained.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-to-paint-bare-wood" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to paint bare wood</h2>
+<p class="text-ink/70 mb-6">Good paintwork is mostly what goes on underneath. Each layer has its own job, and if you miss one out it shows.</p>
+<figure class="max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-finishes/layers-of-paint-on-bare-wood-diagram.svg" alt="A length of softwood with the paint stepped back in layers: bare wood, a bare knot, a knot sealed with knotting, primer, undercoat, first top coat and second top coat" width="1800" height="1180" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Each layer stepped back so you can see the order.</figcaption>
+</figure>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">The order</h3>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li>Sand it, take the sharp edges off and wipe away the dust.</li>
+  <li>Brush knotting over every knot. It seals the resin in so it does not turn the paint brown.</li>
+  <li>Prime it. Primer soaks in and gives the rest something to hold on to.</li>
+  <li>Fill the holes and joints, let it dry and sand it flush. Touch in the filler with primer.</li>
+  <li>Undercoat. It hides the primer and gives a solid colour.</li>
+  <li>One or two top coats, with a light rub down in between.</li>
+</ol>
+<p class="text-ink/70">Some paints are primer and undercoat in one. Read the tin and stick to one make all the way up if you can.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What people get wrong</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Painting over damp wood. It has to be dry first.</li>
+  <li>Leaving the edges sharp. Paint pulls away from a sharp corner and leaves it thin.</li>
+  <li>Not painting the top and bottom of a door. That is where the water gets in.</li>
+  <li>Painting in hot sun. The skin dries first and then it blisters.</li>
+  <li>Filling gaps outside with inside filler. It goes soft and falls out.</li>
+</ul>
+<p class="text-ink/70">For skirting and architrave, prime the backs before they go on the wall. The <a href="/guides/skirting-architrave-timber-moulding-profiles" class="text-oak underline">skirting and architrave guide</a> has more on fixing it.</p>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-to-sand-wood" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to sand wood before finishing</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<p class="text-ink/70 mb-4">The finish shows up everything underneath it. Scratches you cannot see on bare wood jump out as soon as the oil or stain goes on.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li>Go with the grain. Scratches across it always show.</li>
+  <li>Start with the coarsest paper you need and no coarser. 80 is enough for most new wood.</li>
+  <li>Work up in steps. Each paper takes out the marks from the one before.</li>
+  <li>Stop at about 120. Go much finer and oil or stain may not soak in evenly.</li>
+  <li>Use a block on flat faces. Fingers dig hollows.</li>
+  <li>Hoover it, then wipe it with a cloth that is just damp. Let it dry.</li>
+</ul>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Keep wire wool away from oak</h3>
+<p class="text-ink/70">Tiny bits of steel stay in the grain. The first time they get damp, oak turns blue-black round every one. Use a nylon pad instead. <a href="/guides/types-of-timber#green-air-dried-and-kiln-dried-oak" class="text-oak underline">The timber guide</a> explains why oak does it.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-wood-finishes/sanding-with-the-grain-and-grits-diagram.svg" alt="Sanding with the grain hides the scratches and sanding across it shows every one. Below, three boards sanded with 40, 80 and 120 grit, each with finer scratches than the last" width="1800" height="1420" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">With the grain, and one step at a time.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="how-to-sand-a-wooden-floor" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to sand a wooden floor</h2>
+<p class="text-ink/70 mb-6">The same rules, with a bigger machine. A floor sander takes wood off fast, so most of the work is getting ready for it.</p>
+<figure class="max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-finishes/how-to-sand-a-wooden-floor-diagram.svg" alt="Plan of a room with a fireplace. A floor sander runs along the boards in the middle, an edge sander does a strip round the walls and the fireplace, and the corners are done by hand" width="1800" height="1500" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The big sander does the middle, the small one does the edges, and the corners are done by hand.</figcaption>
+</figure>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">The order</h3>
+<ol class="space-y-2 text-ink/70 list-decimal list-inside mb-6">
+  <li>Fix loose boards and change any bad ones.</li>
+  <li>Punch every nail 2 to 3mm below the surface. One nail head will rip the paper.</li>
+  <li>Seal the doorways and open a window.</li>
+  <li>Start coarse. Somewhere from 24 to 40 grit takes off old varnish.</li>
+  <li>Go along the boards. If they are cupped or uneven, do the first pass on a slant to level them.</li>
+  <li>Do the edges and corners with the same grit before you change up.</li>
+  <li>Then 60, then 80, then 100 or 120.</li>
+  <li>Hoover it twice, and get the first coat on the same day if you can.</li>
+</ol>
+<p class="text-ink/70">Keep the sander moving whenever it is touching the floor. Stop for a second and it digs a hollow you will see for years. <a href="https://www.homebuilding.co.uk/advice/sanding-floorboards" class="text-oak underline">Homebuilding &amp; Renovating</a> has a good step by step if you are doing it yourself.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Can your floor be sanded?</h3>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong class="text-ink">Solid boards:</strong> yes, several times over their life.</li>
+  <li><strong class="text-ink">Engineered boards:</strong> only if the real wood on top is thick enough.</li>
+  <li><strong class="text-ink">Laminate:</strong> no. It is a printed picture with no wood to sand.</li>
+</ul>
+<p class="text-ink/70 mb-4">Stop if you find old hard tiles or black glue. Both can have asbestos in them, so they need testing before anyone sands or scrapes them. The <a href="/guides/parts-of-a-wooden-floor" class="text-oak underline">wooden floor guide</a> shows what is under the boards and what a squeak or a dip is telling you.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Doing it yourself or getting it done</h3>
+<p class="text-ink/70">One small empty room can be done in a weekend if you hire the machines. Get someone in if the boards are thin, loose or patched, or if there is a lot to repair first. We do the repairs and the <a href="/services/flooring" class="text-oak underline">floor sanding</a> together, which saves you waiting on two people.</p>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="what-finish-is-on-my-wood" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">What is on it now, and what has gone wrong?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">How to tell what finish you have got</h3>
+<p class="text-ink/70 mb-4">Find a spot that does not show, clean it, and work down this list.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong class="text-ink">Drop of water.</strong> If it soaks in, the wood is bare or the finish has worn out.</li>
+  <li><strong class="text-ink">Fingernail.</strong> If a soft, greasy curl comes up, it is wax.</li>
+  <li><strong class="text-ink">White spirit on a cloth.</strong> Wax comes off on the cloth. Dry varnish does not.</li>
+  <li><strong class="text-ink">Meths on a cotton bud.</strong> If it goes sticky within a minute or so, it is shellac, so it is probably French polish.</li>
+  <li><strong class="text-ink">Nothing touches it.</strong> It is most likely varnish or lacquer.</li>
+</ul>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Before you strip it</h3>
+<p class="text-ink/70 mb-4">Ask whether it needs it. Sound old paint is a good base for new paint. The <a href="https://www.spab.org.uk/advice/paint" class="text-oak underline">Society for the Protection of Ancient Buildings</a> says sound old paint is usually better left on and painted over. There may be older layers underneath worth keeping.</p>
+<p class="text-ink/70">White spirit and meths both catch fire easily. Open a window and keep them away from anything hot.</p>
+</div>
+</div>
+<div class="mt-12">
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Common finish problems and how to put them right</h3>
+<div class="overflow-x-auto mt-4" tabindex="0" role="region" aria-label="Common wood finish problems, what causes them and how to fix them">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you see</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What caused it</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.see}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.fix}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="oily-rags-old-paint-and-dust" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Oily rags, old paint and dust</h2>
+<p class="text-ink/70 mb-6">Three things on a finishing job can really hurt you, and the first one catches people out because nothing seems to be happening.</p>
+<figure class="max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-finishes/how-to-dry-oily-rags-safely-diagram.svg" alt="Three pictures. Oily rags piled in a bin heat up and can catch fire. Rags hung flat on a washing line outside dry safely. Rags soaked in a bucket of water go into a sealed bag" width="1800" height="1060" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Never leave oily rags in a heap.</figcaption>
+</figure>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Oily rags can catch fire</h3>
+<p class="text-ink/70">Drying oil gives off heat. Screw the rag up and the heat has nowhere to go, and it can start burning on its own. <a href="https://www.northantsfire.gov.uk/2020/06/23/warning-to-home-improvers-about-oil-cloth-combustion-risks" class="text-oak underline">Northamptonshire Fire and Rescue</a> put out a warning after folded linseed oil cloths started to smoulder in a house in Daventry. Hang them out flat, or soak them in water and seal them in a bag before they go in the bin.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Old paint can have lead in it</h3>
+<p class="text-ink/70">If the house was built before the 1980s, treat old paint as if it has lead in it. Do not dry sand it or burn it off. The <a href="https://www.hse.gov.uk/lead/faqs.htm" class="text-oak underline">Health and Safety Executive</a> says to leave it alone unless it is flaking, chipping or in reach of children. If it has to come off, use a chemical stripper or wet sanding, and clean up with a damp cloth.</p>
+</div>
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Dust gets in your lungs</h3>
+<p class="text-ink/70">Joiners are about four times more likely to get asthma than other workers, <a href="https://www.hse.gov.uk/Construction/healthrisks/hazardous-substances/cutting-and-sanding-wood.htm" class="text-oak underline">the HSE says</a>. Use a sander with an extractor on it, wear a proper dust mask as well, and hoover up instead of sweeping.</p>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wood-finishing-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wood finishing in Pontefract, Wakefield and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. He does the repair and the finish himself, so the wood is put right before anything goes on it.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. The <a href="/services/finishing" class="text-oak underline">wood staining and finishing page</a> covers staining, oiling, polishing and colour matching. If you are not sure what is on your wood or what it needs, send a photo of the whole thing and one close up of the worst part.</p>
+<p class="text-ink/70">The drawings in this guide are our own and they are not to scale. Drying times, coats and coverage are different for every make, so go by the tin and not by this page.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Got wood that needs finishing?"
+    text="Send a photo of the whole thing and one of the worst part. Rob will tell you whether it needs a coat, a sand or a repair first."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about finishing some wood"
+    related={[
+      { name: 'Wood staining and finishing', href: '/services/finishing' },
+      { name: 'Floor sanding and repair', href: '/services/flooring' },
+      { name: 'Oak staircase in Snow Hill', href: '/case-studies/snow-hill-oak-staircase-wakefield' },
+      { name: 'Window refinishing in Pontefract', href: '/case-studies/dunster-windows' },
+      { name: 'Types of timber', href: '/guides/types-of-timber' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>
