@@ -67,6 +67,10 @@ s.label('Joist',620,1050,(420,800),'joist')                  # words, x, y, poin
 # s.box((0,0,0),(.055,2.3,.18),PAL['joist'],'joist')         # near corner, far corner, colour, name
 # s.label('Joist',1300,1150,V(0,.3,.09),'joist')
 
+# Shapes with notches, such as a tenon, a dovetail or a moulding: draw the outline once and push it through
+# s.ext([(0,0),(.3,0),(.3,.1),(0,.1)],lambda u,v,w:V(u,w,v),0,.05,PAL['oak'],'rail')   # outline, where it goes, from, to
+# s.cyl(V(0,0,0),V(.1,0,0),.01,PAL['oak'],'dowel')           # round peg or dowel: one end, other end, radius
+
 s.finish(out(__file__))
 ```
 

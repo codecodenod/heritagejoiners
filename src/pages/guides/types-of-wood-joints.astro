@@ -1,0 +1,406 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSchema from '../../components/schema/Article.astro';
+import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
+import { siteConfig } from '../../config/site';
+
+// Every photo on this page is from Rob's own jobs. The seven diagrams were drawn for this page.
+const { url } = siteConfig;
+const title = "Types of Wood Joints Explained";
+const description = "Types of wood joints explained by a time-served joiner, with labelled drawings of mortice and tenon, dovetail, halving, housing, mitre and splice joints.";
+const canonicalUrl = `${url}/guides/types-of-wood-joints`;
+const heroImage = '/images/guides/types-of-wood-joints/oak-mortice-and-tenon-joints-workshop-bench.webp';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${url}/` },
+  { name: 'Guides', url: `${url}/guides` },
+  { name: title, url: canonicalUrl },
+];
+
+const faqItems = [
+  { question: "What are the main types of wood joints?", answer: "The nine you will come across most are butt, mitre, halving, housing, mortice and tenon, dowelled, dovetail, tongue and groove, and splice joints. Most of the others are a version of one of these." },
+  { question: "What is the strongest wood joint?", answer: "It depends which way it is being pulled. A mortice and tenon is hard to beat where a rail meets an upright. A dovetail is best where a corner is being pulled apart, like a drawer front. For joining two lengths end to end, use a long scarf." },
+  { question: "What is the difference between a mortice and a tenon?", answer: "The mortice is the slot and the tenon is the tongue that fits into it. On a door, the mortices are cut in the uprights and the tenons are cut on the ends of the rails." },
+  { question: "Is it mortice or mortise?", answer: "Both are right. You will see mortice a lot in Britain, as in mortice lock. It is the same joint." },
+  { question: "What is the difference between a splice and a scarf joint?", answer: "People use the two words for the same thing. A scarf usually means a long sloping joint between two lengths of timber. A splice is any piece let in to replace a bad section, and it is often cut as a scarf." },
+  { question: "Do wood joints need glue?", answer: "Not always. Oak frames are held with pegs and no glue. Doors, windows and furniture are nearly always glued, and often wedged as well. Outside, it has to be a glue made for outdoors." },
+  { question: "Are screws as good as a proper joint?", answer: "For studwork, boxing in and garden jobs, screws do fine. For something that gets pulled about every day, like a door or a chair, a joint lasts longer because the shape of the timber takes the strain." },
+  { question: "Can a loose joint be repaired?", answer: "Usually, yes. If the timber is sound, the joint can be cleaned, glued and wedged again. If it has gone soft, the bad part is cut out and new timber is spliced in." },
+];
+
+const contents = [
+  { id: "wood-joints-at-a-glance", text: "Wood joints at a glance" },
+  { id: "mortice-and-tenon-joints", text: "Mortice and tenon joints" },
+  { id: "wedges-pegs-and-glue", text: "Wedges, pegs and glue" },
+  { id: "joints-in-a-panelled-door", text: "The joints inside a panelled door" },
+  { id: "dovetail-joints", text: "Dovetail joints" },
+  { id: "halving-and-housing-joints", text: "Halving and housing joints" },
+  { id: "mitre-or-scribe", text: "Mitre or scribe?" },
+  { id: "dowels-biscuits-and-screws", text: "Dowels, biscuits and screws" },
+  { id: "splice-and-scarf-joints", text: "Splice and scarf joints for repairs" },
+  { id: "common-wood-joint-problems", text: "Common wood joint problems" },
+  { id: "common-questions", text: "Common questions" },
+  { id: "bench-joiner-west-yorkshire", text: "Bench joiner in Pontefract, Wakefield and West Yorkshire" },
+];
+
+const kindRows = [
+  { name: "Butt", how: "One square end against another piece. Nails, screws or glue do all the work.", use: "Stud walls, boxing in, rough framing." },
+  { name: "Mitre", how: "Both ends cut at an angle, usually 45 degrees, so the end grain is hidden.", use: "Architraves, outside corners of skirting, picture frames." },
+  { name: "Halving", how: "Half the thickness is cut out of each piece, so they lie flush. Also called a half lap.", use: "Frames, trellis, wall plates joined end to end." },
+  { name: "Housing", how: "A slot across one piece takes the whole end of the other.", use: "Shelves, stair treads and risers, door linings." },
+  { name: "Mortice and tenon", how: "A tongue on one piece fits a slot in the other.", use: "Doors, windows, gates, tables, oak frames." },
+  { name: "Dowelled", how: "Round pegs fit into matching holes in both pieces.", use: "Factory-made doors, flat-pack and chairs." },
+  { name: "Dovetail", how: "Fan-shaped tails lock between pins, so the corner cannot pull apart one way.", use: "Drawers, boxes, good cabinets." },
+  { name: "Tongue and groove", how: "A strip along one edge slides into a slot along the next.", use: "Floorboards, panelling, boarded doors." },
+  { name: "Splice or scarf", how: "Two lengths joined end to end on a long slope.", use: "Repairs to frames, sills, posts and beams." },
+];
+
+const partRows = [
+  { part: "Mortice", job: "The slot. If it goes right through, it is a through mortice." },
+  { part: "Tenon", job: "The tongue that fits in it. It is cut on the end of the rail." },
+  { part: "Shoulder", job: "The flat step around the tenon. It pulls up tight against the stile and hides the slot." },
+  { part: "Haunch", job: "A short stub beside the tenon at a top or bottom corner. It stops the rail twisting without breaking out the end of the stile." },
+  { part: "Wedges", job: "Thin tapered pieces driven in at each side of the tenon, from the outside edge." },
+  { part: "Stile", job: "The upright. The mortice is cut in this." },
+  { part: "Rail", job: "The level piece. The tenon is cut on this." },
+];
+
+const faultRows = [
+  { sign: "The corner of a door has opened up", cause: "The glue has let go, or the wedges have shrunk and dropped out.", action: "Take the weight off it, clean the joint, glue and cramp it, then wedge it again." },
+  { sign: "A chair or table rocks", cause: "The tenons or dowels have worked loose.", action: "Knock it apart and glue it properly. Running glue round the outside does nothing." },
+  { sign: "A line in the paint across a window corner", cause: "The joint is moving and letting water in.", action: "Rake it out, dry it and seal it before the timber goes soft." },
+  { sign: "Soft timber around the joint", cause: "Wet rot. Water has got into the end grain.", action: "Glue will not hold in it. Cut back to sound timber and splice a new piece in." },
+  { sign: "A gap in a skirting corner every winter", cause: "The corner was mitred and the timber has shrunk.", action: "Fill it, or have one board cut again and scribed." },
+  { sign: "A stair tread clicks when you step on it", cause: "The wedges behind it have come loose in the housing.", action: "Glue and wedge it again from underneath, if you can get to it." },
+  { sign: "A split at the end of a stile", cause: "Too little timber was left past the mortice, or the wedges were driven too hard.", action: "Glue and cramp the split early. Left alone, it runs." },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={heroImage}
+>
+  <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
+  <ArticleSchema
+    headline={title}
+    description={description}
+    url={canonicalUrl}
+    image={`${url}${heroImage}`}
+    datePublished="2026-12-29"
+  />
+
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title={title}
+    image={{ src: '/images/guides/types-of-wood-joints/oak-tenons-cut-for-counting-house-staircase-pontefract.webp', alt: 'Oak timbers stacked on a workshop bench with tenons cut on the ends, for the stairs at The Counting House in Pontefract', width: 1080, height: 1350 }}
+    layout="split"
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I have a question about some joinery"
+  >
+    <p>A wood joint is the way two pieces of timber are cut so they lock together. The main types are butt, mitre, halving, housing, mortice and tenon, dowelled, dovetail, tongue and groove, and splice. This guide shows how each one works, where you will find it in a house, and what can be done when one comes loose.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wood-joints-at-a-glance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wood joints at a glance</h2>
+<p class="text-ink/70 mb-6">Joints do two jobs. They hold the pieces together, and they stop them twisting or sliding. A good one does most of that with its shape, before any glue goes near it.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure class="lg:sticky lg:top-32">
+  <img src="/images/guides/types-of-wood-joints/types-of-wood-joints-diagram.svg" alt="Drawings of nine wood joints pulled apart: butt, mitre, halving, housing, mortice and tenon, dowelled, dovetail, tongue and groove, and splice or scarf" width="1800" height="1610" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Nine common joints, pulled apart so you can see how they fit.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Types of wood joints and where they are used">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Joint</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">How it goes together</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Where you find it</th></tr></thead>
+    <tbody>
+      {kindRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.name}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.how}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.use}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="mortice-and-tenon-joints" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Mortice and tenon joints</h2>
+<p class="text-ink/70 mb-6">This is the one that holds most joinery together. Doors, windows, gates, tables and oak frames all use it. The end of one piece is cut down to a tongue, and it goes into a slot in the other.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+<figure>
+  <img src="/images/guides/types-of-wood-joints/parts-of-a-mortice-and-tenon-joint-diagram.svg" alt="Labelled diagram of a mortice and tenon joint at the top corner of a door, pulled apart to show the stile, mortice, wedges, tenon, haunch, shoulder and rail" width="1800" height="1290" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The top corner of a door, pulled apart.</figcaption>
+</figure>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Parts of a mortice and tenon joint">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Part</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What it does</th></tr></thead>
+    <tbody>
+      {partRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.part}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.job}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>
+<div class="mt-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">How thick should a tenon be?</h3>
+<p class="text-ink/70 mb-4">About a third of the thickness of the timber. That is the rule in William Fairham&rsquo;s <a href="https://www.gutenberg.org/ebooks/21531" class="text-oak underline">Woodwork Joints</a>, an old British workshop book, and it is still how joiners set one out. A third for the tenon leaves a third on each side of the slot, so no part of it is weaker than the rest.</p>
+<p class="text-ink/70 mb-4">On a door stile 45mm thick, that gives you a tenon about 15mm thick. In practice you go to the nearest chisel or cutter, and make the tenon to fit the slot.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What makes a good one?</h3>
+<p class="text-ink/70 mb-4">The shoulder. It has to be dead square and pull up tight all the way round. A tenon can be a good fit in the slot, and the joint will still rock if the shoulder only touches at one corner.</p>
+<p class="text-ink/70">You should be able to push it together by hand or with a light tap. If it needs a big hammer, it will split something. The oak in these photos was cut for the stairs at <a href="/case-studies/counting-house" class="text-oak underline">The Counting House</a> in Pontefract.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/guides/types-of-wood-joints/cutting-a-mortice-in-oak-with-a-chain-morticer.webp" alt="Chain morticer cutting a slot in a large oak post on a workshop bench, with chips flying off the chain" width="1080" height="1920" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Cutting a mortice in oak with a chain morticer. Before machines, this was all brace, chisel and mallet.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="wedges-pegs-and-glue" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Wedges, pegs and glue</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Once a tenon is in, something has to stop it coming back out. There are three ways to do it, and a lot of joints use two of them.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Wedged</h3>
+<p class="text-ink/70 mb-4">The slot is cut a little longer on the outside edge than on the inside. Wedges are glued and driven in from that side, and they spread to fill it. Now the tenon is wider at the far end than at the shoulder, so it cannot pull back through.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Pegged</h3>
+<p class="text-ink/70 mb-4">An oak peg goes right through both pieces. The clever part is that the holes are drilled slightly out of line, with the one in the tenon nearer the shoulder. Drive the peg in and it drags the joint up tight. This is called draw boring. <a href="https://www.gutenberg.org/ebooks/21531" class="text-oak underline">Fairham</a> gives about an eighth of an inch, which is 3mm, for a 3/8 inch peg.</p>
+<p class="text-ink/70 mb-4">It needs no glue and no cramps, which is why timber-framed buildings were put together with it.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Glued</h3>
+<p class="text-ink/70">Inside, ordinary wood glue is fine if the joint fits. Glue does not fill gaps, so it will not rescue a bad one. Outside, use a glue made for outdoors, and paint or seal the end grain.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/guides/types-of-wood-joints/oak-pegs-in-old-timber-frame-counting-house-pontefract.webp" alt="Two oak pegs sticking out of an old timber rail below weathered oak posts at The Counting House in Pontefract" width="960" height="1057" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">Two pegs in the timber frame at The Counting House, with the ends left sticking out.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-10 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-joints/wedged-and-pegged-tenons-diagram.svg" alt="Three slices through a mortice and tenon. The first is held with wedges. The second has the peg holes out of line and a gap at the shoulder. In the third the peg is in and the gap has closed" width="1800" height="1330" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Left, wedges spread the end of the tenon. Middle and right, the peg pulls the holes into line and closes the gap.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="joints-in-a-panelled-door" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">The joints inside a panelled door</h2>
+<p class="text-ink/70 mb-4">Look at the edge of an old wooden door and you may see small blocks of end grain, with a thin strip on each side. Those are the ends of the tenons, and the strips are the wedges.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong class="text-ink">Top and bottom corners</strong> have a haunch, so the rail cannot twist and there is still timber left past the slot.</li>
+  <li><strong class="text-ink">The middle and bottom rails</strong> are deep, so they have a pair of tenons. One very deep slot would weaken the stile, and one very deep tenon would shrink and work loose.</li>
+  <li><strong class="text-ink">The short uprights in the middle</strong>, called muntins, have stub tenons. They only go part of the way in.</li>
+  <li><strong class="text-ink">The panels</strong> are not glued. They sit loose in a groove, so they can shrink and swell without splitting.</li>
+</ul>
+<p class="text-ink/70 mb-4">That is a lot of work you never see. A lot of modern doors use dowels instead, which is quicker to make by machine.</p>
+<p class="text-ink/70">It is also why you should be careful about cutting a door down. Take too much off the top or bottom and you are into the joints. Our guide to the <a href="/guides/parts-of-a-door" class="text-oak underline">parts of a door</a> covers the rest of the names, and <a href="/services/doors" class="text-oak underline">our doors page</a> covers fitting and trimming.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-wood-joints/joints-in-a-panelled-door-diagram.svg" alt="Diagram of a four panel door showing the joints inside it: haunches at the corners, tenons and wedges in the stiles, pairs of tenons on the middle and bottom rails, stub tenons on the muntins, and loose panels in a groove" width="1800" height="1720" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">What is hidden inside a four panel door.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="dovetail-joints" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Dovetail joints</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">Pull a drawer open and all the strain goes on the front corners. A dovetail is made for that. The tails on the side of the drawer are wider at the end than at the base, so the front cannot come off, even if the glue fails.</p>
+<p class="text-ink/70 mb-4">The tails go on the drawer side and the pins go on the front. Put them the other way round and the joint pulls straight apart.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">What slope should a dovetail have?</h3>
+<p class="text-ink/70 mb-4"><a href="https://www.gutenberg.org/ebooks/21531" class="text-oak underline">Fairham</a> says one in eight, and never steeper than one in six. If it is too steep, the sharp corners of the tails break off. If there is hardly any slope, there is nothing to lock.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Hand cut or machine cut?</h3>
+<p class="text-ink/70">Look at the pins. Machine-cut ones are usually all the same width as the tails. On hand-cut work the pins are often much thinner, and the spacing is never quite perfect. You may also find a faint line scratched along the base, where the joiner marked the depth.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-wood-joints/parts-of-a-dovetail-joint-diagram.svg" alt="Labelled diagram of a dovetail joint at the corner of a drawer, pulled apart to show the pins and half pins on the drawer front and the tails on the drawer side" width="1800" height="1350" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The corner of a drawer. The tails lock between the pins.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="halving-and-housing-joints" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Halving and housing joints</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Halving joints</h3>
+<p class="text-ink/70 mb-4">Take half the thickness out of each piece and they drop together flush. It is quick to cut, and it is a big step up from a butt joint because the pieces cannot twist on each other.</p>
+<p class="text-ink/70 mb-4">The catch is that each piece is only half as thick where they cross. So it suits frames and rails, but not a beam or a joist that is carrying weight.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Housing joints</h3>
+<p class="text-ink/70 mb-4">A housing is a slot cut right across a board, for the end of another board to sit in. A shelf in a housing is held up by the timber itself. A shelf that is only screwed through the side is hanging on its screws.</p>
+<p class="text-ink/70 mb-4">Staircases are full of them. The ends of the treads and risers sit in housings cut in the string, which is the long sloping board at the side. They are cut slightly tapered, and glued wedges are driven in behind to push each board tight against the face of its slot.</p>
+<p class="text-ink/70">Our guide to the <a href="/guides/parts-of-a-staircase" class="text-oak underline">parts of a staircase</a> shows where the wedges go.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/guides/types-of-wood-joints/oak-stair-string-tenon-and-housing-template.webp" alt="Oak stair string on a workshop bench with a tenon cut on the end, next to a template with sloping slots for cutting the housings" width="1400" height="1050" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">An oak stair string for The Counting House, with the tenon cut on the end. The board beside it, with the pencil on, is a template for the sloping housings.</figcaption>
+</figure>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="mitre-or-scribe" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Mitre or scribe?</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<p class="text-ink/70 mb-4">A mitre hides the end grain, so it is the right joint for an outside corner, a door architrave or a picture frame. It is not a strong joint. All it has is glue and a few pins.</p>
+<p class="text-ink/70 mb-4">For the inside corners of a room, moulded skirting is better scribed. One board runs right into the corner. The end of the other one is cut to the shape of the first, and fits over it.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Why bother?</h3>
+<p class="text-ink/70 mb-4">Timber shrinks, and house walls are hardly ever square. A mitre in an inside corner opens up and you see straight into it. With a scribe, the board behind carries on past the joint. If it moves a bit, you are still looking at skirting.</p>
+<p class="text-ink/70 mb-4">The photo shows where a mitre is the right choice. It is an oak base rail turning a corner on a landing in Wakefield.</p>
+<p class="text-ink/70">For the shapes themselves, see our guide to <a href="/guides/skirting-architrave-timber-moulding-profiles" class="text-oak underline">skirting and architrave profiles</a>. If you want it fitted, see <a href="/services/skirting-architrave" class="text-oak underline">skirting and architrave</a>.</p>
+</div>
+<div>
+<figure>
+  <img src="/images/case-studies/snow-hill-staircase/mitred-oak-base-rail-return-at-newel-post-wakefield.webp" alt="Oak base rail with a mitred corner on a landing in Wakefield, with a tape measure beside it" width="1920" height="1080" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">A mitred corner in an oak base rail. The grain turns the corner and no end grain shows.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-10 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-joints/mitred-and-scribed-skirting-corners-diagram.svg" alt="The same inside corner of a room twice. With mitred skirting a gap opens in the corner. With scribed skirting one board runs to the wall and the other is cut to fit over its shape" width="1800" height="1300" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Left, a mitre that has opened up. Right, a scribed board about to slide into place.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="dowels-biscuits-and-screws" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Dowels, biscuits and screws</h2>
+<p class="text-ink/70 mb-4">Not every job needs a cut joint. These are the quick ways, and there is nothing wrong with them in the right place.</p>
+<ul class="space-y-2 text-ink/70 list-disc list-inside mb-6">
+  <li><strong class="text-ink">Dowels</strong> are round pegs glued into matching holes. They are quick by machine, but the holes have to line up exactly. A dowel has less timber to glue to than a tenon.</li>
+  <li><strong class="text-ink">Biscuits</strong> are flat ovals of pressed wood that sit in slots cut by a small saw. They are handy for lining up boards edge to edge. The glued edge does most of the holding.</li>
+  <li><strong class="text-ink">Pocket screws</strong> go in at a steep angle from the back. They are good for face frames and cupboards, where nobody sees the holes.</li>
+  <li><strong class="text-ink">Worktop bolts</strong> sit in slots cut underneath and pull two lengths of kitchen worktop together.</li>
+  <li><strong class="text-ink">Metal brackets and joist hangers</strong> are for structure. Joists and roof timbers need the right fixing for the load, whatever the joint looks like.</li>
+</ul>
+<p class="text-ink/70">Be wary of anything that moves every day and is only held with screws into end grain. The threads run along the grain there, so they have much less to bite on.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="splice-and-scarf-joints" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Splice and scarf joints for repairs</h2>
+<p class="text-ink/70 mb-4">This is the joint that saves old timber. The rotten part is cut out, and a new piece is let in and becomes part of the original.</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">Which way should it slope?</h3>
+<p class="text-ink/70 mb-4">On outside timber, the cut should slope down towards the weather, so water runs out of it. Cut it straight across and water sits in the joint.</p>
+<p class="text-ink/70 mb-4">The <a href="https://www.spab.org.uk/sites/default/files/SPAB%20Technical%20advice%20note-Repair%20of%20wood%20windows.pdf" class="text-oak underline">Society for the Protection of Ancient Buildings</a> says the same about window repairs. Send the water to the outside face, and do not let it lie on the joint. It also warns against mixing timbers, because two kinds of wood shrink and swell by different amounts and the joint fails.</p>
+<p class="text-ink/70 mb-4">We have seen what happens. The posts on <a href="/blog/bay-window-frame-repair-wakefield" class="text-oak underline">a bay window in Wakefield</a> had been spliced before with straight cuts. The joints let water in and the timber rotted again, so we cut the new ones at 45 degrees.</p>
+<h3 class="font-display text-xl lg:text-2xl text-ink mb-2">How long should it be?</h3>
+<p class="text-ink/70 mb-4">Longer is stronger, because there is more timber to glue, peg or bolt. <a href="https://www.gutenberg.org/ebooks/21531" class="text-oak underline">Fairham</a> gives about four times the depth for the scarf in a roof purlin. A beam or a purlin holds the building up, so a repair to one of those needs a structural engineer to say what is right.</p>
+<p class="text-ink/70 mb-4">For the foot of a post, one way is to cut the top of the new piece to an upside-down V. <a href="https://www.buildingconservation.com/articles/structural-timber-repairs/structural-timber-repairs.htm" class="text-oak underline">Building Conservation</a> shows one done like that, so water is not led into the joint.</p>
+<p class="text-ink/70">See <a href="/services/timber-repair" class="text-oak underline">timber repair</a> for the kind of repairs we do, and <a href="/guides/wet-rot-vs-dry-rot" class="text-oak underline">wet rot and dry rot</a> for how to tell what you have got.</p>
+</div>
+<div>
+<figure>
+  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+    <img src="/images/guides/types-of-wood-joints/new-oak-spliced-into-old-timber-frame-pontefract.webp" alt="New oak spliced on a slope into the foot of an old weathered post, with another new piece let into the rail below, at The Counting House in Pontefract" width="960" height="1200" loading="lazy" class="w-full h-full object-cover" />
+  </div>
+  <figcaption class="text-ink/60 text-sm mt-3">New oak in the old frame at The Counting House. One piece is spliced to the foot of the post, and another is let into the rail below it.</figcaption>
+</figure>
+<figure class="mt-8">
+  <img src="/images/guides/types-of-wood-joints/pegged-oak-splice-in-old-beam-counting-house-pontefract.webp" alt="Length of oak joined into an old weathered beam at The Counting House in Pontefract, with two round pegs through it" width="1100" height="825" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">Another repair in the same frame. You can see the ends of two round pegs.</figcaption>
+</figure>
+</div>
+</div>
+<figure class="mt-10 max-w-4xl mx-auto">
+  <img src="/images/guides/types-of-wood-joints/timber-splice-joint-repair-diagram.svg" alt="Two posts cut through to show a splice repair. Cut straight across, water sits in the joint. Cut on a slope down to the outside, water runs off. Below them, a long scarf joint in a beam held with pegs or bolts" width="1800" height="1740" loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+  <figcaption class="text-ink/60 text-sm mt-3">The slope lets water out, and a longer joint gives you more to fix to.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="common-wood-joint-problems" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common wood joint problems</h2>
+<p class="text-ink/70 mb-6">Timber shrinks and swells across its width, and hardly moves along its length. Every joint has a piece going each way, so there is always a bit of a fight going on inside. That, and water, is behind most of these.</p>
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Common wood joint problems">
+  <table class="w-full text-left border-collapse">
+    <thead><tr><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What you notice</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">Likely cause</th><th class="border-b border-ink/20 py-3 pr-4 sm:pr-6 font-display font-normal text-ink align-bottom">What to do</th></tr></thead>
+    <tbody>
+      {faultRows.map((row) => (
+        <tr><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink align-top">{row.sign}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.cause}</td><td class="border-b border-ink/10 py-3 pr-4 sm:pr-6 text-ink/70 align-top">{row.action}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 id="bench-joiner-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Bench joiner in Pontefract, Wakefield and West Yorkshire</h2>
+<p class="text-ink/70 mb-4">Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years&rsquo; experience. He learned to cut these joints at the bench, and he still uses them on doors, stairs, gates and repairs.</p>
+<p class="text-ink/70 mb-4">Heritage Joiners is based in {siteConfig.address.locality} and covers <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. If a door, a window or a staircase has come loose at the joints, send a photo of the whole thing and one close up.</p>
+<p class="text-ink/70">The photos and drawings in this guide are our own. The tenon, peg, dovetail and scarf proportions were checked against <a href="https://www.gutenberg.org/ebooks/21531" class="text-oak underline">Woodwork Joints by William Fairham</a>, and the advice on splices against the <a href="https://www.spab.org.uk/sites/default/files/SPAB%20Technical%20advice%20note-Repair%20of%20wood%20windows.pdf" class="text-oak underline">Society for the Protection of Ancient Buildings</a> and <a href="https://www.buildingconservation.com/articles/structural-timber-repairs/structural-timber-repairs.htm" class="text-oak underline">Building Conservation</a>. They are general guidance, and the right joint for your own job should be confirmed before work starts. The drawings show how the parts fit together and are not to scale.</p>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Got a joint that has come loose?"
+    text="Send one photo of the whole door, window, gate or staircase, and one close up of the joint. Rob will tell you whether it can be repaired."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I have a question about some joinery"
+    related={[
+      { name: 'Timber repair', href: '/services/timber-repair' },
+      { name: 'Doors', href: '/services/doors' },
+      { name: 'Staircases', href: '/services/staircases' },
+      { name: 'Parts of a door', href: '/guides/parts-of-a-door' },
+      { name: 'The Counting House oak stairs', href: '/case-studies/counting-house/oak-staircases' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
+</BaseLayout>

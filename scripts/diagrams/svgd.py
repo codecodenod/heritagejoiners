@@ -63,6 +63,29 @@ class Svg:
     def box(s,lo,hi,col,name='',lw=2.4,f=lambda p:p):
         x0,y0,z0=lo;x1,y1,z1=hi
         s.solid([f(V(x0,y0,z0)),f(V(x1,y0,z0)),f(V(x1,y1,z0)),f(V(x0,y1,z0))],[f(V(x0,y0,z1)),f(V(x1,y0,z1)),f(V(x1,y1,z1)),f(V(x0,y1,z1))],col,name,lw)
+    def ext(s,prof,f,a,b,col,name='',lw=2.4):
+        """Any shape pushed through from a to b, notches and all. f(u,v,w) places profile point (u,v) at depth w."""
+        n=len(prof); P=[V(*p) for p in prof]; sg=1 if sum(P[i][0]*P[(i+1)%n][1]-P[(i+1)%n][0]*P[i][1] for i in range(n))>0 else -1; fs=[]
+        F=lambda p,w: np.asarray(f(p[0],p[1],w),float)
+        def tint(m): return shade(col,1+.13*max(0,m[2])-.14*abs(m[0]))
+        for i in range(n):
+            p,q=P[i],P[(i+1)%n]; o=V(q[1]-p[1],p[0]-q[0])*sg; o=o/np.linalg.norm(o); m=F(p+o,a)-F(p,a); m=m/np.linalg.norm(m)
+            if m@s.toc>1e-6: fs.append((float((F(p,a)+F(q,a)+F(p,b)+F(q,b))@s.toc),[F(p,a),F(q,a),F(q,b),F(p,b)],m))
+        for _,q,m in sorted(fs,key=lambda t:t[0]): s.face(q,tint(m),name,lw)
+        m=F(P[0],a)-F(P[0],b); m=m/np.linalg.norm(m); w=a if m@s.toc>0 else b
+        s.face([F(p,w) for p in P],tint(m if w==a else -m),name,lw)
+    def cyl(s,p0,p1,r,col,name='',lw=2.4):
+        """A round bar from p0 to p1: a dowel or a peg."""
+        p0,p1=np.asarray(p0,float),np.asarray(p1,float); d=(p1-p0)/np.linalg.norm(p1-p0); e=np.cross(d,V(0,0,1) if abs(d[2])<.9 else V(1,0,0)); e/=np.linalg.norm(e); g=np.cross(d,e)
+        c=[[s.pr(p+r*(math.cos(t)*e+math.sin(t)*g)) for t in np.linspace(0,2*math.pi,25)[:-1]] for p in (p0,p1)]
+        pts=sorted(set((round(x,2),round(y,2)) for k in c for x,y in k))
+        def chain(q):
+            h=[]
+            for t in q:
+                while len(h)>1 and (h[-1][0]-h[-2][0])*(t[1]-h[-2][1])-(h[-1][1]-h[-2][1])*(t[0]-h[-2][0])<=0: h.pop()
+                h.append(t)
+            return h[:-1]
+        s.poly(chain(pts)+chain(pts[::-1]),shade(col,.95),name,lw); s.poly(c[0] if -d@s.toc>0 else c[1],shade(col,1.05),name,lw)
     def label(s,t,x,y,p,part,a='start',frm=None,size=56): s.lab.append((t,x,y,p,part,a,frm,size))
     def finish(s,path):
         ok=True; L1=[];D=[];T=[];B=[]
